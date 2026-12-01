@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono, Caveat, Noto_Sans_Devanagari } from "next/font/google";
+import { Geist, JetBrains_Mono, Instrument_Serif, Caveat, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { IntroController } from "@/components/loader/IntroController";
@@ -15,6 +15,14 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const caveat = Caveat({
@@ -134,7 +142,7 @@ const jsonLd = {
   ...(siteUrl
     ? {
         url: siteUrl,
-        image: `${siteUrl}/images/avatar.webp`,
+        image: `${siteUrl}/images/og-image-v2.png`,
       }
     : {}),
   sameAs: [
@@ -171,7 +179,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${jetbrainsMono.variable} ${caveat.variable} ${notoSansDevanagari.variable}`}
+      className={`${geistSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${caveat.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -185,7 +193,7 @@ export default function RootLayout({
         {/* Skip to Main Content Link for Keyboard and Screen Reader Accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent-lime)] focus:text-black focus:font-mono focus:text-xs focus:font-bold focus:rounded-md focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--acc)] focus:text-[var(--acc-ink)] focus:font-mono focus:text-xs focus:font-medium focus:rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--acc)]"
         >
           Skip to main content
         </a>

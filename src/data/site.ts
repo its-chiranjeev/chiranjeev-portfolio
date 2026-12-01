@@ -18,12 +18,12 @@ export const siteConfig: SiteConfig = {
     leetcode: "https://leetcode.com/u/its_chiranjeev11/",
   },
   navLinks: [
-    { label: "Portfolio", href: "/portfolio" },
+    { label: "Home", href: "/portfolio#hero" },
     { label: "About", href: "/portfolio#about" },
-    { label: "Skills", href: "/portfolio#skills" },
+    { label: "Stack", href: "/portfolio#stack" },
     { label: "Experience", href: "/portfolio#experience" },
     { label: "Projects", href: "/portfolio#projects" },
-    { label: "Education", href: "/portfolio#education" },
+    { label: "What I Build", href: "/portfolio#what-i-build" },
     { label: "Contact", href: "/portfolio#contact" },
   ],
 };

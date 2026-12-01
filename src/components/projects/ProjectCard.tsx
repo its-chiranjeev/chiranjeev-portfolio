@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { GithubIcon } from "@/components/ui/icons";
+import { TechLogo } from "@/components/ui/TechLogo";
 import { ProjectCaseStudy } from "@/types/project";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
@@ -23,23 +24,24 @@ export function ProjectCard({
   const displayNum = String(project.order ?? 1).padStart(2, "0");
   const liveUrl = project.liveUrl;
   const imageSrc = project.coverImage || project.thumbnail;
+  const isInternshipProject = project.category === "Professional Experience";
 
-  // Alternating layout: even cards (0, 2, ...) have Image Left, Content Right.
-  // Odd cards (1, 3, ...) have Content Left, Image Right.
+  // Alternating layout: even rows (0, 2, ...) have Image Left, Content Right;
+  // odd rows (1, 3, ...) have Content Left, Image Right.
   const isEven = (index ?? (project.order ? project.order - 1 : 0)) % 2 === 0;
 
   return (
-    <Card className="p-5 sm:p-6 lg:p-7 bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-all duration-300 relative overflow-hidden group rounded-2xl">
+    <Card className="p-6 sm:p-8 bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 transition-colors relative overflow-hidden group rounded-2xl">
       <div
         className={`flex flex-col ${
           isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-        } gap-6 lg:gap-8 items-stretch`}
+        } gap-6 lg:gap-10 items-stretch`}
       >
-        {/* Project Card Visual Preview (40-42% on desktop) */}
+        {/* Project Visual Preview */}
         {imageSrc && (
           <Link
             href={`/projects/${project.slug}`}
-            className="block relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] lg:w-[42%] xl:w-[40%] shrink-0 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] group/img hover:border-[var(--accent-lime)]/40 transition-colors"
+            className="block relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] lg:w-[44%] xl:w-[42%] shrink-0 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] group-hover:border-[var(--border-strong)] transition-colors"
             tabIndex={-1}
             aria-hidden="true"
           >
@@ -47,39 +49,40 @@ export function ProjectCard({
               src={imageSrc}
               alt={project.coverImageAlt || `${project.title} Cover Preview`}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 480px"
-              className="object-cover object-center group-hover/img:scale-[1.02] transition-transform duration-500"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 520px"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
               priority={priority}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/30 via-transparent to-transparent opacity-60 pointer-events-none" />
           </Link>
         )}
 
-        {/* Project Information (58-60% on desktop) */}
+        {/* Project Editorial Content */}
         <div className="flex-1 min-w-0 flex flex-col justify-between">
           <div>
-            {/* Top Metadata Strip */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-              <span className="font-mono text-xs sm:text-sm font-bold text-[var(--accent-lime)]">
+            {/* Attribution & Index Metadata Strip */}
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <span className="font-mono text-xs sm:text-sm font-medium tabular-nums text-[var(--acc-text)]">
                 {displayNum}.
               </span>
-              <Badge variant={project.category === "Professional Experience" ? "lime" : "default"}>
-                {project.category}
+              <Badge variant={isInternshipProject ? "accent" : "default"}>
+                {isInternshipProject
+                  ? "Internship Project"
+                  : "Independent Development"}
               </Badge>
 
               {showFeaturedBadge && project.featured && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[var(--accent-lime-muted)] text-[var(--accent-lime)] border border-[var(--accent-lime)]/20">
-                  FEATURED
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[var(--acc-muted)] text-[var(--acc-text)] border border-[var(--acc)]/25">
+                  Featured
                 </span>
               )}
 
-              <span className="text-xs font-mono text-[var(--text-tertiary)] inline-flex items-center gap-1.5 flex-wrap">
+              <span className="text-xs font-mono text-[var(--text-tertiary)] inline-flex items-center gap-2 flex-wrap">
                 <span>{project.role}</span>
                 {project.organization && (
                   <>
                     <span>&bull;</span>
                     {project.organizationLogo && (
-                      <span className="w-4 h-4 rounded bg-black border border-[var(--border-subtle)] inline-flex items-center justify-center p-0.5 shrink-0 overflow-hidden">
+                      <span className="w-4 h-4 rounded bg-white dark:bg-black border border-[var(--border-subtle)] inline-flex items-center justify-center p-0.5 shrink-0 overflow-hidden">
                         <Image
                           src={project.organizationLogo}
                           alt={project.organization}
@@ -96,45 +99,47 @@ export function ProjectCard({
             </div>
 
             {/* Title */}
-            <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-1.5 group-hover:text-[var(--accent-lime)] transition-colors">
-              <Link href={`/projects/${project.slug}`}>
-                {project.title}
-              </Link>
+            <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)] mb-2 group-hover:text-[var(--acc-text)] transition-colors">
+              <Link href={`/projects/${project.slug}`}>{project.title}</Link>
             </h3>
 
             {/* Tagline */}
-            <p className="font-mono text-xs sm:text-sm text-[var(--text-secondary)] mb-2.5 line-clamp-1">
+            <p className="font-mono text-xs sm:text-sm text-[var(--acc-text)] mb-3">
               {project.tagline}
             </p>
 
-            {/* Short Description */}
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4 max-w-2xl line-clamp-3">
+            {/* Concise Engineering Summary */}
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-5 max-w-[65ch]">
               {project.shortDescription}
             </p>
 
-            {/* Tech Stack Badges */}
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            {/* Technology Stack Marks */}
+            <div className="flex flex-wrap gap-2 mb-5">
               {project.techStack.map((tech) => (
                 <span
                   key={tech.name}
-                  className="px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-secondary)]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-secondary)]"
                 >
-                  {tech.name}
+                  <TechLogo
+                    name={tech.name}
+                    className="w-3.5 h-3.5 text-[var(--acc-text)] shrink-0"
+                  />
+                  <span>{tech.name}</span>
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-3.5 border-t border-[var(--border-subtle)] mt-auto">
+          {/* Action Links */}
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-subtle)] mt-auto">
             <Button
               href={`/projects/${project.slug}`}
               variant="primary"
               size="sm"
-              className="font-mono text-xs uppercase tracking-wider"
+              className="font-mono text-xs"
             >
-              <span>View Case Study</span>
-              <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+              <span>View case study</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </Button>
 
             {project.githubUrl && (
@@ -147,7 +152,7 @@ export function ProjectCard({
                 className="font-mono text-xs"
                 aria-label={`View ${project.title} source code on GitHub`}
               >
-                <GithubIcon className="w-3.5 h-3.5 mr-1.5" />
+                <GithubIcon className="w-4 h-4" />
                 <span>GitHub</span>
               </Button>
             )}
@@ -162,8 +167,11 @@ export function ProjectCard({
                 className="font-mono text-xs"
                 aria-label={`View live demo of ${project.title}`}
               >
-                <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-[var(--accent-lime)]" />
-                <span>Live Demo</span>
+                <ExternalLink
+                  className="w-4 h-4 text-[var(--mute)]"
+                  strokeWidth={1.5}
+                />
+                <span>Live demo</span>
               </Button>
             )}
           </div>

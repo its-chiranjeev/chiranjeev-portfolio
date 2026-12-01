@@ -11,7 +11,7 @@ export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const CONTAINER_SIZES: Record<ContainerSize, string> = {
   wide: "max-w-6xl min-[1280px]:max-w-[1280px] min-[1600px]:max-w-[1400px] min-[1920px]:max-w-[1520px]",
-  default: "max-w-6xl",
+  default: "max-w-6xl min-[1280px]:max-w-[1240px]",
   narrow: "max-w-5xl",
   full: "w-full",
 };

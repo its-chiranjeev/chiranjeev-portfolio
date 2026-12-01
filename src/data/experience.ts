@@ -12,7 +12,7 @@ export const experienceData: ExperienceItem[] = [
     logo: "/images/companies/digixito.png",
     employmentType: "Internship",
     location: "Noida, India (On-site)",
-    period: "May 2026 — Nov 2026 (6 mos)",
+    period: "6-month internship · Completed 20 November 2026",
     current: false,
     certificate: {
       title: "Internship Completion Certificate",

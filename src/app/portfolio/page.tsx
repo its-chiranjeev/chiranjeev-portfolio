@@ -1,12 +1,14 @@
 import { AboutSection } from "@/components/portfolio/AboutSection";
 import { ContactSection } from "@/components/portfolio/ContactSection";
-import { EducationSection } from "@/components/portfolio/EducationSection";
 import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
 import { PortfolioFooter } from "@/components/layout/PortfolioFooter";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { PortfolioNavbar } from "@/components/layout/PortfolioNavbar";
 import { ProjectsSection } from "@/components/portfolio/ProjectsSection";
 import { SkillsSection } from "@/components/portfolio/SkillsSection";
+import { StatisticsStrip } from "@/components/portfolio/StatisticsStrip";
+import { TechMarquee } from "@/components/portfolio/TechMarquee";
+import { WhatIBuildSection } from "@/components/portfolio/WhatIBuildSection";
 import {
   getAllSkills,
   getCertifications,
@@ -55,6 +57,21 @@ export const metadata: Metadata = {
   },
 };
 
+const MARQUEE_ORDER = [
+  "PostgreSQL",
+  "React",
+  "Node.js",
+  "NestJS",
+  "TypeScript",
+  "Next.js",
+  "TypeORM",
+  "Razorpay",
+  "AWS S3",
+  "Socket.IO",
+  "MongoDB",
+  "Tailwind CSS",
+];
+
 export default function PortfolioPage() {
   const site = getSiteConfig();
   const skills = getAllSkills();
@@ -62,6 +79,22 @@ export default function PortfolioPage() {
   const projects = getFeaturedProjects();
   const education = getEducation();
   const certifications = getCertifications();
+
+  const totalSkillCount = skills.reduce(
+    (sum, category) => sum + category.skills.length,
+    0
+  );
+
+  const verifiedTechNames = [
+    ...skills.flatMap((category) => category.skills.map((s) => s.name)),
+    ...projects.flatMap((project) => project.techStack.map((t) => t.name)),
+  ].map((name) => name.toLowerCase());
+
+  const marqueeTechnologies = MARQUEE_ORDER.filter((label) =>
+    verifiedTechNames.some((entry) => entry.includes(label.toLowerCase()))
+  );
+
+  const primaryDegree = education[0];
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -72,14 +105,26 @@ export default function PortfolioPage() {
           title={site.title}
           location={site.location}
         />
-        <AboutSection />
-        <SkillsSection categories={skills} />
-        <ExperienceSection experiences={experiences} />
-        <ProjectsSection projects={projects} />
-        <EducationSection
+        <StatisticsStrip
+          internshipDuration="6 mo"
+          featuredProjectCount={projects.length}
+          skillCount={totalSkillCount}
+          degreeCode={primaryDegree ? "BCA" : "BCA"}
+          degreeSubtitle={
+            primaryDegree
+              ? `CCSU, ${primaryDegree.period.replace(/\s*—\s*/, "–")}`
+              : "CCSU, 2023–2026"
+          }
+        />
+        <TechMarquee technologies={marqueeTechnologies} />
+        <AboutSection
           education={education}
           certifications={certifications}
         />
+        <SkillsSection categories={skills} />
+        <ExperienceSection experiences={experiences} />
+        <ProjectsSection projects={projects} />
+        <WhatIBuildSection />
         <ContactSection site={site} />
       </main>
       <PortfolioFooter isPortfolioPage />

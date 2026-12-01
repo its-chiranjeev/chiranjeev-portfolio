@@ -5,7 +5,7 @@ export const educationData: EducationItem[] = [
     id: "mca-aktu",
     degree: "Master of Computer Applications (MCA)",
     institution: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
-    period: "2026 — 2028",
+    period: "2026 —",
     status: "Pursuing",
     highlights: [
       "Advanced studies in distributed systems, software architecture, algorithms, and database management.",

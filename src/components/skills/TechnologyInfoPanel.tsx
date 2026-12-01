@@ -63,26 +63,26 @@ export function TechnologyInfoPanel({
               <Sparkles className="w-3.5 h-3.5" />
               <span>INTERACTIVE EVIDENCE INSPECTION</span>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
-              Select Any Skill to Inspect Evidence
+            <h3 className="text-lg sm:text-xl font-medium text-[var(--text-primary)]">
+              Select a skill to inspect evidence
             </h3>
-            <p className="text-xs text-[var(--text-tertiary)] leading-relaxed">
-              Click any technology chip above to review verified production implementation,
-              portfolio architecture, academic coursework, and architectural relationships.
+            <p className="text-sm text-[var(--text-tertiary)] leading-relaxed">
+              Click any technology chip above to review production implementation,
+              portfolio architecture, coursework, and domain relationships.
             </p>
           </div>
 
-          <div className="w-full md:w-auto shrink-0 flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-            <span className="text-[11px] font-mono uppercase text-[var(--text-tertiary)] whitespace-nowrap">
+          <div className="w-full md:w-auto shrink-0 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <span className="text-xs font-mono text-[var(--text-tertiary)] whitespace-nowrap">
               Suggested:
             </span>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-x-2 gap-y-4">
               {["TypeScript", "NestJS", "Next.js", "React", "PostgreSQL"].map((name) => (
                 <button
                   key={name}
                   type="button"
                   onClick={() => onSelectRelated(name)}
-                  className="px-2.5 py-1 text-xs font-mono rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-lime)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                  className="relative px-2.5 py-1 text-xs font-mono rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--acc)] border border-[var(--border-subtle)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acc)] after:absolute after:-inset-y-2 after:-inset-x-0 after:content-['']"
                 >
                   {name}
                 </button>
@@ -101,23 +101,23 @@ export function TechnologyInfoPanel({
     <div
       id="technology-details"
       data-section="technology-analysis"
-      className="w-full p-6 sm:p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)]/80 shadow-lg scroll-mt-28 transition-all"
+      className="w-full p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] scroll-mt-28 transition-colors"
     >
       {/* Top Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-subtle)]">
         <div className="flex flex-wrap items-center gap-2">
           {isSideBySide && (
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent-lime)] bg-[var(--accent-lime-muted)] px-2 py-0.5 rounded font-bold border border-[var(--accent-lime)]/30">
-              Technology Analysis
+            <span className="text-[11px] font-mono text-[var(--acc-text)] bg-[var(--acc-muted)] px-2 py-0.5 rounded font-medium border border-[var(--acc)]/25">
+              Technology analysis
             </span>
           )}
-          <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 rounded-md border border-[var(--border-subtle)]">
+          <span className="text-xs font-mono text-[var(--text-tertiary)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 rounded-md border border-[var(--border-subtle)]">
             {selectedTech.categoryTitle}
           </span>
           <span
-            className={`text-xs font-mono font-bold uppercase px-2.5 py-1 rounded-md ${
+            className={`text-xs font-mono font-medium px-2.5 py-1 rounded-md ${
               isCore
-                ? "bg-[var(--accent-lime)] text-[var(--accent-lime-fg)]"
+                ? "bg-[var(--acc)] text-[var(--acc-ink)]"
                 : selectedTech.level === "Proficient"
                 ? "bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)]"
                 : selectedTech.level === "Familiar"
@@ -125,7 +125,7 @@ export function TechnologyInfoPanel({
                 : "bg-[var(--badge-learning-bg)] text-[var(--badge-learning-fg)] border border-[var(--badge-learning-border)]"
             }`}
           >
-            {selectedTech.level} Proficiency
+            {selectedTech.level} proficiency
           </span>
         </div>
 
@@ -133,11 +133,11 @@ export function TechnologyInfoPanel({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono text-[var(--text-tertiary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+            className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono text-[var(--text-tertiary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acc)] after:absolute after:-inset-y-2 after:-inset-x-0 after:content-['']"
             title="Deselect technology"
           >
-            <span>Close Details</span>
-            <X className="w-3.5 h-3.5" />
+            <span>Close details</span>
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         )}
       </div>
@@ -240,7 +240,7 @@ export function TechnologyInfoPanel({
                   {tier === "portfolio"
                     ? "Employed to construct responsive components, dynamic routing, animations, and theme systems across this site."
                     : tier === "academic"
-                    ? "Applied across BCA/MCA laboratory assignments, coursework exams, and algorithmic problem-solving."
+                    ? "Applied across BCA laboratory assignments, coursework exams, and algorithmic problem-solving."
                     : "Applied in technical sandboxes without claiming commercial production implementation."}
                 </p>
                 <div className="pt-1">
@@ -259,13 +259,13 @@ export function TechnologyInfoPanel({
                 <Layers className="w-3.5 h-3.5" />
                 <span>RELATED DOMAIN TECHNOLOGIES</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-x-2 gap-y-4">
                 {selectedTech.relatedTechnologies.map((siblingName) => (
                   <button
                     key={siblingName}
                     type="button"
                     onClick={() => onSelectRelated(siblingName)}
-                    className="px-2.5 py-1 text-xs font-mono rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-lime)]/50 border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                    className="relative px-2.5 py-1 text-xs font-mono rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--acc)] border border-[var(--border-subtle)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acc)] after:absolute after:-inset-y-2 after:-inset-x-0 after:content-['']"
                   >
                     {siblingName}
                   </button>
@@ -329,17 +329,17 @@ export function TechnologyInfoPanel({
             {/* Related Domain Technologies */}
             {selectedTech.relatedTechnologies.length > 0 && (
               <div className="pt-2">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--text-tertiary)] mb-2.5">
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>RELATED DOMAIN TECHNOLOGIES</span>
+                <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-tertiary)] mb-3">
+                  <Layers className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Related domain technologies</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-2 gap-y-4">
                   {selectedTech.relatedTechnologies.map((siblingName) => (
                     <button
                       key={siblingName}
                       type="button"
                       onClick={() => onSelectRelated(siblingName)}
-                      className="px-2.5 py-1 text-xs font-mono rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-lime)]/50 border border-[var(--border-subtle)] cursor-pointer transition-colors"
+                      className="relative px-2.5 py-1 text-xs font-mono rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--acc)] border border-[var(--border-subtle)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acc)] after:absolute after:-inset-y-2 after:-inset-x-0 after:content-['']"
                     >
                       {siblingName}
                     </button>
@@ -394,7 +394,7 @@ export function TechnologyInfoPanel({
                   {tier === "portfolio"
                     ? "Employed to construct responsive components, dynamic routing, animations, and theme systems across this site."
                     : tier === "academic"
-                    ? "Applied across BCA/MCA laboratory assignments, coursework exams, and algorithmic problem-solving."
+                    ? "Applied across BCA laboratory assignments, coursework exams, and algorithmic problem-solving."
                     : "Applied in technical sandboxes without claiming commercial production implementation."}
                 </p>
                 <div className="pt-2">

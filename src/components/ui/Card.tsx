@@ -16,9 +16,9 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-[var(--border-subtle)] p-6 transition-all duration-200",
+        "rounded-xl border border-[var(--border-subtle)] p-6 transition-colors duration-150",
         elevated
-          ? "bg-[var(--bg-surface-elevated)] shadow-lg"
+          ? "bg-[var(--bg-surface-elevated)] border-[var(--border-strong)]"
           : "bg-[var(--bg-surface)] hover:border-[var(--border-strong)]",
         className
       )}

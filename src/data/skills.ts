@@ -354,7 +354,7 @@ export const skillsData: SkillCategory[] = [
         name: "Operating Systems & Linux",
         level: "Proficient",
         evidenceTier: "academic",
-        evidenceSummary: "Process management, POSIX threading concepts, and system architecture studied in AKTU MCA curriculum.",
+        evidenceSummary: "Process management, POSIX threading concepts, and system architecture studied in the BCA curriculum.",
       },
       {
         name: "System Design & SOLID Principles",

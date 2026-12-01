@@ -58,60 +58,55 @@ export function ThankYouView() {
 
       {/* Center Thank-You Card */}
       <main className="w-full max-w-xl mx-auto my-auto relative z-10">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-sm">
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[var(--accent-lime)] opacity-10 blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
-
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 relative overflow-hidden">
           {/* Status Header & Icon */}
           <div className="flex flex-col items-center text-center space-y-4">
-            {/* Animated Checkmark Indicator */}
+            {/* Checkmark Indicator */}
             <div className="relative">
               <div
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[var(--accent-lime-muted)] border border-[var(--accent-lime)]/40 flex items-center justify-center text-[var(--accent-lime)] shadow-[0_0_24px_rgba(163,230,53,0.25)] animate-in zoom-in-90 duration-300"
+                className="w-16 h-16 rounded-full bg-[var(--acc-muted)] border border-[var(--acc)]/25 flex items-center justify-center text-[var(--acc-text)]"
               >
                 <CheckCircle2
-                  className="w-8 h-8 sm:w-10 sm:h-10 text-[var(--accent-lime)]"
+                  className="w-8 h-8 text-[var(--acc-text)]"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               </div>
             </div>
 
             {/* Monospace Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--accent-lime)]">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Inquiry Confirmed</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--acc-text)]">
+              <ShieldCheck className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              <span>Inquiry confirmed</span>
             </div>
 
             {/* Primary Heading */}
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-              Thank You for Reaching Out!
+            <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+              Thank you for reaching out
             </h1>
 
             {/* Description */}
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-md">
-              Your message has been successfully submitted. I&apos;ll review it and get back to you as soon as possible.
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-md">
+              Your message has been submitted. I&apos;ll review it and get back to you as soon as possible.
             </p>
           </div>
 
-          {/* Telemetry / Direct Channel Details */}
+          {/* Direct Channel Details */}
           <div className="mt-8 pt-6 border-t border-[var(--border-subtle)] space-y-3">
             <div className="p-3.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-between gap-3 text-xs font-mono">
               <div className="flex items-center gap-2 text-[var(--text-secondary)] truncate">
-                <Mail className="w-4 h-4 text-[var(--accent-lime)] shrink-0" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[var(--mute)] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span className="truncate">Destination: chiranjeevrastogi@gmail.com</span>
               </div>
-              <span className="text-[10px] text-[var(--accent-lime)] font-semibold shrink-0 uppercase bg-[var(--accent-lime-muted)] px-2 py-0.5 rounded border border-[var(--accent-lime)]/20">
+              <span className="text-[11px] text-[var(--acc-text)] font-medium shrink-0 bg-[var(--acc-muted)] px-2 py-0.5 rounded border border-[var(--acc)]/25">
                 Delivered
               </span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center gap-2.5 text-xs font-mono text-[var(--text-secondary)]">
-              <Clock className="w-4 h-4 text-[var(--accent-lime)] shrink-0" aria-hidden="true" />
+              <Clock className="w-4 h-4 text-[var(--mute)] shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>
-                Response SLA: <strong className="text-[var(--text-primary)]">Within 24 Hours</strong>
+                Response SLA: <strong className="text-[var(--text-primary)] font-medium">Within 24 hours</strong>
               </span>
             </div>
           </div>
@@ -125,7 +120,7 @@ export function ThankYouView() {
           >
             <div className="flex items-center justify-between text-xs font-mono text-[var(--text-tertiary)]">
               <span>Automatic redirect in progress</span>
-              <span className="font-semibold text-[var(--accent-lime)] tabular-nums">
+              <span className="font-medium text-[var(--acc-text)] tabular-nums">
                 {secondsLeft}s remaining
               </span>
             </div>
@@ -136,7 +131,7 @@ export function ThankYouView() {
               aria-hidden="true"
             >
               <div
-                className="h-full bg-[var(--accent-lime)] rounded-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(163,230,53,0.6)]"
+                className="h-full bg-[var(--acc)] rounded-full transition-[width] duration-1000 ease-linear"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
