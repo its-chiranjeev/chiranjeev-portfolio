@@ -54,13 +54,13 @@ export function Button({
   };
 
   const sizeStyles: Record<ButtonSize, string> = {
-    sm: "px-3 py-1.5 text-xs rounded-lg min-h-[34px]",
+    sm: "px-3 py-1.5 text-xs rounded-lg min-h-[36px]",
     md: "px-4 py-2 text-sm rounded-lg min-h-[40px]",
     lg: "px-6 py-3 text-base rounded-lg font-medium min-h-[48px]",
   };
 
   const combinedClassName = cn(
-    "inline-flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus-visible:outline-none",
+    "inline-flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus-visible:outline-none",
     variantStyles[variant],
     sizeStyles[size],
     className

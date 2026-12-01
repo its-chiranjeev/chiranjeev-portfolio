@@ -62,7 +62,7 @@ export function CRMonogramSvg({
           width="48"
           height="48"
           rx="11"
-          className="fill-[var(--bg-surface-elevated)] stroke-[var(--border-subtle)] transition-colors group-hover:stroke-[var(--accent-lime)]"
+          className="fill-[var(--bg-surface-elevated)] stroke-[var(--border-subtle)] transition-colors group-hover:stroke-[var(--acc)]"
           strokeWidth="1.5"
         />
       )}
@@ -84,10 +84,10 @@ export function CRMonogramSvg({
         strokeLinejoin="round"
       />
 
-      {/* Letter 'R' Dynamic Diagonal Leg (Lime Accent) */}
+      {/* Letter 'R' Dynamic Diagonal Leg (Accent) */}
       <path
         d="M31.5 24.5L37.5 33.5"
-        stroke={mono ? "currentColor" : "var(--accent-lime, #a3e635)"}
+        stroke={mono ? "currentColor" : "var(--acc)"}
         strokeWidth="3.5"
         strokeLinecap="round"
         className="transition-colors"
@@ -98,7 +98,7 @@ export function CRMonogramSvg({
         cx="21.5"
         cy="24"
         r="1.5"
-        fill={mono ? "currentColor" : "var(--accent-lime, #a3e635)"}
+        fill={mono ? "currentColor" : "var(--acc)"}
         className="transition-colors"
       />
     </svg>
@@ -128,25 +128,18 @@ export function CRLogo({
         className={`relative flex flex-col items-center justify-center ${className}`}
         aria-label="Chiranjeev Rastogi Brand System Initializing"
       >
-        {/* Ambient neon lime glow */}
-        <div
-          className="absolute inset-0 rounded-2xl bg-[var(--accent-lime)] opacity-20 blur-xl animate-pulse pointer-events-none"
-          aria-hidden="true"
-        />
-
         {/* Squircle Emblem Container */}
-        <div className="relative p-2.5 rounded-2xl bg-[#0e0e14] border border-[var(--border-subtle)] shadow-[0_0_30px_rgba(163,230,53,0.18)]">
+        <div className="relative p-2.5 rounded-2xl bg-[var(--surf)] border border-[var(--border-subtle)]">
           <CRMonogramSvg size={loaderSize} mono={mono} />
         </div>
 
         {/* Wordmark below loader emblem */}
         <div className="mt-3 text-center font-mono">
-          <span className="text-sm font-bold tracking-wider text-[var(--text-primary)] block">
-            CHIRANJEEV RASTOGI
+          <span className="text-sm font-medium text-[var(--text-primary)] block">
+            Chiranjeev Rastogi
           </span>
-          <span className="text-[10px] tracking-widest uppercase text-[var(--accent-lime)] font-semibold flex items-center justify-center gap-1.5 mt-0.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-lime)] animate-ping" />
-            SOFTWARE ENGINEER
+          <span className="text-xs text-[var(--mute)] mt-0.5 block">
+            Software Engineer
           </span>
         </div>
       </div>
@@ -158,15 +151,15 @@ export function CRLogo({
     const navSize = size ?? 28;
     const content = (
       <div className={`flex items-center gap-2.5 group cursor-pointer ${className}`}>
-        <div className="rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] flex items-center justify-center p-1 group-hover:border-[var(--accent-lime)] group-hover:shadow-[0_0_12px_rgba(163,230,53,0.25)] transition-all">
+        <div className="rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] flex items-center justify-center p-1 group-hover:border-[var(--border-strong)] transition-colors">
           <CRMonogramSvg size={navSize} mono={mono} />
         </div>
         <div className="flex flex-col">
-          <span className="font-semibold text-sm tracking-tight text-[var(--text-primary)] group-hover:text-[var(--text-primary)] transition-colors leading-tight">
+          <span className="font-medium text-sm text-[var(--text-primary)] leading-tight">
             Chiranjeev Rastogi
           </span>
           {showSubtitle && (
-            <span className="text-[10px] font-mono text-[var(--text-tertiary)] group-hover:text-[var(--accent-lime)] transition-colors leading-tight">
+            <span className="text-[11px] font-mono text-[var(--text-tertiary)] group-hover:text-[var(--acc-text)] transition-colors leading-tight">
               {subtitle}
             </span>
           )}
@@ -191,14 +184,14 @@ export function CRLogo({
     const content = (
       <div className={`flex items-center gap-3 group ${className}`}>
         {withBadge ? (
-          <div className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] flex items-center justify-center p-1.5 group-hover:border-[var(--accent-lime)] group-hover:shadow-[0_0_12px_rgba(163,230,53,0.2)] transition-all">
+          <div className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] flex items-center justify-center p-1.5 group-hover:border-[var(--border-strong)] transition-colors">
             <CRMonogramSvg size={wmSize} mono={mono} />
           </div>
         ) : (
           <CRMonogramSvg size={wmSize} mono={mono} />
         )}
         <div className="flex flex-col">
-          <span className="font-bold text-base tracking-tight text-[var(--text-primary)]">
+          <span className="font-medium text-base text-[var(--text-primary)]">
             Chiranjeev Rastogi
           </span>
           {showSubtitle && (

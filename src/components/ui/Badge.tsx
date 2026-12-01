@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import React from "react";
 
-export type BadgeVariant = "default" | "lime" | "outline" | "subtle";
+export type BadgeVariant = "default" | "lime" | "accent" | "outline" | "subtle";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
@@ -15,21 +15,24 @@ export function Badge({
   className,
   ...props
 }: BadgeProps) {
+  const accentStyle =
+    "bg-[var(--acc-muted)] text-[var(--acc-text)] border border-[var(--acc)]/25 font-medium";
+
   const variantStyles: Record<BadgeVariant, string> = {
     default:
       "bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]",
-    lime:
-      "bg-[var(--accent-lime-muted)] text-[var(--accent-lime)] border border-[var(--accent-lime)]/30 font-medium",
+    lime: accentStyle,
+    accent: accentStyle,
     outline:
       "bg-transparent text-[var(--text-primary)] border border-[var(--border-strong)]",
     subtle:
-      "bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] border border-[var(--border-subtle)]/50",
+      "bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] border border-[var(--border-subtle)]",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono tracking-tight transition-colors",
+        "inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono transition-colors",
         variantStyles[variant],
         className
       )}

@@ -117,7 +117,7 @@ export function calculateTargetY(
 /**
  * Core GSAP Smooth Scroll function.
  * Smoothly animates window scroll position to a target element or position with:
- * - Fixed navbar offset support (default: 64px)
+ * - Fixed navbar offset support (default: 96px)
  * - Duration ~0.9s with "power2.inOut" easing
  * - overwrite: "auto" to prevent conflicting animations on rapid repeated clicks
  * - Respects prefers-reduced-motion (instant jump)
@@ -131,7 +131,7 @@ export async function scrollToTarget(
   if (typeof window === "undefined") return;
 
   const {
-    offset = 64,
+    offset = 96,
     duration = 0.9,
     ease = "power2.inOut",
     updateHash = false,
@@ -240,7 +240,7 @@ export function useHashScroll() {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           scrollToTarget(hash, {
-            offset: 64,
+            offset: 96,
             updateHash: false,
           });
         });

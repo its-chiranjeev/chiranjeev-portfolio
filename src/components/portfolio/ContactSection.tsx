@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { Badge } from "@/components/ui/Badge";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 import {
@@ -10,7 +10,7 @@ import {
   LeetCodeIcon,
 } from "@/components/ui/icons";
 import { SiteConfig } from "@/types/site";
-import { Clock, Mail, Phone, Terminal, Send } from "lucide-react";
+import { Mail, Phone, Send } from "lucide-react";
 
 interface ContactSectionProps {
   site: SiteConfig;
@@ -21,80 +21,88 @@ export function ContactSection({ site }: ContactSectionProps) {
   const rawTel = verifiedPhone ? verifiedPhone.replace(/\s+/g, "") : "";
 
   return (
-    <section id="contact" className="py-20 lg:py-24 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-      <Container size="default">
+    <section
+      id="contact"
+      className="py-20 sm:py-24 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+    >
+      <Container size="wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
-          
-          {/* =========================================================================
-              LEFT COLUMN — CONTACT INTRODUCTION & COMPACT INFO CARDS
-              ========================================================================= */}
+          {/* Left Column: Editorial Intro & Direct Channels */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              {/* Eyebrow */}
-              <div className="flex items-center gap-2 mb-3">
-                <span className="font-mono text-xs font-semibold text-[var(--accent-lime)]">
-                  /06
-                </span>
-                <Badge variant="lime">CONTACT US</Badge>
-              </div>
-
-              {/* Prominent Heading */}
-              <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[var(--text-primary)] leading-[1.15] mb-4">
-                Get in touch today.
+              <SectionHeading badge="Contact" title="" className="mb-0" />
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)] mb-4">
+                Let&apos;s build{" "}
+                <em className="serif text-[var(--acc-text)] not-italic">
+                  together.
+                </em>
               </h2>
 
-              {/* Supporting Description */}
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-8">
-                Have an engineering role, technical consultation, or backend systems collaboration in mind? Reach out directly via email, phone, or send an inquiry through the form.
+              <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-8 max-w-[54ch]">
+                Have an engineering role, technical consultation, or backend
+                systems collaboration in mind? Reach out directly via email,
+                phone, or the form.
               </p>
 
-              {/* Two Compact Contact Information Cards */}
-              <div className="space-y-3.5 mb-8">
-                {/* 1. Email Card */}
-                <div className="group p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-all duration-200 shadow-xs flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--accent-lime-muted)] border border-[var(--accent-lime)]/20 flex items-center justify-center shrink-0 text-[var(--accent-lime)]">
-                      <Mail className="w-4 h-4" aria-hidden="true" />
+              {/* Direct Contact Cards */}
+              <div className="space-y-4 mb-6">
+                {/* Email Card */}
+                <div className="group p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 transition-colors flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--acc-muted)] border border-[var(--acc)]/20 flex items-center justify-center shrink-0 text-[var(--acc-text)]">
+                      <Mail
+                        className="w-4 h-4"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
                     </div>
                     <div className="min-w-0">
-                      <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-0.5">
+                      <span className="block font-mono text-xs text-[var(--text-tertiary)] mb-0.5">
                         Email
                       </span>
                       <a
                         href={`mailto:${site.email}`}
-                        className="font-mono text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-lime)] transition-colors truncate block"
+                        className="font-mono text-sm font-medium text-[var(--text-primary)] hover:text-[var(--acc-text)] transition-colors truncate block"
                       >
                         {site.email}
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <a
                       href={`mailto:${site.email}`}
                       aria-label={`Send email to ${site.email}`}
                       title={`Send email to ${site.email}`}
-                      className="relative w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-lime)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] after:absolute after:-inset-1.5 sm:after:hidden after:content-['']"
+                      className="relative w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] after:absolute after:-inset-1.5 sm:after:hidden after:content-['']"
                     >
-                      <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Send
+                        className="w-4 h-4"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
                     </a>
                     <CopyEmailButton email={site.email} />
                   </div>
                 </div>
 
-                {/* 2. Phone Card (displayed only if verified phone number exists) */}
+                {/* Phone Card (displayed only if verified phone number exists) */}
                 {verifiedPhone && (
-                  <div className="group p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-all duration-200 shadow-xs flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[var(--accent-lime-muted)] border border-[var(--accent-lime)]/20 flex items-center justify-center shrink-0 text-[var(--accent-lime)]">
-                        <Phone className="w-4 h-4" aria-hidden="true" />
+                  <div className="group p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 transition-colors flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-[var(--acc-muted)] border border-[var(--acc)]/20 flex items-center justify-center shrink-0 text-[var(--acc-text)]">
+                        <Phone
+                          className="w-4 h-4"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
                       </div>
                       <div className="min-w-0">
-                        <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-0.5">
+                        <span className="block font-mono text-xs text-[var(--text-tertiary)] mb-0.5">
                           Phone
                         </span>
                         <a
                           href={`tel:${rawTel}`}
-                          className="font-mono text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-lime)] transition-colors truncate block"
+                          className="font-mono text-sm font-medium text-[var(--text-primary)] hover:text-[var(--acc-text)] transition-colors truncate block"
                         >
                           {verifiedPhone}
                         </a>
@@ -104,27 +112,28 @@ export function ContactSection({ site }: ContactSectionProps) {
                       href={`tel:${rawTel}`}
                       aria-label={`Call ${verifiedPhone}`}
                       title={`Call ${verifiedPhone}`}
-                      className="relative w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-lime)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shrink-0 after:absolute after:-inset-1.5 sm:after:hidden after:content-['']"
+                      className="relative w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shrink-0 after:absolute after:-inset-1.5 sm:after:hidden after:content-['']"
                     >
-                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Phone
+                        className="w-4 h-4"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 )}
               </div>
 
-              {/* Response Availability Banner */}
-              <div className="p-3.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center gap-3 text-xs font-mono mb-8">
-                <Clock className="w-4 h-4 text-[var(--accent-lime)] shrink-0" aria-hidden="true" />
-                <span className="text-[var(--text-secondary)]">
-                  Availability: <strong className="text-[var(--text-primary)] font-semibold">Usually responds within 1–2 business days</strong>
-                </span>
-              </div>
+              {/* Response Availability */}
+              <p className="text-xs font-mono text-[var(--text-tertiary)] mb-8">
+                Usually responds within 1–2 business days.
+              </p>
             </div>
 
             {/* Social Connection Row */}
             <div className="pt-5 border-t border-[var(--border-subtle)]">
-              <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] mb-3">
-                Connect on Socials
+              <span className="block font-mono text-xs text-[var(--text-tertiary)] mb-3">
+                Profiles
               </span>
               <div className="flex flex-wrap items-center gap-2">
                 <a
@@ -132,9 +141,9 @@ export function ContactSection({ site }: ContactSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
-                  className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-all after:absolute after:-inset-1 sm:after:hidden after:content-['']"
+                  className="relative inline-flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-colors after:absolute after:-inset-1 sm:after:hidden after:content-['']"
                 >
-                  <GithubIcon className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
+                  <GithubIcon className="w-4 h-4 text-[var(--mute)]" />
                   <span>GitHub</span>
                 </a>
                 <a
@@ -142,9 +151,9 @@ export function ContactSection({ site }: ContactSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
-                  className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-all after:absolute after:-inset-1 sm:after:hidden after:content-['']"
+                  className="relative inline-flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-colors after:absolute after:-inset-1 sm:after:hidden after:content-['']"
                 >
-                  <LinkedinIcon className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
+                  <LinkedinIcon className="w-4 h-4 text-[var(--mute)]" />
                   <span>LinkedIn</span>
                 </a>
                 <a
@@ -152,9 +161,9 @@ export function ContactSection({ site }: ContactSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X Profile"
-                  className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-all after:absolute after:-inset-1 sm:after:hidden after:content-['']"
+                  className="relative inline-flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-colors after:absolute after:-inset-1 sm:after:hidden after:content-['']"
                 >
-                  <XIcon className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
+                  <XIcon className="w-4 h-4 text-[var(--mute)]" />
                   <span>X</span>
                 </a>
                 <a
@@ -162,38 +171,30 @@ export function ContactSection({ site }: ContactSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LeetCode Profile"
-                  className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-all after:absolute after:-inset-1 sm:after:hidden after:content-['']"
+                  className="relative inline-flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono transition-colors after:absolute after:-inset-1 sm:after:hidden after:content-['']"
                 >
-                  <LeetCodeIcon className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
+                  <LeetCodeIcon className="w-4 h-4 text-[var(--mute)]" />
                   <span>LeetCode</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* =========================================================================
-              RIGHT COLUMN — CONTACT FORM PANEL (VISUALLY DISTINCT SURFACE)
-              ========================================================================= */}
+          {/* Right Column: Contact Form Panel */}
           <div className="lg:col-span-7">
-            <Card className="p-6 sm:p-8 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xl rounded-2xl relative">
-              {/* Form Panel Header */}
+            <Card className="p-6 sm:p-8 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl relative">
               <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
-                <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[var(--accent-lime)]" aria-hidden="true" />
-                  <h3 className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                    Send a Direct Message
-                  </h3>
-                </div>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--accent-lime-muted)] text-[var(--accent-lime)] border border-[var(--accent-lime)]/20 shrink-0">
-                  WEB3FORMS INTEGRATED
+                <h3 className="font-mono text-sm font-medium text-[var(--text-primary)]">
+                  Send a direct message
+                </h3>
+                <span className="text-xs font-mono text-[var(--mute)] shrink-0">
+                  Web3Forms
                 </span>
               </div>
 
-              {/* Renders complete existing ContactForm */}
               <ContactForm />
             </Card>
           </div>
-
         </div>
       </Container>
     </section>

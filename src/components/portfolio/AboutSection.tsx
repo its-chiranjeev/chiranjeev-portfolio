@@ -1,101 +1,196 @@
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CheckCircle2, Code, Cpu, Database, Shield } from "lucide-react";
+import { CertificationItem, EducationItem } from "@/types/education";
+import { Award, Code, Cpu, Database, GraduationCap, Shield } from "lucide-react";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  education: EducationItem[];
+  certifications: CertificationItem[];
+}
+
+export function AboutSection({ education, certifications }: AboutSectionProps) {
+  const verifiedEducation = education.filter((item) => item.id === "bca-ccsu");
   const pillars = [
     {
       icon: Cpu,
-      title: "Full-Stack Application Architecture",
+      title: "Full-Stack Architecture",
       description:
-        "Building responsive Next.js and React user interfaces backed by modular NestJS and Node.js server pipelines with strict type safety.",
+        "Next.js and React interfaces backed by modular NestJS and Node.js server pipelines.",
     },
     {
       icon: Database,
-      title: "Relational Modeling & Migrations",
+      title: "Relational Modeling",
       description:
-        "Building structured PostgreSQL schemas with TypeORM, managing reproducible migrations, and writing optimized relational queries.",
+        "Structured PostgreSQL schemas with TypeORM migrations and optimized queries.",
     },
     {
       icon: Code,
-      title: "Modular Service & API Design",
+      title: "Service & API Design",
       description:
-        "Designing domain-driven microservices with clear boundaries, request pipeline DTO validation, and unified reverse-proxy gateways.",
+        "Domain-driven modules, DTO request validation, and documented REST contracts.",
     },
     {
       icon: Shield,
-      title: "Defensive Security & RBAC",
+      title: "Defensive Security",
       description:
-        "Enforcing stateless JWT sessions, strict role-based route guards, double-submit CSRF cookie protection, and rate limiting with Helmet.",
+        "Stateless JWT sessions, RBAC route guards, CSRF protection, Helmet, and rate limiting.",
     },
   ];
 
   return (
-    <section id="about" className="py-20 border-b border-[var(--border-subtle)]">
-      <Container>
-        <SectionHeading
-          badge="A LITTLE ABOUT ME"
-          number="01"
-          title="Engineering Focus & Background"
-          description="A software engineer committed to robust full-stack architecture, data integrity, and clean interface design."
-        />
+    <section id="about" className="py-20 sm:py-24 border-b border-[var(--border-subtle)]">
+      <Container size="wide">
+        <div className="mb-10 sm:mb-12 max-w-3xl">
+          <SectionHeading badge="About" title="" className="mb-0" />
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)]">
+            Clean interfaces on top of{" "}
+            <em className="serif text-[var(--acc-text)] not-italic">reliable</em>{" "}
+            systems.
+          </h2>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Narrative */}
-          <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            <p>
-              I am a <strong className="text-[var(--text-primary)] font-semibold">Software Engineer and Full-Stack Developer</strong> based in Ghaziabad, India. My engineering background focuses on building complete web applications—from modern React and Next.js frontend interfaces to scalable Node.js server architectures, resilient RESTful APIs, and transactional database systems.
-            </p>
-            <p>
-              During my internship at <strong className="text-[var(--text-primary)] font-semibold">Digixito Media Pvt. Ltd.</strong>, I contributed individual backend engineering across production platforms (<span className="text-[var(--accent-lime)] font-mono text-xs">Poojawala</span> and <span className="text-[var(--accent-lime)] font-mono text-xs">HiChandra</span>). My responsibilities encompassed multi-role authentication (RBAC), complex booking lifecycles, Razorpay payments, RazorpayX payouts, and automated PDF tax invoice pipelines.
-            </p>
-            <p>
-              In parallel, I develop and maintain independent, test-covered backend systems such as my open-source <strong className="text-[var(--text-primary)] font-semibold">NestJS URL Shortener</strong>, applying strict schema migrations, automated Jest and Supertest test suites, and OpenAPI contract documentation.
-            </p>
-            <p>
-              Currently, I am pursuing my <strong className="text-[var(--text-primary)] font-semibold">Master of Computer Applications (MCA)</strong> at Dr. A.P.J. Abdul Kalam Technical University (2026–2028), having completed my <strong className="text-[var(--text-primary)] font-semibold">Bachelor of Computer Applications (BCA)</strong> at CCSU in 2026.
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Narrative Biography + Consolidated BCA Education */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-[65ch]">
+              <p>
+                I am a{" "}
+                <strong className="text-[var(--text-primary)] font-medium">
+                  Software Engineer and Full-Stack Developer
+                </strong>{" "}
+                based in Ghaziabad, India. My engineering work focuses on building
+                complete web applications—from React and Next.js interfaces to
+                Node.js server architectures, RESTful APIs, and transactional
+                database systems.
+              </p>
+              <p>
+                During my internship at{" "}
+                <strong className="text-[var(--text-primary)] font-medium">
+                  Digixito Media Pvt. Ltd.
+                </strong>
+                , I contributed individual backend engineering across{" "}
+                <span className="text-[var(--text-primary)] font-mono text-sm">
+                  Poojawala
+                </span>{" "}
+                and{" "}
+                <span className="text-[var(--text-primary)] font-mono text-sm">
+                  HiChandra
+                </span>
+                : multi-role authentication (RBAC), booking lifecycles, Razorpay
+                payments, RazorpayX payouts, and automated PDF tax invoice
+                pipelines.
+              </p>
+              <p>
+                In parallel, I develop and maintain independent, test-covered
+                backend systems such as my open-source{" "}
+                <strong className="text-[var(--text-primary)] font-medium">
+                  NestJS URL Shortener
+                </strong>
+                , applying strict schema migrations, automated Jest and Supertest
+                test suites, and OpenAPI contract documentation.
+              </p>
+            </div>
 
-            <div className="pt-2">
-              <div className="flex flex-wrap gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-tertiary)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
-                  <span>Full-Stack Architecture</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-tertiary)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
-                  <span>REST & Microservices</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-tertiary)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 rounded-lg border border-[var(--border-subtle)]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
-                  <span>Relational Modeling & Testing</span>
-                </span>
+            {/* Integrated BCA Education & Verified Certifications */}
+            <div className="pt-6 border-t border-[var(--border-subtle)] space-y-4 max-w-[65ch]">
+              <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-tertiary)]">
+                <GraduationCap
+                  className="w-4 h-4 text-[var(--mute)]"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span>Education</span>
               </div>
+
+              {verifiedEducation.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-medium text-[var(--text-primary)]">
+                        {item.degree}
+                      </h3>
+                      <p className="font-mono text-xs text-[var(--acc-text)] mt-0.5">
+                        {item.institution}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-xs font-mono tabular-nums text-[var(--text-tertiary)]">
+                        {item.period}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-secondary)]">
+                        {item.status}
+                      </span>
+                    </div>
+                  </div>
+
+                  {item.highlights && item.highlights.length > 0 && (
+                    <ul className="space-y-1.5 text-sm text-[var(--text-secondary)] pt-2 border-t border-[var(--border-subtle)]">
+                      {item.highlights.map((highlight, index) => (
+                        <li
+                          key={index}
+                          className="flex items-start gap-2 leading-relaxed"
+                        >
+                          <span className="text-[var(--acc-text)] font-mono text-xs mt-1 shrink-0">
+                            &rsaquo;
+                          </span>
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+
+              {certifications.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  {certifications.map((cert) => (
+                    <div
+                      key={cert.id}
+                      className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-start gap-2.5"
+                    >
+                      <Award
+                        className="w-4 h-4 text-[var(--mute)] mt-0.5 shrink-0"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-[var(--text-primary)] truncate">
+                          {cert.title}
+                        </p>
+                        <p className="font-mono text-xs text-[var(--text-tertiary)]">
+                          {cert.issuer}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Right Column: Architectural Pillars */}
-          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+          {/* Right Column: Compact 2x2 Bento Grid */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <Card
                   key={pillar.title}
-                  className="p-5 bg-[var(--bg-surface)] hover:border-[var(--border-strong)] transition-all group"
+                  className="p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/50 transition-colors rounded-2xl flex flex-col justify-between"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="p-2 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--accent-lime)] group-hover:border-[var(--accent-lime)]/40 transition-colors shrink-0">
-                      <Icon className="w-4 h-4" />
+                  <div>
+                    <div className="w-9 h-9 rounded-lg bg-[var(--acc-muted)] border border-[var(--acc)]/20 text-[var(--acc-text)] flex items-center justify-center mb-4">
+                      <Icon className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
+                    <h3 className="text-base font-medium text-[var(--text-primary)] mb-1.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {pillar.description}
+                    </p>
                   </div>
                 </Card>
               );
