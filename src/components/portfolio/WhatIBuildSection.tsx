@@ -1,11 +1,6 @@
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Layers, Radio, Server, ShieldCheck } from "lucide-react";
 
 interface CapabilityGroup {
-  number: string;
-  icon: typeof Server;
   title: string;
   summary: string;
   capabilities: string[];
@@ -13,53 +8,41 @@ interface CapabilityGroup {
 
 const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
-    number: "01",
-    icon: Server,
     title: "Backend Systems & APIs",
-    summary:
-      "Modular server architectures built with Node.js, NestJS, and TypeScript for production workflows.",
+    summary: "Modular server architectures with Node.js, NestJS, and TypeScript.",
     capabilities: [
-      "REST API design with DTO validation and OpenAPI (Swagger) documentation",
-      "Stateless JWT authentication and role-based access control (RBAC)",
-      "Razorpay payments, RazorpayX vendor payouts, and webhook verification",
-      "Relational PostgreSQL schemas, TypeORM migrations, and PDF invoice pipelines",
+      "REST design, DTO validation, Swagger",
+      "Stateless JWT and RBAC",
+      "Razorpay, RazorpayX, webhooks",
+      "PostgreSQL, TypeORM migrations",
     ],
   },
   {
-    number: "02",
-    icon: Layers,
     title: "Full-Stack Applications",
-    summary:
-      "End-to-end web applications pairing React and Next.js interfaces with reliable backend APIs.",
+    summary: "React and Next.js interfaces on top of dependable APIs.",
     capabilities: [
-      "Responsive user interfaces, multi-role dashboards, and admin portals",
-      "App Router server/client rendering and clean API integration",
-      "Accessible form workflows, client-side validation, and theme systems",
-      "Component-driven UI structured for maintainability",
+      "Multi-role dashboards and admin portals",
+      "App Router server/client rendering",
+      "Accessible form workflows",
+      "Component-driven UI",
     ],
   },
   {
-    number: "03",
-    icon: Radio,
     title: "Real-Time Applications",
-    summary:
-      "Event-driven communication channels for live status updates and multi-party coordination.",
+    summary: "Event-driven channels for live status and coordination.",
     capabilities: [
-      "WebSocket and Socket.IO full-duplex channels",
-      "Real-time booking lifecycle updates and technician dispatch events",
-      "In-app notifications and state synchronization across client roles",
+      "WebSocket / Socket.IO channels",
+      "Booking and technician dispatch updates",
+      "In-app notifications",
     ],
   },
   {
-    number: "04",
-    icon: ShieldCheck,
     title: "Tested & Hardened Services",
-    summary:
-      "Defensive engineering practices applied across API boundaries and local development environments.",
+    summary: "Defensive practices at every API boundary.",
     capabilities: [
-      "Automated unit and integration testing with Jest and Supertest",
-      "Rate limiting (@nestjs/throttler), Helmet headers, CORS, and CSRF protection",
-      "Reproducible local environments with Docker Compose and Git workflows",
+      "Automated Jest and Supertest suites",
+      "Rate limiting, Helmet, CORS, CSRF",
+      "Docker Compose and Git workflows",
     ],
   },
 ];
@@ -68,72 +51,40 @@ export function WhatIBuildSection() {
   return (
     <section
       id="what-i-build"
-      className="py-20 sm:py-24 border-b border-[var(--border-subtle)]"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
     >
-      <Container size="wide">
-        <div className="mb-10 sm:mb-12 max-w-3xl">
-          <SectionHeading badge="What I Build" title="" className="mb-0" />
-          <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)]">
+      <Container size="reference">
+        {/* Reference Eyebrow & Editorial Heading */}
+        <div className="mb-8 min-[901px]:mb-10">
+          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+            What I Build
+          </span>
+          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
             Systems built for{" "}
-            <em className="serif text-[var(--acc-text)] not-italic">
-              reliability.
-            </em>
+            <em className="not-italic text-[var(--acc)]">reliability.</em>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[var(--text-secondary)] max-w-[60ch] leading-relaxed">
-            Engineering capabilities grounded in shipped project work and
-            production backend experience.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {CAPABILITY_GROUPS.map((group) => {
-            const Icon = group.icon;
-            return (
-              <Card
-                key={group.title}
-                className="p-6 sm:p-7 bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 transition-colors rounded-2xl flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4 mb-5">
-                    <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-[var(--acc-muted)] border border-[var(--acc)]/20 text-[var(--acc-text)] flex items-center justify-center shrink-0">
-                        <Icon
-                          className="w-4 h-4"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-medium text-[var(--text-primary)] tracking-tight">
-                          {group.title}
-                        </h3>
-                        <p className="text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
-                          {group.summary}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs tabular-nums text-[var(--text-tertiary)] shrink-0">
-                      {group.number}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-2.5 pt-4 border-t border-[var(--border-subtle)] text-sm text-[var(--text-secondary)]">
-                    {group.capabilities.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 leading-relaxed"
-                      >
-                        <span className="text-[var(--acc-text)] font-mono text-xs mt-1 shrink-0">
-                          &rsaquo;
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Card>
-            );
-          })}
+        {/* Reference 4-Column .caps Grid */}
+        <div className="grid grid-cols-4 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1 gap-[14px]">
+          {CAPABILITY_GROUPS.map((group) => (
+            <div
+              key={group.title}
+              className="rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px] flex flex-col"
+            >
+              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-2">
+                {group.title}
+              </h3>
+              <p className="text-[15px] text-[var(--sec)] leading-[1.55] m-0">
+                {group.summary}
+              </p>
+              <ul className="list-disc pl-4 mt-3 text-[14px] text-[var(--sec)] space-y-1.5">
+                {group.capabilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

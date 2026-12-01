@@ -1,14 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CertificateModal } from "@/components/ui/CertificateModal";
 import { TechLogo } from "@/components/ui/TechLogo";
 import { ExperienceCertificate, ExperienceItem } from "@/types/experience";
-import { Calendar, Code2, FileText, MapPin, ShieldCheck } from "lucide-react";
+import { FileText } from "lucide-react";
 import Image from "next/image";
 
 interface ExperienceSectionProps {
@@ -22,79 +19,52 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-24 border-b border-[var(--border-subtle)]"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
     >
-      <Container size="wide">
-        <div className="mb-10 sm:mb-12 max-w-3xl">
-          <SectionHeading badge="Experience" title="" className="mb-0" />
-          <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)]">
+      <Container size="reference">
+        {/* Reference Eyebrow & Editorial Heading */}
+        <div className="mb-8 min-[901px]:mb-10">
+          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+            Experience
+          </span>
+          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
             Engineering in{" "}
-            <em className="serif text-[var(--acc-text)] not-italic">
-              production.
-            </em>
+            <em className="not-italic text-[var(--acc)]">production.</em>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[var(--text-secondary)] max-w-[60ch] leading-relaxed">
+          <p className="text-[var(--sec)] max-w-[640px] leading-[1.6]">
             Professional backend internship at Digixito Media Pvt. Ltd. alongside
             independent full-stack and API engineering.
           </p>
         </div>
 
-        {/* Editorial Vertical Timeline */}
-        <div className="relative space-y-10 sm:pl-12 before:hidden sm:before:block before:absolute before:left-[19px] before:top-3 before:bottom-3 before:w-px before:bg-[var(--border-subtle)]">
+        {/* Reference Vertical Timeline (.tl) */}
+        <div className="relative pl-[30px] border-l-2 border-[var(--line)] ml-[6px]">
           {experiences.map((exp) => {
             const isInternship = exp.employmentType === "Internship";
+            const metaLabel = isInternship
+              ? `PROFESSIONAL INTERNSHIP · ${exp.period.toUpperCase()} · ${exp.location.toUpperCase()}`
+              : `INDEPENDENT DEVELOPMENT · ${exp.period.toUpperCase()} · ${exp.location.toUpperCase()}`;
+
             return (
-              <div key={exp.id} className="relative">
-                {/* Timeline Marker Node */}
-                <div
-                  className={`hidden sm:flex absolute -left-12 top-2 w-10 h-10 rounded-full border items-center justify-center overflow-hidden ${
-                    isInternship
-                      ? "border-[var(--acc)]/40 bg-[var(--bg-surface)] shadow-sm"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--mute)]"
-                  }`}
-                >
-                  {exp.logo ? (
-                    <Image
-                      src={exp.logo}
-                      alt={`${exp.company} logo`}
-                      width={40}
-                      height={40}
-                      className="w-full h-full object-contain bg-white dark:bg-black p-1.5"
-                    />
-                  ) : (
-                    <Code2 className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  )}
-                </div>
+              <div
+                key={exp.id}
+                className="relative mb-[30px] last:mb-0 before:content-[''] before:absolute before:-left-[39px] before:top-2 before:w-4 before:h-4 before:rounded-full before:bg-[var(--bg)] before:border-[3px] before:border-[var(--acc)]"
+              >
+                <div className="rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px]">
+                  {/* Metadata Line */}
+                  <div className="font-mono text-[12px] text-[var(--sec)] mb-2 leading-relaxed">
+                    {metaLabel}
+                  </div>
 
-                <Card className="p-6 sm:p-8 bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 transition-colors rounded-2xl">
-                  {/* Editorial Header */}
-                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 mb-6">
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant={isInternship ? "accent" : "default"}>
-                          {isInternship
-                            ? "Professional Internship"
-                            : "Independent Development"}
-                        </Badge>
-                        {exp.certificate && (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-mono py-0.5 px-2.5 rounded-md bg-[var(--acc-muted)] text-[var(--acc-text)] border border-[var(--acc)]/25">
-                            <ShieldCheck
-                              className="w-3.5 h-3.5 text-[var(--acc-text)] shrink-0"
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                            />
-                            <span>Verified 6-month credential</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-[var(--text-primary)]">
+                  {/* Role & Company */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-[22px] sm:text-[24px] font-bold text-[var(--text)] m-0 tracking-[-0.02em]">
                         {exp.role}
                       </h3>
-
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2 mt-1.5">
                         {exp.logo && (
-                          <div className="w-5 h-5 rounded overflow-hidden bg-white dark:bg-black border border-[var(--border-subtle)] shrink-0 flex items-center justify-center p-0.5 sm:hidden">
+                          <span className="w-5 h-5 rounded overflow-hidden bg-white dark:bg-black border border-[var(--line)] inline-flex items-center justify-center p-0.5 shrink-0">
                             <Image
                               src={exp.logo}
                               alt={`${exp.company} logo`}
@@ -102,107 +72,61 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                               height={20}
                               className="object-contain"
                             />
-                          </div>
+                          </span>
                         )}
-                        <p className="font-mono text-sm text-[var(--acc-text)] font-medium">
+                        <p className="m-0 text-[var(--acc)] font-medium text-[15px]">
                           {exp.company}
+                          {isInternship ? " · 6 months" : ""}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row lg:flex-col lg:items-end gap-1.5 text-xs font-mono text-[var(--text-tertiary)] shrink-0">
-                      <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                        <Calendar
-                          className="w-3.5 h-3.5 text-[var(--mute)] shrink-0"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                        <span>{exp.period}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin
-                          className="w-3.5 h-3.5 text-[var(--mute)] shrink-0"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                        <span>{exp.location}</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Summary */}
-                  <p className="text-base text-[var(--text-secondary)] leading-relaxed mb-6 max-w-[65ch]">
-                    {exp.summary}
-                  </p>
-
-                  {/* Key Contributions */}
-                  <div className="mb-6">
-                    <h4 className="font-mono text-xs text-[var(--text-tertiary)] mb-3">
-                      Key contributions
-                    </h4>
-                    <ul className="space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-[68ch]">
-                      {exp.highlights.map((highlight, index) => (
-                        <li
-                          key={index}
-                          className="flex items-start gap-2.5 leading-relaxed"
-                        >
-                          <span className="text-[var(--acc-text)] font-mono text-sm mt-0.5 shrink-0">
-                            &rsaquo;
-                          </span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Stack Marks & Certificate Action */}
-                  <div className="pt-5 border-t border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div className="flex flex-wrap gap-2 items-center">
-                      <span className="text-xs font-mono text-[var(--text-tertiary)] mr-1">
-                        Stack:
-                      </span>
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-secondary)]"
-                        >
-                          <TechLogo
-                            name={tech}
-                            className="w-3.5 h-3.5 text-[var(--acc-text)] shrink-0"
-                          />
-                          <span>{tech}</span>
-                        </span>
-                      ))}
-                    </div>
-
                     {exp.certificate && (
-                      <div className="shrink-0 flex items-center justify-end">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setSelectedCertificate(exp.certificate || null)
-                          }
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--acc-muted)] text-[var(--text-primary)] hover:text-[var(--acc-text)] border border-[var(--border-subtle)] hover:border-[var(--acc)]/40 transition-colors cursor-pointer min-h-[40px] w-full sm:w-auto"
-                          aria-label={`View ${exp.certificate.title} for ${exp.company}`}
-                        >
-                          <FileText
-                            className="w-4 h-4 text-[var(--acc-text)]"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                          <span>View certificate</span>
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedCertificate(exp.certificate || null)
+                        }
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-mono font-medium bg-[var(--surf-2)] hover:border-[var(--acc)] text-[var(--text)] border border-[var(--line)] transition-colors cursor-pointer shrink-0 self-start sm:self-center"
+                        aria-label={`View ${exp.certificate.title} for ${exp.company}`}
+                      >
+                        <FileText
+                          className="w-3.5 h-3.5 text-[var(--acc)]"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>View certificate</span>
+                      </button>
                     )}
                   </div>
-                </Card>
+
+                  {/* Verified Contributions List (ul.pts) */}
+                  <ul className="list-disc pl-[18px] text-[var(--sec)] my-[14px] space-y-[7px] text-[15px] leading-[1.6]">
+                    {exp.highlights.map((highlight, index) => (
+                      <li key={index}>{highlight}</li>
+                    ))}
+                  </ul>
+
+                  {/* Compact Technology Tags (.tags) */}
+                  <div className="flex flex-wrap gap-[6px] pt-1">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center gap-1.5 font-mono text-[12px] px-[10px] py-[4px] rounded-[8px] bg-[var(--soft)] text-[var(--text)]"
+                      >
+                        <TechLogo name={tech} className="w-3.5 h-3.5 text-[var(--acc)] shrink-0" />
+                        <span>{tech}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             );
           })}
         </div>
       </Container>
 
-      {/* Certificate Modal Dialog */}
+      {/* Preserved Certificate Modal Dialog */}
       {selectedCertificate && (
         <CertificateModal
           isOpen={!!selectedCertificate}

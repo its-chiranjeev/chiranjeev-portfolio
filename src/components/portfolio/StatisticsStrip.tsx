@@ -24,16 +24,16 @@ export function StatisticsStrip({
   const stats: StatItem[] = [
     {
       value: internshipDuration,
-      label: "Backend Developer Internship",
+      label: "Backend developer internship",
     },
     {
       value: String(featuredProjectCount).padStart(2, "0"),
-      label: "Featured Projects",
+      label: "Featured projects",
       accent: true,
     },
     {
       value: String(skillCount),
-      label: "Verified Technical Skills",
+      label: "Verified technical skills",
     },
     {
       value: degreeCode,
@@ -44,31 +44,25 @@ export function StatisticsStrip({
   return (
     <section
       aria-label="Key Engineering Metrics"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+      className="py-8 min-[901px]:py-10 border-b border-[var(--line)] bg-[var(--bg)]"
     >
-      <Container size="wide">
-        <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
-          {stats.map((stat, idx) => (
+      <Container size="reference">
+        <div className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-[14px]">
+          {stats.map((stat) => (
             <div
               key={stat.label}
-              className={`py-7 sm:py-9 ${
-                idx % 2 === 1 ? "pl-6 md:pl-8" : "pr-6 md:pr-8"
-              } ${idx > 0 ? "md:px-8" : "md:pr-8"} ${
-                idx === stats.length - 1 ? "md:pr-0" : ""
-              }`}
+              className="rounded-[18px] bg-[var(--surf)] border border-[var(--line)] p-[18px] transition-colors hover:border-[var(--acc)]/50"
             >
-              <div
-                className={`text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.03em] leading-none tabular-nums mb-2 ${
-                  stat.accent
-                    ? "text-[var(--acc-text)]"
-                    : "text-[var(--text-primary)]"
+              <b
+                className={`block text-[30px] leading-tight font-bold tracking-[-0.03em] tabular-nums mb-1 ${
+                  stat.accent ? "text-[var(--acc)]" : "text-[var(--text)]"
                 }`}
               >
                 {stat.value}
-              </div>
-              <p className="text-xs sm:text-sm font-mono text-[var(--text-tertiary)]">
+              </b>
+              <small className="block text-[13px] text-[var(--sec)] leading-snug">
                 {stat.label}
-              </p>
+              </small>
             </div>
           ))}
         </div>

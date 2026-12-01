@@ -2,22 +2,25 @@
 
 @layer base {
   :root {
-    /* Ink-tinted Dark Theme (Default) */
-    --bg: #0b0d14;
-    --surf: #11141c;
-    --surf-2: #1a1e28;
-    --surf-3: #222734;
-    --line: rgba(238, 240, 245, 0.08);
-    --line-strong: rgba(238, 240, 245, 0.16);
-    --text: #f5f7fa;
-    --sec: #a3a9b8;
-    --mute: #7a8296;
-    --acc: #3b82f6;
-    --acc-ink: #080b11;
-    --acc-text: #60a5fa;
-    --acc-muted: rgba(59, 130, 246, 0.12);
+    /* Reference Dark Theme (Default) */
+    --bg: #0b0c11;
+    --surf: #13151d;
+    --surf-2: #1a1d28;
+    --surf-3: #222634;
+    --line: #242838;
+    --line-strong: #32384e;
+    --text: #eef0f6;
+    --sec: #8d92a3;
+    --mute: #8d92a3;
+    --acc: #9a8cff;
+    --acc2: #2ee6c5;
+    --acc-ink: #0b0c11;
+    --acc-text: #9a8cff;
+    --acc-muted: rgba(154, 140, 255, 0.12);
+    --soft: rgba(154, 140, 255, 0.1);
     --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
+    /* Compatibility Aliases */
     --bg-canvas: var(--bg);
     --bg-surface: var(--surf);
     --bg-surface-elevated: var(--surf-2);
@@ -31,19 +34,34 @@
     --text-tertiary: var(--mute);
 
     --accent-lime: var(--acc);
-    --accent-lime-hover: var(--acc-text);
+    --accent-lime-hover: #b2a7ff;
     --accent-lime-muted: var(--acc-muted);
     --accent-lime-fg: var(--acc-ink);
+    --accent-secondary: var(--acc2);
 
     --card: var(--surf);
     --card-border: var(--line);
     --ring: var(--acc);
     --focus-ring: var(--acc);
 
+    /* Restrained Glass Surface Tokens (Dark) */
+    --glass-bg: rgba(19, 21, 29, 0.78);
+    --glass-border: rgba(238, 240, 246, 0.08);
+    --glass-border-hover: rgba(154, 140, 255, 0.42);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.28);
+
+    /* Ambient Cursor Blue-Gradient Defaults (used by later CursorGlow phase) */
+    --mx: 50%;
+    --my: 50%;
+    --cursor-glow-opacity: 0;
+    --cursor-blue-1: rgba(59, 130, 246, 0.14);
+    --cursor-blue-2: rgba(96, 165, 250, 0.08);
+    --cursor-blue-border: rgba(147, 197, 253, 0.35);
+
     /* Button Tokens (Dark) */
     --btn-primary-bg: var(--acc);
     --btn-primary-fg: var(--acc-ink);
-    --btn-primary-hover: #60a5fa;
+    --btn-primary-hover: #b2a7ff;
 
     --btn-secondary-bg: var(--surf-2);
     --btn-secondary-fg: var(--text);
@@ -61,39 +79,41 @@
     --shadow-portrait: 0 8px 24px rgba(0, 0, 0, 0.45);
 
     /* Evidence & Status Badges (Dark) */
-    --badge-production-bg: rgba(76, 195, 138, 0.12);
-    --badge-production-fg: #4cc38a;
-    --badge-production-border: rgba(76, 195, 138, 0.24);
+    --badge-production-bg: rgba(46, 230, 197, 0.12);
+    --badge-production-fg: #2ee6c5;
+    --badge-production-border: rgba(46, 230, 197, 0.26);
 
-    --badge-portfolio-bg: rgba(59, 130, 246, 0.12);
-    --badge-portfolio-fg: #60a5fa;
-    --badge-portfolio-border: rgba(59, 130, 246, 0.24);
+    --badge-portfolio-bg: rgba(154, 140, 255, 0.12);
+    --badge-portfolio-fg: #9a8cff;
+    --badge-portfolio-border: rgba(154, 140, 255, 0.26);
 
     --badge-academic-bg: rgba(245, 158, 11, 0.12);
     --badge-academic-fg: #fbbf24;
     --badge-academic-border: rgba(245, 158, 11, 0.24);
 
-    --badge-learning-bg: rgba(163, 169, 184, 0.1);
-    --badge-learning-fg: #a3a9b8;
-    --badge-learning-border: rgba(163, 169, 184, 0.2);
+    --badge-learning-bg: rgba(141, 146, 163, 0.12);
+    --badge-learning-fg: #8d92a3;
+    --badge-learning-border: rgba(141, 146, 163, 0.22);
   }
 
   [data-theme="light"],
   .light {
-    /* Ink-tinted Light Theme */
-    --bg: #f5f7fa;
+    /* Reference Warm Stone Light Theme */
+    --bg: #f6f5f1;
     --surf: #ffffff;
-    --surf-2: #eceff4;
-    --surf-3: #e2e6ee;
-    --line: rgba(17, 24, 39, 0.09);
-    --line-strong: rgba(17, 24, 39, 0.18);
-    --text: #111827;
-    --sec: #4b5565;
-    --mute: #6b7487;
-    --acc: #2563eb;
+    --surf-2: #eceae2;
+    --surf-3: #e2e0d8;
+    --line: #e2e0d8;
+    --line-strong: #cbc8bc;
+    --text: #14151a;
+    --sec: #62656f;
+    --mute: #62656f;
+    --acc: #4f35e0;
+    --acc2: #0b8f7a;
     --acc-ink: #ffffff;
-    --acc-text: #1d4ed8;
-    --acc-muted: rgba(37, 99, 235, 0.09);
+    --acc-text: #4f35e0;
+    --acc-muted: rgba(79, 53, 224, 0.08);
+    --soft: rgba(79, 53, 224, 0.08);
 
     --bg-canvas: var(--bg);
     --bg-surface: var(--surf);
@@ -108,19 +128,31 @@
     --text-tertiary: var(--mute);
 
     --accent-lime: var(--acc);
-    --accent-lime-hover: var(--acc-text);
+    --accent-lime-hover: #3f27c7;
     --accent-lime-muted: var(--acc-muted);
     --accent-lime-fg: var(--acc-ink);
+    --accent-secondary: var(--acc2);
 
     --card: var(--surf);
     --card-border: var(--line);
     --ring: var(--acc);
     --focus-ring: var(--acc);
 
+    /* Restrained Glass Surface Tokens (Light) */
+    --glass-bg: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(20, 21, 26, 0.09);
+    --glass-border-hover: rgba(79, 53, 224, 0.35);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(20, 21, 26, 0.05);
+
+    /* Ambient Cursor Blue-Gradient (Light) */
+    --cursor-blue-1: rgba(59, 130, 246, 0.11);
+    --cursor-blue-2: rgba(96, 165, 250, 0.06);
+    --cursor-blue-border: rgba(59, 130, 246, 0.28);
+
     /* Button Tokens (Light) */
     --btn-primary-bg: var(--acc);
     --btn-primary-fg: var(--acc-ink);
-    --btn-primary-hover: var(--acc-text);
+    --btn-primary-hover: #3f27c7;
 
     --btn-secondary-bg: var(--surf);
     --btn-secondary-fg: var(--text);
@@ -135,41 +167,43 @@
     --btn-tertiary-hover-fg: var(--text);
 
     /* Restrained Layered Portrait Shadow */
-    --shadow-portrait: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-portrait: 0 8px 24px rgba(20, 21, 26, 0.06), 0 1px 2px rgba(20, 21, 26, 0.05);
 
     /* Evidence & Status Badges (Light) */
-    --badge-production-bg: #ecfdf5;
-    --badge-production-fg: #16a34a;
-    --badge-production-border: #bbf7d0;
+    --badge-production-bg: rgba(11, 143, 122, 0.1);
+    --badge-production-fg: #0b8f7a;
+    --badge-production-border: rgba(11, 143, 122, 0.25);
 
-    --badge-portfolio-bg: #eff6ff;
-    --badge-portfolio-fg: #1d4ed8;
-    --badge-portfolio-border: #bfdbfe;
+    --badge-portfolio-bg: rgba(79, 53, 224, 0.09);
+    --badge-portfolio-fg: #4f35e0;
+    --badge-portfolio-border: rgba(79, 53, 224, 0.22);
 
     --badge-academic-bg: #fffbeb;
     --badge-academic-fg: #92400e;
     --badge-academic-border: #fde68a;
 
-    --badge-learning-bg: #f1f5f9;
-    --badge-learning-fg: #475569;
-    --badge-learning-border: #cbd5e1;
+    --badge-learning-bg: #eceae2;
+    --badge-learning-fg: #474a54;
+    --badge-learning-border: #cbc8bc;
   }
 
   [data-theme="dark"],
   .dark {
-    --bg: #0b0d14;
-    --surf: #11141c;
-    --surf-2: #1a1e28;
-    --surf-3: #222734;
-    --line: rgba(238, 240, 245, 0.08);
-    --line-strong: rgba(238, 240, 245, 0.16);
-    --text: #f5f7fa;
-    --sec: #a3a9b8;
-    --mute: #7a8296;
-    --acc: #3b82f6;
-    --acc-ink: #080b11;
-    --acc-text: #60a5fa;
-    --acc-muted: rgba(59, 130, 246, 0.12);
+    --bg: #0b0c11;
+    --surf: #13151d;
+    --surf-2: #1a1d28;
+    --surf-3: #222634;
+    --line: #242838;
+    --line-strong: #32384e;
+    --text: #eef0f6;
+    --sec: #8d92a3;
+    --mute: #8d92a3;
+    --acc: #9a8cff;
+    --acc2: #2ee6c5;
+    --acc-ink: #0b0c11;
+    --acc-text: #9a8cff;
+    --acc-muted: rgba(154, 140, 255, 0.12);
+    --soft: rgba(154, 140, 255, 0.1);
     --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
     --bg-canvas: var(--bg);
@@ -185,19 +219,29 @@
     --text-tertiary: var(--mute);
 
     --accent-lime: var(--acc);
-    --accent-lime-hover: var(--acc-text);
+    --accent-lime-hover: #b2a7ff;
     --accent-lime-muted: var(--acc-muted);
     --accent-lime-fg: var(--acc-ink);
+    --accent-secondary: var(--acc2);
 
     --card: var(--surf);
     --card-border: var(--line);
     --ring: var(--acc);
     --focus-ring: var(--acc);
 
+    --glass-bg: rgba(19, 21, 29, 0.78);
+    --glass-border: rgba(238, 240, 246, 0.08);
+    --glass-border-hover: rgba(154, 140, 255, 0.42);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.28);
+
+    --cursor-blue-1: rgba(59, 130, 246, 0.14);
+    --cursor-blue-2: rgba(96, 165, 250, 0.08);
+    --cursor-blue-border: rgba(147, 197, 253, 0.35);
+
     /* Button Tokens (Dark) */
     --btn-primary-bg: var(--acc);
     --btn-primary-fg: var(--acc-ink);
-    --btn-primary-hover: #60a5fa;
+    --btn-primary-hover: #b2a7ff;
 
     --btn-secondary-bg: var(--surf-2);
     --btn-secondary-fg: var(--text);
@@ -213,26 +257,26 @@
 
     --shadow-portrait: 0 8px 24px rgba(0, 0, 0, 0.45);
 
-    --badge-production-bg: rgba(76, 195, 138, 0.12);
-    --badge-production-fg: #4cc38a;
-    --badge-production-border: rgba(76, 195, 138, 0.24);
+    --badge-production-bg: rgba(46, 230, 197, 0.12);
+    --badge-production-fg: #2ee6c5;
+    --badge-production-border: rgba(46, 230, 197, 0.26);
 
-    --badge-portfolio-bg: rgba(59, 130, 246, 0.12);
-    --badge-portfolio-fg: #60a5fa;
-    --badge-portfolio-border: rgba(59, 130, 246, 0.24);
+    --badge-portfolio-bg: rgba(154, 140, 255, 0.12);
+    --badge-portfolio-fg: #9a8cff;
+    --badge-portfolio-border: rgba(154, 140, 255, 0.26);
 
     --badge-academic-bg: rgba(245, 158, 11, 0.12);
     --badge-academic-fg: #fbbf24;
     --badge-academic-border: rgba(245, 158, 11, 0.24);
 
-    --badge-learning-bg: rgba(163, 169, 184, 0.1);
-    --badge-learning-fg: #a3a9b8;
-    --badge-learning-border: rgba(163, 169, 184, 0.2);
+    --badge-learning-bg: rgba(141, 146, 163, 0.12);
+    --badge-learning-fg: #8d92a3;
+    --badge-learning-border: rgba(141, 146, 163, 0.22);
   }
 }
 
 @theme {
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-space-grotesk), var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-script: var(--font-caveat), cursive, sans-serif;
@@ -278,7 +322,53 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Custom scrollbar matching Stitch design */
+/* Restrained Glass Utility Foundation (for selective card use) */
+.ref-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Phase 7: Scoped Restrained Glass Treatment on /portfolio Selected Cards & Tiles */
+.portfolio-experience [aria-label="Key Engineering Metrics"] .rounded-\[18px\],
+.portfolio-experience #stack [data-skill-tile]:not([aria-pressed="true"]),
+.portfolio-experience #about .rounded-\[22px\],
+.portfolio-experience #experience .rounded-\[22px\],
+.portfolio-experience #projects article,
+.portfolio-experience #what-i-build .rounded-\[22px\],
+.portfolio-experience #contact .rounded-\[22px\] {
+  background-color: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-experience #stack [data-skill-tile]:not([aria-pressed="true"]):hover {
+    border-color: var(--cursor-blue-border);
+    background-image: radial-gradient(
+      220px circle at 50% 25%,
+      var(--cursor-blue-2),
+      transparent 75%
+    );
+  }
+}
+
+/* Reference Blinking Terminal Caret */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ref-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -309,8 +399,8 @@ body {
 }
 
 .no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Accessibility: Reduced motion support */
@@ -341,7 +431,6 @@ body {
 }
 
 /* Fail-open intro visibility guard */
-/* When .intro-active is present, prevent content flash before introduction overlay mounts */
 html.intro-active #main-content-wrapper {
   opacity: 0;
   pointer-events: none;
@@ -351,7 +440,6 @@ html.intro-active #main-content-wrapper {
   transition: opacity 0.3s ease-out;
 }
 
-/* Fail-open safety animation: restores content visibility after 5s if JavaScript hangs */
 @keyframes failOpenSafety {
   to {
     opacity: 1 !important;

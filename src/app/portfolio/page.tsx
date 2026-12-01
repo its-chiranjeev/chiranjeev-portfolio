@@ -9,6 +9,7 @@ import { SkillsSection } from "@/components/portfolio/SkillsSection";
 import { StatisticsStrip } from "@/components/portfolio/StatisticsStrip";
 import { TechMarquee } from "@/components/portfolio/TechMarquee";
 import { WhatIBuildSection } from "@/components/portfolio/WhatIBuildSection";
+import { CursorGlow } from "@/components/ui/CursorGlow";
 import {
   getAllSkills,
   getCertifications,
@@ -94,12 +95,14 @@ export default function PortfolioPage() {
     verifiedTechNames.some((entry) => entry.includes(label.toLowerCase()))
   );
 
-  const primaryDegree = education[0];
+  const primaryDegree =
+    education.find((item) => item.id === "bca-ccsu") ?? education[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="portfolio-experience relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <CursorGlow />
       <PortfolioNavbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 relative z-10">
         <PortfolioHero
           name={site.name}
           title={site.title}
