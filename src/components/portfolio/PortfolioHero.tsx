@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { Button } from "@/components/ui/Button";
+import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { scrollToTarget } from "@/lib/smoothScroll";
-import { ArrowDown, Download, Mail } from "lucide-react";
+
+const ROLES = [
+  "Full Stack Developer",
+  "Software Developer",
+  "Backend Developer",
+  "API & System Design",
+] as const;
 
 interface PortfolioHeroProps {
-  name: string;
+  name?: string;
   title?: string;
   location: string;
 }
@@ -15,48 +20,45 @@ interface PortfolioHeroProps {
 export function PortfolioHero({
   location = "Ghaziabad, India",
 }: PortfolioHeroProps) {
-  const heroRef = useRef<HTMLElement>(null);
+  const [typedText, setTypedText] = useState<string>(ROLES[0]);
 
+  // Reference typewriter loop with blinking caret & reduced-motion fallback
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      return;
+    }
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
 
-    let ctx: { revert: () => void } | null = null;
+    const tick = () => {
+      const word = ROLES[roleIndex];
+      charIndex += deleting ? -1 : 1;
+      setTypedText(word.slice(0, charIndex));
 
-    const runReveal = async () => {
-      try {
-        const { default: gsap } = await import("gsap");
-        ctx = gsap.context(() => {
-          const items = el.querySelectorAll("[data-hero-reveal]");
-          if (items.length > 0) {
-            gsap.fromTo(
-              items,
-              { y: 18, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.6,
-                stagger: 0.08,
-                ease: "power2.out",
-                clearProps: "transform,opacity",
-              }
-            );
-          }
-        }, el);
-      } catch {
-        // Content remains visible by default if GSAP fails to load
+      let delay = deleting ? 30 : 70;
+      if (!deleting && charIndex === word.length) {
+        deleting = true;
+        delay = 1500;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % ROLES.length;
+        delay = 300;
       }
+
+      timerId = setTimeout(tick, delay);
     };
 
-    runReveal();
+    timerId = setTimeout(() => {
+      setTypedText("");
+      timerId = setTimeout(tick, 120);
+    }, 500);
 
     return () => {
-      ctx?.revert();
+      if (timerId !== null) clearTimeout(timerId);
     };
   }, []);
 
@@ -74,123 +76,74 @@ export function PortfolioHero({
   };
 
   return (
-    <section
-      ref={heroRef}
+    <header
       id="hero"
       aria-label="Introduction"
-      className="relative overflow-hidden border-b border-[var(--line)] pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
+      className="pt-[64px] pb-[52px] min-[901px]:pt-[88px] min-[901px]:pb-[70px] border-b border-[var(--line)]"
     >
-      {/* Subtle Architectural Grid Background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-30 [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:80px_80px] [-webkit-mask-image:radial-gradient(ellipse_at_60%_30%,#000_0,transparent_72%)] [mask-image:radial-gradient(ellipse_at_60%_30%,#000_0,transparent_72%)]"
-      />
-
-      {/* Restrained Top-Right Cobalt Ambient Wash */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 right-[10%] w-[520px] h-[520px] rounded-full pointer-events-none opacity-[0.07]"
-        style={{
-          background: "radial-gradient(circle, var(--acc) 0%, transparent 68%)",
-        }}
-      />
-
-      <Container size="wide" className="relative z-10">
-        {/* Compact Availability & Location Label */}
-        <div
-          data-hero-reveal
-          className="inline-flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-mono text-[var(--mute)] border border-[var(--line)] rounded-full px-3.5 py-1.5 mb-8 sm:mb-10 bg-[var(--surf)]/75"
-        >
-          <span
-            className="w-2 h-2 rounded-full bg-[var(--acc)] shrink-0"
+      <Container size="reference">
+        {/* Availability & Location Pill */}
+        <span className="inline-flex items-center gap-2 font-mono text-[12px] px-[14px] py-[6px] border border-[var(--line)] rounded-full bg-[var(--surf)] text-[var(--sec)] max-w-full">
+          <i
             aria-hidden="true"
+            className="w-2 h-2 rounded-full bg-[#22c55e] shrink-0 animate-pulse motion-reduce:animate-none"
           />
-          <span className="text-[var(--text)] font-medium">
-            Software Engineer | Full-Stack Developer
-          </span>
-          <span className="text-[var(--line-strong)]" aria-hidden="true">
-            ·
-          </span>
-          <span>{location}</span>
-        </div>
+          <span className="truncate">Open to work · {location}</span>
+        </span>
 
-        {/* Full-Width Oversized Split-Line Editorial Heading */}
-        <h1
-          data-hero-reveal
-          className="text-[clamp(50px,11.8vw,168px)] font-semibold tracking-[-0.05em] leading-[0.88] text-[var(--text)] mb-10 sm:mb-12"
-        >
-          <span className="block">Chiranjeev</span>
-          <span className="block">
-            <span
-              className="text-transparent"
-              style={{ WebkitTextStroke: "1.5px var(--text)" }}
-            >
-              Rastogi
-            </span>
-            <span className="text-[var(--acc)]">.</span>
-          </span>
+        {/* Oversized Two-Line Name */}
+        <h1 className="text-[clamp(46px,11vw,120px)] font-bold leading-[0.96] tracking-[-0.05em] my-[22px] text-[var(--text)]">
+          Chiranjeev
+          <br />
+          <em className="not-italic text-[var(--acc)]">Rastogi.</em>
         </h1>
 
-        {/* Editorial Headline, Supporting Copy & CTAs */}
+        {/* Terminal Role Line with Blinking Caret */}
         <div
-          data-hero-reveal
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12"
+          aria-live="off"
+          className="font-mono font-medium text-[clamp(16px,2.4vw,22px)] text-[var(--sec)] min-h-[34px] flex items-center gap-2"
         >
-          <div className="space-y-4 max-w-2xl">
-            <p className="text-2xl sm:text-3xl lg:text-[36px] leading-[1.14] tracking-[-0.02em] text-[var(--text)] font-normal">
-              Building{" "}
-              <em className="serif text-[var(--acc-text)] not-italic">
-                reliable
-              </em>{" "}
-              software from interface to infrastructure.
-            </p>
-            <p className="text-base sm:text-lg text-[var(--sec)] leading-relaxed max-w-[56ch]">
-              Backend-focused full-stack engineer shipping{" "}
-              <span className="text-[var(--text)] font-medium">
-                Node.js, NestJS, and PostgreSQL
-              </span>{" "}
-              systems paired with clean{" "}
-              <span className="text-[var(--text)] font-medium">
-                React and Next.js
-              </span>{" "}
-              interfaces.
-            </p>
-          </div>
+          <span aria-hidden="true">&gt;</span>
+          <span className="text-[var(--text)]">{typedText}</span>
+          <i
+            aria-hidden="true"
+            className="inline-block w-[9px] h-[1.1em] bg-[var(--acc)] align-[-3px] ref-caret motion-reduce:hidden"
+          />
+        </div>
 
-          {/* Primary, Secondary, and Resume CTAs */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Button
-              href="#projects"
-              onClick={(e) => handleScroll(e, "#projects")}
-              variant="primary"
-              size="lg"
-            >
-              <span>View Projects</span>
-              <ArrowDown className="w-4 h-4" strokeWidth={1.75} />
-            </Button>
+        {/* Short Engineering Description */}
+        <p className="mt-[18px] mb-0 text-[var(--sec)] max-w-[640px] leading-[1.6]">
+          Backend-focused full-stack engineer shipping Node.js, NestJS and
+          PostgreSQL systems paired with clean React and Next.js interfaces.
+        </p>
 
-            <Button
-              href="#contact"
-              onClick={(e) => handleScroll(e, "#contact")}
-              variant="secondary"
-              size="lg"
-            >
-              <Mail className="w-4 h-4 text-[var(--mute)]" strokeWidth={1.5} />
-              <span>Contact Me</span>
-            </Button>
+        {/* Three Reference Pill CTAs */}
+        <div className="flex flex-wrap gap-3 mt-[30px] mb-[12px]">
+          <a
+            href="#projects"
+            onClick={(e) => handleScroll(e, "#projects")}
+            className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--text)] text-[var(--bg)] border border-[var(--text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            View Projects
+          </a>
 
-            <Button
-              href="/resume/Chiranjeev_Rastogi_Resume.pdf"
-              download="Chiranjeev_Rastogi_Resume.pdf"
-              variant="outline"
-              size="lg"
-            >
-              <Download className="w-4 h-4 text-[var(--mute)]" strokeWidth={1.5} />
-              <span>Resume</span>
-            </Button>
-          </div>
+          <a
+            href="#contact"
+            onClick={(e) => handleScroll(e, "#contact")}
+            className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            Contact Me
+          </a>
+
+          <a
+            href="/resume/Chiranjeev_Rastogi_Resume.pdf"
+            download="Chiranjeev_Rastogi_Resume.pdf"
+            className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            Resume
+          </a>
         </div>
       </Container>
-    </section>
+    </header>
   );
 }

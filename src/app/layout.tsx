@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono, Instrument_Serif, Caveat, Noto_Sans_Devanagari } from "next/font/google";
+import { Geist, JetBrains_Mono, Instrument_Serif, Caveat, Noto_Sans_Devanagari, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { IntroController } from "@/components/loader/IntroController";
 import { getSiteConfig } from "@/lib/content";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "700"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -179,7 +186,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${caveat.variable} ${notoSansDevanagari.variable}`}
+      className={`${spaceGrotesk.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${caveat.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
