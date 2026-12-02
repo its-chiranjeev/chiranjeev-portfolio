@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
+import { HeroShowcase } from "@/components/portfolio/HeroShowcase";
 import { scrollToTarget } from "@/lib/smoothScroll";
+import { ArrowDown } from "lucide-react";
 
 const ROLES = [
   "Full Stack Developer",
@@ -81,69 +83,69 @@ export function PortfolioHero({
     <header
       id="hero"
       aria-label="Introduction"
-      className="pt-[88px] pb-[52px] min-[901px]:pt-[112px] min-[901px]:pb-[70px] border-b border-[var(--line)]"
+      className="pt-[88px] pb-[52px] min-[901px]:pt-[112px] min-[901px]:pb-[70px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
-        {/* Availability & Location Pill */}
-        <span className="inline-flex items-center gap-2 font-mono text-[12px] px-[14px] py-[6px] border border-[var(--line)] rounded-full bg-[var(--surf)] text-[var(--sec)] max-w-full">
-          <i
-            aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-[#22c55e] shrink-0 animate-pulse motion-reduce:animate-none"
-          />
-          <span className="truncate">Open to work · {location}</span>
-        </span>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-10 lg:gap-8 items-center mb-[48px]">
+          <div className="min-w-0">
+            {/* Availability & Location Pill */}
+            <span className="inline-flex items-center gap-2 font-mono text-[12px] px-[14px] py-[6px] border border-[var(--line)] rounded-full bg-[var(--surf)] text-[var(--sec)] max-w-full">
+              <i
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full bg-[#22c55e] shrink-0 animate-pulse motion-reduce:animate-none"
+              />
+              <span className="truncate">Open to work · {location}</span>
+            </span>
 
-        {/* Oversized Two-Line Name */}
-        <h1 className="text-[clamp(46px,11vw,120px)] font-bold leading-[0.96] tracking-[-0.05em] my-[22px] text-[var(--text)]">
-          Chiranjeev
-          <br />
-          <em className="not-italic text-[var(--acc)]">Rastogi.</em>
-        </h1>
+            {/* Oversized Two-Line Name */}
+            <h1 className="text-[clamp(44px,10vw,108px)] font-bold leading-[0.96] tracking-[-0.05em] my-[22px] text-[var(--text)]">
+              Chiranjeev
+              <br />
+              <em className="not-italic text-gradient-accent">Rastogi.</em>
+            </h1>
 
-        {/* Terminal Role Line with Blinking Caret */}
-        <div
-          aria-live="off"
-          className="font-mono font-medium text-[clamp(16px,2.4vw,22px)] text-[var(--sec)] min-h-[34px] flex items-center gap-2"
-        >
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-[var(--text)]">{typedText}</span>
-          <i
-            aria-hidden="true"
-            className="inline-block w-[9px] h-[1.1em] bg-[var(--acc)] align-[-3px] ref-caret motion-reduce:hidden"
-          />
-        </div>
+            {/* Terminal Role Line with Blinking Caret */}
+            <div
+              aria-live="off"
+              className="font-mono font-medium text-[clamp(16px,2.2vw,22px)] text-[var(--sec)] min-h-[34px] flex items-center gap-2"
+            >
+              <span aria-hidden="true">&gt;</span>
+              <span className="text-[var(--text)]">{typedText}</span>
+              <i
+                aria-hidden="true"
+                className="inline-block w-[9px] h-[1.1em] bg-[var(--acc)] align-[-3px] ref-caret motion-reduce:hidden"
+              />
+            </div>
 
-        {/* Short Engineering Description */}
-        <p className="mt-[18px] mb-0 text-[var(--sec)] max-w-[640px] leading-[1.6]">
-          Backend-focused full-stack engineer shipping Node.js, NestJS and
-          PostgreSQL systems paired with clean React and Next.js interfaces.
-        </p>
+            {/* Short Engineering Description */}
+            <p className="mt-[18px] mb-0 text-[var(--sec)] max-w-[580px] leading-[1.6]">
+              Backend-focused full-stack engineer shipping Node.js, NestJS and
+              PostgreSQL systems paired with clean React and Next.js interfaces.
+            </p>
 
-        {/* Three Reference Pill CTAs */}
-        <div className="flex flex-wrap gap-3 mt-[30px] mb-[48px]">
-          <a
-            href="#projects"
-            onClick={(e) => handleScroll(e, "#projects")}
-            className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--text)] text-[var(--bg)] border border-[var(--text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            View Projects
-          </a>
+            {/* Two Reference Pill CTAs */}
+            <div className="flex flex-wrap gap-3 mt-[30px]">
+              <a
+                href="#projects"
+                onClick={(e) => handleScroll(e, "#projects")}
+                className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-semibold text-[15px] whitespace-nowrap bg-[var(--acc2)] text-[#090A0F] [[data-theme=light]_&]:text-white border border-[var(--acc2)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <span>Explore Work</span>
+                <ArrowDown className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              </a>
 
-          <a
-            href="#contact"
-            onClick={(e) => handleScroll(e, "#contact")}
-            className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            Contact Me
-          </a>
+              <a
+                href="#contact"
+                onClick={(e) => handleScroll(e, "#contact")}
+                className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                Hire Me
+              </a>
+            </div>
+          </div>
 
-          <a
-            href="/resume/Chiranjeev_Rastogi_Resume.pdf"
-            download="Chiranjeev_Rastogi_Resume.pdf"
-            className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            Resume
-          </a>
+          {/* Right / Below-CTA Layered Engineering Showcase */}
+          <HeroShowcase />
         </div>
         {children}
       </Container>

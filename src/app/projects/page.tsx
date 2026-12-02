@@ -1,6 +1,7 @@
 import { PortfolioNavbar } from "@/components/layout/PortfolioNavbar";
 import { PortfolioFooter } from "@/components/layout/PortfolioFooter";
 import { ProjectsView } from "@/components/projects/ProjectsView";
+import { CursorGlow } from "@/components/ui/CursorGlow";
 import { getAllProjects } from "@/lib/projects";
 import type { Metadata } from "next";
 
@@ -46,9 +47,10 @@ export default function ProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <CursorGlow />
       <PortfolioNavbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 relative z-10">
         <ProjectsView projects={projects} />
       </main>
       <PortfolioFooter />

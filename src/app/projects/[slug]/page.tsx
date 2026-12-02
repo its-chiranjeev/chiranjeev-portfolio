@@ -5,6 +5,7 @@ import { ProjectFooterCTA } from "@/components/projects/ProjectFooterCTA";
 import { ProjectNavigation } from "@/components/projects/ProjectNavigation";
 import { ProjectSectionRenderer } from "@/components/projects/ProjectSectionRenderer";
 import { Container } from "@/components/ui/Container";
+import { CursorGlow } from "@/components/ui/CursorGlow";
 import { getAdjacentProjects, getAllProjects, getProjectBySlug, isProjectPublished } from "@/lib/projects";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -78,10 +79,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const { prev, next } = getAdjacentProjects(slug);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <CursorGlow />
       <ProjectDetailNavbar projectTitle={project.title} />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 relative z-10">
         <article>
           <ProjectDetailHero project={project} />
 

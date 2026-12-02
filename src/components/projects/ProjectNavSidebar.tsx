@@ -12,7 +12,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PanelLeft,
-  ChevronRight,
   ListTree,
   X,
 } from "lucide-react";
@@ -25,6 +24,7 @@ export interface ProjectNavSidebarProps {
   activeSlug?: string;
   onSelectProject?: (slug: string) => void;
   className?: string;
+  mode?: "all" | "mobile" | "desktop";
 }
 
 const emptySubscribe = () => () => {};
@@ -54,6 +54,7 @@ export function ProjectNavSidebar({
   activeSlug: controlledActiveSlug,
   onSelectProject,
   className,
+  mode = "all",
 }: ProjectNavSidebarProps) {
   // SSR-safe client mount detection for portal
   const isClient = useSyncExternalStore(
@@ -262,92 +263,68 @@ export function ProjectNavSidebar({
     [isMobileOpen, onSelectProject, handleCloseMobile]
   );
 
-  // Active project data for mobile trigger button
-  const activeProject =
-    sortedProjects.find((p) => p.slug === activeSlug) || sortedProjects[0];
-  const activeOrderDisplay = String(activeProject?.order ?? 1).padStart(2, "0");
-
   return (
-    <div className={cn("w-full md:w-auto", className)}>
+    <div className={cn(mode === "mobile" ? "w-auto" : "w-full md:w-auto", className)}>
       {/* =========================================================================
-          1. MOBILE TRIGGER BAR (< md)
-          Compact, interactive developer bar displaying active project & counter
+          1. MOBILE ICON-ONLY TRIGGER (< md)
           ========================================================================= */}
-      <div className="block md:hidden w-full mb-6">
-        <button
-          type="button"
-          onClick={handleOpenMobile}
-          aria-expanded={isMobileOpen}
-          aria-controls="mobile-project-nav-drawer"
-          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-all shadow-sm group text-left active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--accent-lime)] shrink-0">
-              <PanelLeft className="w-3.5 h-3.5" />
-            </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono leading-none mb-1">
-                <span className="text-[var(--accent-lime)] font-semibold tracking-wide">
-                  PROJECT NAV
-                </span>
-                <span className="text-[var(--text-tertiary)]">·</span>
-                <span className="text-[var(--text-secondary)]">
-                  {activeOrderDisplay} / {String(sortedProjects.length).padStart(2, "0")}
-                </span>
-              </div>
-              <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
-                {activeProject?.title || "Select Project"}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1 text-[11px] font-mono text-[var(--text-secondary)] group-hover:text-[var(--accent-lime)] shrink-0 transition-colors pl-2">
-            <span>Browse</span>
-            <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </div>
-        </button>
-      </div>
+      {mode !== "desktop" && (
+        <div className="block md:hidden">
+          <button
+            type="button"
+            onClick={handleOpenMobile}
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-project-nav-drawer"
+            aria-label="Open project navigation"
+            title="Project navigation"
+            className="w-11 h-11 flex items-center justify-center rounded-full bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)] text-[var(--acc)] transition-colors cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            <PanelLeft className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* =========================================================================
           2. DESKTOP STICKY SIDEBAR (>= md)
           Minimal Engineering & Developer Workspace Aesthetic
           Expanded: 260px | Collapsed: 64px with smooth transitions
           ========================================================================= */}
-      <aside
-        aria-label="Project Directory Navigation"
-        className={cn(
-          "hidden md:flex flex-col bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl shadow-sm transition-[width] duration-300 ease-in-out select-none overflow-hidden",
-          isCollapsed ? "w-[64px] p-2" : "w-[260px] p-3.5"
-        )}
-      >
+      {mode !== "mobile" && (
+        <aside
+          aria-label="Project Directory Navigation"
+          className={cn(
+            "hidden md:flex flex-col bg-[var(--surf)] border border-[var(--line)] rounded-[24px] shadow-sm transition-[width] duration-300 ease-in-out select-none overflow-hidden",
+            isCollapsed ? "w-[64px] p-2" : "w-[260px] p-3.5"
+          )}
+        >
         {/* Header Row */}
         {isCollapsed ? (
-          <div className="flex justify-center pb-2 border-b border-[var(--border-subtle)]">
+          <div className="flex justify-center pb-2 border-b border-[var(--line)]">
             <button
               type="button"
               onClick={toggleCollapse}
-              className="w-10 h-10 flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-lime)] hover:bg-[var(--bg-surface-elevated)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--accent-lime)] focus-visible:outline-none"
+              className="w-10 h-10 flex items-center justify-center rounded-xl text-[var(--sec)] hover:text-[var(--acc)] hover:bg-[var(--surf-2)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--acc)] focus-visible:outline-none cursor-pointer"
               title="Expand project navigation"
               aria-label="Expand project navigation"
             >
-              <PanelLeftOpen className="w-4 h-4 text-[var(--accent-lime)]" />
+              <PanelLeftOpen className="w-4 h-4 text-[var(--acc)]" />
             </button>
           </div>
         ) : (
-          <div className="flex items-center justify-between pb-3 mb-2 border-b border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between pb-3 mb-2 border-b border-[var(--line)]">
             <div className="flex items-center gap-2 min-w-0">
-              <ListTree className="w-3.5 h-3.5 text-[var(--accent-lime)] shrink-0" />
-              <span className="font-mono text-[11px] font-semibold text-[var(--text-primary)] uppercase tracking-wider truncate">
+              <ListTree className="w-3.5 h-3.5 text-[var(--acc)] shrink-0" />
+              <span className="font-mono text-[11px] font-semibold text-[var(--text)] uppercase tracking-wider truncate">
                 PROJECTS
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--accent-lime)] shrink-0">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
                 0{sortedProjects.length}
               </span>
             </div>
             <button
               type="button"
               onClick={toggleCollapse}
-              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--accent-lime)] focus-visible:outline-none"
+              className="p-1.5 rounded-lg text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf-2)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--acc)] focus-visible:outline-none cursor-pointer"
               title="Collapse sidebar"
               aria-label="Collapse sidebar"
             >
@@ -374,16 +351,16 @@ export function ProjectNavSidebar({
                   title={`${displayNum} · ${project.title}`}
                   aria-label={`Jump to ${project.title}`}
                   className={cn(
-                    "w-10 h-10 mx-auto flex items-center justify-center rounded-lg font-mono text-xs font-bold transition-all relative group focus-visible:ring-1 focus-visible:ring-[var(--accent-lime)] focus-visible:outline-none cursor-pointer",
+                    "w-10 h-10 mx-auto flex items-center justify-center rounded-xl font-mono text-xs font-bold transition-all relative group focus-visible:ring-1 focus-visible:ring-[var(--acc)] focus-visible:outline-none cursor-pointer",
                     isActive
-                      ? "bg-[var(--accent-lime-muted)] text-[var(--accent-lime)] border border-[var(--accent-lime)]/40 shadow-sm"
-                      : "bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                      ? "bg-[var(--acc-muted)] text-[var(--acc)] border border-[var(--acc)]/40 shadow-sm"
+                      : "bg-[var(--surf-2)] text-[var(--sec)] border border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--line-strong)]"
                   )}
                 >
                   {displayNum}
                   {isActive && (
                     <span
-                      className="absolute -left-1 top-2.5 bottom-2.5 w-1 bg-[var(--accent-lime)] rounded-full shadow-[0_0_6px_var(--accent-lime)]"
+                      className="absolute -left-1 top-2.5 bottom-2.5 w-1 bg-[var(--acc)] rounded-full"
                       aria-hidden="true"
                     />
                   )}
@@ -399,19 +376,19 @@ export function ProjectNavSidebar({
                 aria-label={`Jump to ${project.title}`}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-all duration-200 group relative border focus-visible:ring-1 focus-visible:ring-[var(--accent-lime)] focus-visible:outline-none cursor-pointer",
+                  "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-all duration-200 group relative border focus-visible:ring-1 focus-visible:ring-[var(--acc)] focus-visible:outline-none cursor-pointer",
                   isActive
-                    ? "bg-[var(--accent-lime-muted)] border-[var(--accent-lime)]/30 text-[var(--text-primary)]"
-                    : "bg-transparent border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]"
+                    ? "bg-[var(--acc-muted)] border-[var(--acc)]/35 text-[var(--text)]"
+                    : "bg-transparent border-transparent text-[var(--sec)] hover:bg-[var(--surf-2)] hover:text-[var(--text)]"
                 )}
               >
                 {/* Monospace Order Number */}
                 <span
                   className={cn(
-                    "font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded border shrink-0 transition-colors",
+                    "font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-md border shrink-0 transition-colors",
                     isActive
-                      ? "bg-[var(--bg-surface)] border-[var(--accent-lime)]/40 text-[var(--accent-lime)]"
-                      : "bg-[var(--bg-surface-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
+                      ? "bg-[var(--surf)] border-[var(--acc)]/40 text-[var(--acc)]"
+                      : "bg-[var(--surf-2)] border-[var(--line)] text-[var(--sec)] group-hover:text-[var(--text)]"
                   )}
                 >
                   {displayNum}
@@ -424,8 +401,8 @@ export function ProjectNavSidebar({
                       className={cn(
                         "text-xs font-semibold truncate transition-colors",
                         isActive
-                          ? "text-[var(--accent-lime)]"
-                          : "text-[var(--text-primary)]"
+                          ? "text-[var(--acc)]"
+                          : "text-[var(--text)]"
                       )}
                     >
                       {project.title}
@@ -449,13 +426,15 @@ export function ProjectNavSidebar({
             );
           })}
         </div>
-      </aside>
+        </aside>
+      )}
 
       {/* =========================================================================
           3. MOBILE SLIDE-OVER DRAWER (< md)
           Portaled, Accessible Modal Dialog with Escape & Focus Management
           ========================================================================= */}
-      {isClient &&
+      {mode !== "desktop" &&
+        isClient &&
         isMobileOpen &&
         createPortal(
           <div className="fixed inset-0 z-50 overflow-hidden md:hidden">

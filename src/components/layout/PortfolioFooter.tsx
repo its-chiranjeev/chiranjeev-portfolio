@@ -47,11 +47,11 @@ export function PortfolioFooter({
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--surf)] pt-12 pb-[34px]">
       <Container size="reference">
-        {/* Reference 3-Column .ft Grid */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-[1.4fr_1fr_1fr] gap-[30px]">
-          {/* Column 1: CR Identity & Verified Socials (GitHub, LinkedIn, X, Email — no Instagram/Facebook) */}
-          <div>
-            <div className="flex items-center gap-3 font-bold text-[18px] text-[var(--text)]">
+        {/* Reference 3-Column .ft Grid on desktop, centered + side-by-side nav on mobile/tablet */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-8 lg:gap-[30px] text-center lg:text-left">
+          {/* Column 1: CR Identity & Verified Socials */}
+          <div className="flex flex-col items-center lg:items-start">
+            <div className="flex items-center justify-center lg:justify-start gap-3 font-bold text-[18px] text-[var(--text)]">
               <span className="w-[42px] h-[42px] rounded-[12px] bg-[var(--bg)] border border-[var(--line)] grid place-items-center shrink-0">
                 <CRMonogramSvg size={24} />
               </span>
@@ -60,7 +60,7 @@ export function PortfolioFooter({
             <p className="text-[var(--sec)] text-[14px] mt-3.5 mb-[18px]">
               Software Engineer &middot; Ghaziabad, Uttar Pradesh, India
             </p>
-            <div className="flex flex-wrap gap-[10px]">
+            <div className="flex flex-wrap justify-center lg:justify-start gap-[10px]">
               {[
                 {
                   name: "GitHub",
@@ -153,79 +153,82 @@ export function PortfolioFooter({
             </div>
           </div>
 
-          {/* Column 2: Navigate */}
-          <div>
-            <h6 className="m-0 mb-3 font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
-              Navigate
-            </h6>
-            <Link
-              href={`${basePath}#hero`}
-              onClick={(e) => handleNavClick(e, "#hero")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              href={`${basePath}#about`}
-              onClick={(e) => handleNavClick(e, "#about")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href={`${basePath}#stack`}
-              onClick={(e) => handleNavClick(e, "#stack")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              Stack
-            </Link>
-            <Link
-              href={`${basePath}#experience`}
-              onClick={(e) => handleNavClick(e, "#experience")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              Experience
-            </Link>
-          </div>
+          {/* Navigation Groups: Side-by-Side 2 Columns centered as a block, left-aligned vertically on Mobile/Tablet */}
+          <div className="grid grid-cols-2 gap-8 sm:gap-10 w-fit mx-auto text-left lg:contents">
+            {/* Column 2: Navigate */}
+            <div>
+              <h6 className="m-0 mb-3 font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
+                Navigate
+              </h6>
+              <Link
+                href={`${basePath}#hero`}
+                onClick={(e) => handleNavClick(e, "#hero")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                Home
+              </Link>
+              <Link
+                href={`${basePath}#about`}
+                onClick={(e) => handleNavClick(e, "#about")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                About
+              </Link>
+              <Link
+                href={`${basePath}#stack`}
+                onClick={(e) => handleNavClick(e, "#stack")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                Stack
+              </Link>
+              <Link
+                href={`${basePath}#experience`}
+                onClick={(e) => handleNavClick(e, "#experience")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                Experience
+              </Link>
+            </div>
 
-          {/* Column 3: More */}
-          <div>
-            <h6 className="m-0 mb-3 font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
-              More
-            </h6>
-            <Link
-              href={`${basePath}#projects`}
-              onClick={(e) => handleNavClick(e, "#projects")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              Projects
-            </Link>
-            <Link
-              href={`${basePath}#what-i-build`}
-              onClick={(e) => handleNavClick(e, "#what-i-build")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              What I Build
-            </Link>
-            <Link
-              href={`${basePath}#contact`}
-              onClick={(e) => handleNavClick(e, "#contact")}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              Contact
-            </Link>
-            <Link
-              href={`${basePath}#hero`}
-              onClick={handleReturnToTop}
-              className="block text-[var(--sec)] hover:text-[var(--text)] py-[3px] text-[15px] transition-colors"
-            >
-              Back to top &uarr;
-            </Link>
+            {/* Column 3: More */}
+            <div>
+              <h6 className="m-0 mb-3 font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
+                More
+              </h6>
+              <Link
+                href={`${basePath}#projects`}
+                onClick={(e) => handleNavClick(e, "#projects")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                Projects
+              </Link>
+              <Link
+                href={`${basePath}#what-i-build`}
+                onClick={(e) => handleNavClick(e, "#what-i-build")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                What I Build
+              </Link>
+              <Link
+                href={`${basePath}#contact`}
+                onClick={(e) => handleNavClick(e, "#contact")}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                Contact
+              </Link>
+              <Link
+                href={`${basePath}#hero`}
+                onClick={handleReturnToTop}
+                className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
+              >
+                Back to top &uarr;
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Bottom Copyright Strip (.fb) */}
-        <div className="flex flex-wrap justify-between gap-2.5 mt-[34px] pt-5 border-t border-[var(--line)] text-[var(--sec)] text-[14px]">
+        <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-between text-center gap-2 mt-[34px] pt-5 border-t border-[var(--line)] text-[var(--sec)] text-[14px]">
           <span>&copy; {currentYear} Chiranjeev Rastogi. All rights reserved.</span>
           <span>Designed &amp; Developed by Chiranjeev Rastogi</span>
         </div>

@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Send } from "lucide-react";
 
 export const PURPOSE_OPTIONS = [
   "Job Opportunity",
@@ -199,11 +199,20 @@ export function ContactForm() {
         </div>
       )}
 
+      <div className="mb-5">
+        <h3 className="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[var(--text)] m-0">
+          Send a message
+        </h3>
+        <p className="text-xs sm:text-sm text-[var(--sec)] mt-1 m-0">
+          Pick a topic and share a few details about your project or role.
+        </p>
+      </div>
+
       <form
         onSubmit={handleSubmit}
         onFocusCapture={handlePrefetchThankYou}
         noValidate
-        className="grid gap-3"
+        className="grid gap-4"
       >
         {/* Hidden Honeypot bot protection field */}
         <input
@@ -218,27 +227,67 @@ export function ContactForm() {
           autoComplete="off"
         />
 
-        {/* Row 1: .two (Full name * + Email address *) */}
-        <div className="grid grid-cols-1 min-[521px]:grid-cols-2 gap-3">
+        {/* Inquiry Purpose Dropdown */}
+        <div>
+          <label
+            htmlFor="contact-purpose"
+            className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
+          >
+            Topic
+          </label>
+          <div className="relative">
+            <select
+              id="contact-purpose"
+              name="p"
+              value={purpose}
+              onChange={(e) => setPurpose(e.target.value as PurposeOption)}
+              disabled={status === "submitting"}
+              className="w-full appearance-none text-[14.5px] pl-3.5 pr-10 py-2.5 rounded-[12px] border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 cursor-pointer transition-all"
+            >
+              {PURPOSE_OPTIONS.map((opt) => (
+                <option
+                  key={opt}
+                  value={opt}
+                  className="bg-[var(--surf)] text-[var(--text)]"
+                >
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="w-4 h-4 text-[var(--sec)] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        {/* Row 1: Full name * + Email address * */}
+        <div className="grid grid-cols-1 min-[521px]:grid-cols-2 gap-3.5">
           <div>
+            <label
+              htmlFor="contact-name"
+              className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
+            >
+              Full name <span className="text-[var(--acc)]">*</span>
+            </label>
             <input
               type="text"
               id="contact-name"
               name="n"
-              aria-label="Full name"
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
                 if (errors.name)
                   setErrors((prev) => ({ ...prev, name: undefined }));
               }}
-              placeholder="Full name *"
+              placeholder="Alex Johnson"
               disabled={status === "submitting"}
               required
               aria-required="true"
               aria-invalid={!!errors.name}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
-              className={`w-full text-[15px] px-[14px] py-[13px] rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)] focus:outline-2 focus:outline-[var(--acc)] focus:border-transparent disabled:opacity-50 ${
+              className={`w-full text-[14.5px] px-3.5 py-2.5 rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)]/60 focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 transition-all ${
                 errors.name ? "border-rose-500/80" : "border-[var(--line)]"
               }`}
             />
@@ -254,18 +303,23 @@ export function ContactForm() {
           </div>
 
           <div>
+            <label
+              htmlFor="contact-email"
+              className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
+            >
+              Email address <span className="text-[var(--acc)]">*</span>
+            </label>
             <input
               type="email"
               id="contact-email"
               name="e"
-              aria-label="Email address"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
                 if (errors.email)
                   setErrors((prev) => ({ ...prev, email: undefined }));
               }}
-              placeholder="Email address *"
+              placeholder="alex@company.com"
               disabled={status === "submitting"}
               required
               aria-required="true"
@@ -273,7 +327,7 @@ export function ContactForm() {
               aria-describedby={
                 errors.email ? "contact-email-error" : undefined
               }
-              className={`w-full text-[15px] px-[14px] py-[13px] rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)] focus:outline-2 focus:outline-[var(--acc)] focus:border-transparent disabled:opacity-50 ${
+              className={`w-full text-[14.5px] px-3.5 py-2.5 rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)]/60 focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 transition-all ${
                 errors.email ? "border-rose-500/80" : "border-[var(--line)]"
               }`}
             />
@@ -289,34 +343,23 @@ export function ContactForm() {
           </div>
         </div>
 
-        {/* Row 2: Inquiry purpose select */}
-        <select
-          id="contact-purpose"
-          name="p"
-          aria-label="Inquiry purpose"
-          value={purpose}
-          onChange={(e) => setPurpose(e.target.value as PurposeOption)}
-          disabled={status === "submitting"}
-          className="w-full text-[15px] px-[14px] py-[13px] rounded-[12px] border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] focus:outline-2 focus:outline-[var(--acc)] focus:border-transparent disabled:opacity-50 cursor-pointer"
-        >
-          {PURPOSE_OPTIONS.map((opt) => (
-            <option
-              key={opt}
-              value={opt}
-              className="bg-[var(--surf)] text-[var(--text)]"
-            >
-              {opt}
-            </option>
-          ))}
-        </select>
-
-        {/* Row 3: Message textarea */}
+        {/* Row 2: Message textarea */}
         <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <label
+              htmlFor="contact-message"
+              className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)]"
+            >
+              Message <span className="text-[var(--acc)]">*</span>
+            </label>
+            <span className="font-mono text-[10.5px] text-[var(--sec)]/80 tabular-nums">
+              {message.length} / {MAX_MESSAGE_LENGTH}
+            </span>
+          </div>
           <textarea
             id="contact-message"
             name="m"
-            aria-label="Message"
-            rows={5}
+            rows={4}
             value={message}
             maxLength={MAX_MESSAGE_LENGTH}
             onChange={(e) => {
@@ -324,7 +367,7 @@ export function ContactForm() {
               if (errors.message)
                 setErrors((prev) => ({ ...prev, message: undefined }));
             }}
-            placeholder="Message *"
+            placeholder="Tell me about the role, project scope, or timeline..."
             disabled={status === "submitting"}
             required
             aria-required="true"
@@ -332,7 +375,7 @@ export function ContactForm() {
             aria-describedby={
               errors.message ? "contact-message-error" : undefined
             }
-            className={`w-full text-[15px] px-[14px] py-[13px] rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)] focus:outline-2 focus:outline-[var(--acc)] focus:border-transparent disabled:opacity-50 ${
+            className={`w-full text-[14.5px] px-3.5 py-2.5 rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)]/60 focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 transition-all resize-y ${
               errors.message ? "border-rose-500/80" : "border-[var(--line)]"
             }`}
           />
@@ -351,9 +394,10 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] bg-[var(--text)] text-[var(--bg)] border border-[var(--text)] cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] disabled:opacity-50 justify-self-start"
+          className="inline-flex w-full items-center justify-center gap-2 px-[22px] py-3 rounded-full font-semibold text-[15px] bg-[var(--text)] text-[var(--bg)] border border-[var(--text)] cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
         >
-          {status === "submitting" ? "Sending..." : "Send Message"}
+          <span>{status === "submitting" ? "Sending..." : "Send Message"}</span>
+          <Send className="w-4 h-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
         </button>
       </form>
     </div>

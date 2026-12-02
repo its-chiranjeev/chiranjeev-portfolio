@@ -259,8 +259,8 @@ export function BottomSheet({
         }}
         className={cn(
           "relative z-50 w-full max-h-[85vh] flex flex-col",
-          "rounded-t-3xl bg-[var(--bg-surface)] border-t border-x border-[var(--border-subtle)]",
-          "shadow-[0_-10px_30px_rgba(0,0,0,0.35)] outline-none overflow-hidden"
+          "rounded-t-3xl bg-[var(--surf)] border-t border-x border-[var(--line)]",
+          "shadow-[0_-10px_30px_rgba(0,0,0,0.28)] outline-none overflow-hidden"
         )}
       >
         {/* Grab Handle Header */}
@@ -271,20 +271,20 @@ export function BottomSheet({
           onPointerCancel={handlePointerUp}
           className="pt-3 pb-2 cursor-grab active:cursor-grabbing flex flex-col items-center shrink-0 select-none touch-none"
         >
-          <div className="w-10 h-1.5 rounded-full bg-[var(--border-strong)] transition-colors hover:bg-[var(--accent-lime)]" />
+          <div className="w-10 h-1.5 rounded-full bg-[var(--line-strong)] transition-colors hover:bg-[var(--acc)]" />
         </div>
 
         {/* Title & Close Header Bar */}
-        <div className="px-5 py-3 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
+        <div className="px-5 py-3 flex items-center justify-between border-b border-[var(--line)] shrink-0">
           <div>
             <h2
               id="bottom-sheet-title"
-              className="text-base font-bold text-[var(--text-primary)] tracking-tight"
+              className="text-base font-bold text-[var(--text)] tracking-tight"
             >
               {title}
             </h2>
             {description && (
-              <p className="text-xs text-[var(--text-tertiary)] mt-0.5">
+              <p className="text-xs text-[var(--sec)] mt-0.5">
                 {description}
               </p>
             )}
@@ -293,7 +293,7 @@ export function BottomSheet({
           <button
             type="button"
             onClick={handleDismiss}
-            className="w-9 h-9 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
+            className="w-9 h-9 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf-2)] transition-colors cursor-pointer"
             aria-label="Close bottom sheet"
           >
             <X className="w-4 h-4" />
@@ -314,23 +314,23 @@ export function BottomSheet({
                   type="button"
                   onClick={(e) => handleOptionClick(e, option.id)}
                   className={cn(
-                    "w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between text-left transition-all cursor-pointer border",
+                    "w-full min-h-[48px] px-4 py-3 rounded-2xl flex items-center justify-between text-left transition-all cursor-pointer border",
                     isSelected
-                      ? "bg-[var(--accent-lime-muted)] text-[var(--text-primary)] border-[var(--accent-lime)] shadow-[0_0_12px_rgba(163,230,53,0.15)]"
-                      : "bg-[var(--bg-surface-elevated)]/60 text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-elevated)]"
+                      ? "bg-[var(--acc-muted)] text-[var(--text)] border-[var(--acc)]"
+                      : "bg-[var(--surf-2)]/70 text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--line-strong)] hover:bg-[var(--surf-2)]"
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     <span
                       className={cn(
                         "text-xs font-mono tracking-tight truncate",
-                        isSelected ? "font-bold text-[var(--text-primary)]" : "font-medium"
+                        isSelected ? "font-bold text-[var(--text)]" : "font-medium"
                       )}
                     >
                       {option.label}
                     </span>
                     {option.badge && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--bg-surface-subtle)] text-[var(--text-tertiary)] shrink-0">
+                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--surf)] text-[var(--sec)] border border-[var(--line)] shrink-0">
                         {option.badge}
                       </span>
                     )}
@@ -342,15 +342,15 @@ export function BottomSheet({
                         className={cn(
                           "text-[11px] font-mono px-2 py-0.5 rounded-full",
                           isSelected
-                            ? "bg-[var(--accent-lime)] text-[var(--accent-lime-fg)] font-bold"
-                            : "bg-[var(--bg-surface-subtle)] text-[var(--text-tertiary)]"
+                            ? "bg-[var(--acc)] text-[var(--acc-ink)] font-bold"
+                            : "bg-[var(--surf)] text-[var(--sec)] border border-[var(--line)]"
                         )}
                       >
                         {option.count}
                       </span>
                     )}
                     {isSelected && (
-                      <Check className="w-4 h-4 text-[var(--accent-lime)] stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[var(--acc)] stroke-[2.5]" />
                     )}
                   </div>
                 </button>

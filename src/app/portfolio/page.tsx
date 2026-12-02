@@ -9,6 +9,7 @@ import { SkillsSection } from "@/components/portfolio/SkillsSection";
 import { StatisticsStrip } from "@/components/portfolio/StatisticsStrip";
 import { TechMarquee } from "@/components/portfolio/TechMarquee";
 import { WhatIBuildSection } from "@/components/portfolio/WhatIBuildSection";
+import { CursorGlow } from "@/components/ui/CursorGlow";
 import {
   getAllSkills,
   getCertifications,
@@ -28,25 +29,25 @@ export const metadata: Metadata = {
     "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
   ...(canonicalUrl
     ? {
-        alternates: {
-          canonical: canonicalUrl,
-        },
-        openGraph: {
-          title: "Main Portfolio | Chiranjeev Rastogi",
-          description:
-            "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
-          url: canonicalUrl,
-          images: [
-            {
-              url: "/images/og-image-v2.png",
-              width: 1200,
-              height: 630,
-              type: "image/png",
-              alt: "Chiranjeev Rastogi — Main Portfolio",
-            },
-          ],
-        },
-      }
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title: "Main Portfolio | Chiranjeev Rastogi",
+        description:
+          "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
+        url: canonicalUrl,
+        images: [
+          {
+            url: "/images/og-image-v2.png",
+            width: 1200,
+            height: 630,
+            type: "image/png",
+            alt: "Chiranjeev Rastogi — Main Portfolio",
+          },
+        ],
+      },
+    }
     : {}),
   twitter: {
     card: "summary_large_image",
@@ -80,6 +81,11 @@ export default function PortfolioPage() {
   const education = getEducation();
   const certifications = getCertifications();
 
+  const totalSkillCount = skills.reduce(
+    (sum, category) => sum + category.skills.length,
+    0
+  );
+
   const verifiedTechNames = [
     ...skills.flatMap((category) => category.skills.map((s) => s.name)),
     ...projects.flatMap((project) => project.techStack.map((t) => t.name)),
@@ -95,6 +101,7 @@ export default function PortfolioPage() {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <CursorGlow />
       <PortfolioNavbar />
       <main id="main-content" className="flex-1 relative z-10">
         <PortfolioHero

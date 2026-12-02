@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Lightweight ambient blue cursor-following gradient scoped to /portfolio.
+ * Lightweight 520px circular cursor-following radial glow for /portfolio.
  * Updates CSS custom properties directly via requestAnimationFrame (zero React
  * re-renders), activates only on fine-pointer hover devices, and disables
  * automatically under prefers-reduced-motion.
@@ -47,6 +47,7 @@ export function CursorGlow() {
 
     const attach = () => {
       if (listening) return;
+      root.style.setProperty("--cursor-glow-opacity", "1");
       window.addEventListener("pointermove", handlePointerMove, { passive: true });
       document.addEventListener("mouseleave", handlePointerLeave);
       listening = true;
@@ -88,11 +89,12 @@ export function CursorGlow() {
     <div
       data-cursor-glow
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none transition-opacity duration-300"
+      className="fixed top-0 left-0 w-[520px] h-[520px] rounded-full z-0 pointer-events-none transition-opacity duration-300 will-change-transform"
       style={{
         opacity: "var(--cursor-glow-opacity, 0)",
-        background:
-          "radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), var(--cursor-blue-1), var(--cursor-blue-2) 42%, transparent 72%)",
+        transform:
+          "translate3d(calc(var(--mx, 50vw) - 260px), calc(var(--my, 30vh) - 260px), 0)",
+        background: "radial-gradient(circle, var(--glow), transparent 65%)",
       }}
     />
   );

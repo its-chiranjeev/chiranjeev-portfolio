@@ -1,15 +1,20 @@
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "./ContactForm";
+import { CopyEmailButton } from "./CopyEmailButton";
 import { SiteConfig } from "@/types/site";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 interface ContactSectionProps {
   site: SiteConfig;
 }
 
-export function ContactSection({ site }: ContactSectionProps) {
-  const verifiedPhone = site.phone?.trim();
-  const rawTel = verifiedPhone ? verifiedPhone.replace(/\s+/g, "") : "";
+const COLLABORATION_AREAS = [
+  "Software Engineering & Backend Roles",
+  "REST APIs, Databases & System Design",
+  "Full-Stack Next.js & NestJS Products",
+];
 
+export function ContactSection({ site }: ContactSectionProps) {
   const socialLinks = [
     {
       name: "GitHub",
@@ -84,78 +89,125 @@ export function ContactSection({ site }: ContactSectionProps) {
       className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] bg-[var(--bg)]"
     >
       <Container size="reference">
-        {/* Reference Eyebrow, Heading & Lead */}
-        <div>
+        {/* Eyebrow, Heading & Lead */}
+        <div className="mb-8 min-[901px]:mb-10">
           <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Contact
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
             Let&rsquo;s build{" "}
-            <em className="not-italic text-[var(--acc)]">together.</em>
+            <em className="not-italic text-gradient-accent">together.</em>
           </h2>
-          <p className="text-[var(--sec)] max-w-[640px] mb-[40px] mt-0 leading-[1.6]">
+          <p className="text-[var(--sec)] max-w-[640px] m-0 leading-[1.6]">
             Have an engineering role, a technical consultation or a backend
-            collaboration in mind? Reach out by email, phone or the form. I
-            usually respond within 1–2 business days.
+            collaboration in mind? Reach out directly by email or use the form
+            below. I usually respond within 1–2 business days.
           </p>
         </div>
 
-        {/* Reference 2-Column .contact Split */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-[1fr_1.1fr] gap-5 items-start">
-          {/* Left Card */}
-          <div className="rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px]">
-            <small className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
-              Email
-            </small>
-            <a
-              href={`mailto:${site.email}`}
-              className="block text-[clamp(19px,2.8vw,26px)] font-bold tracking-[-0.02em] text-[var(--text)] hover:text-[var(--acc)] transition-colors break-all mt-[6px] mb-[2px]"
-            >
-              {site.email}
-            </a>
+        {/* 2-Column Editorial Split */}
+        <div className="grid grid-cols-1 min-[901px]:grid-cols-[0.95fr_1.15fr] gap-5 sm:gap-6 items-stretch">
+          {/* Left Card: Direct Email, Focus Areas & Socials */}
+          <div className="relative rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
+            {/* Subtle Ambient Glow */}
+            <div
+              aria-hidden="true"
+              style={{
+                background:
+                  "radial-gradient(480px circle at 0% 0%, rgba(var(--acc2-rgb),0.08), transparent 60%)",
+              }}
+              className="pointer-events-none absolute inset-0"
+            />
 
-            {verifiedPhone && (
-              <>
-                <small className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)] mt-[22px]">
-                  Phone
-                </small>
+            <div className="relative z-10">
+              {/* Availability & Response Time Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-5 border-b border-[var(--line)]/70">
+                <span className="inline-flex items-center gap-2 text-xs font-mono text-[var(--text)]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>Open to work</span>
+                </span>
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] font-mono text-[var(--sec)]">
+                  Replies in 1–2 days
+                </span>
+              </div>
+
+              {/* Direct Email Card */}
+              <div className="rounded-[18px] bg-[var(--surf-2)]/70 border border-[var(--line)] p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--acc)]">
+                    <Mail className="w-3.5 h-3.5" strokeWidth={1.85} />
+                    <span>Direct Email</span>
+                  </span>
+                  <CopyEmailButton email={site.email} />
+                </div>
+
                 <a
-                  href={`tel:${rawTel}`}
-                  className="block text-[clamp(19px,2.8vw,26px)] font-bold tracking-[-0.02em] text-[var(--text)] hover:text-[var(--acc)] transition-colors break-all mt-[6px] mb-[2px]"
+                  href={`mailto:${site.email}`}
+                  className="group inline-flex items-center gap-2 text-[15px] sm:text-[18px] font-bold tracking-[-0.015em] text-[var(--text)] hover:text-[var(--acc)] transition-colors break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
                 >
-                  {verifiedPhone}
+                  <span>{site.email}</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[var(--sec)] group-hover:text-[var(--acc)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                    strokeWidth={1.75}
+                  />
                 </a>
-              </>
-            )}
+              </div>
 
-            {/* Six Reference Social Icons */}
-            <div className="flex flex-wrap gap-[10px] mt-[22px]">
-              {socialLinks.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
-                  aria-label={item.name}
-                  title={item.name}
-                  className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] hover:-translate-y-0.5 hover:border-[var(--acc)] inline-flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                >
-                  <svg
-                    className="w-[18px] h-[18px] fill-none stroke-current stroke-[2]"
-                    viewBox="0 0 24 24"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+              {/* Best Suited For */}
+              <div className="mt-6">
+                <span className="block font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--sec)] mb-3">
+                  Best suited for
+                </span>
+                <ul className="space-y-2.5 m-0 p-0 list-none">
+                  {COLLABORATION_AREAS.map((area) => (
+                    <li
+                      key={area}
+                      className="flex items-center gap-2.5 text-[13.5px] sm:text-[14px] text-[var(--sec)]"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc2)] shrink-0" />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Social Links Strip */}
+            <div className="relative z-10 mt-7 pt-5 border-t border-[var(--line)]/70">
+              <span className="block font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--sec)] mb-3">
+                Connect
+              </span>
+              <div className="flex flex-wrap gap-2.5">
+                {socialLinks.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    aria-label={item.name}
+                    title={item.name}
+                    className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf-2)]/80 text-[var(--sec)] hover:text-[var(--acc)] hover:-translate-y-0.5 hover:border-[var(--acc)] inline-flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                   >
-                    {item.icon}
-                  </svg>
-                </a>
-              ))}
+                    <svg
+                      className="w-[17px] h-[17px] fill-none stroke-current stroke-[1.9]"
+                      viewBox="0 0 24 24"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </svg>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Right Card: Preserved Web3Forms ContactForm */}
-          <div className="rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px]">
+          <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 sm:p-7">
             <ContactForm />
           </div>
         </div>

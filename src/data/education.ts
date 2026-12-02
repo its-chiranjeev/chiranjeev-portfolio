@@ -19,7 +19,6 @@ export const educationData: EducationItem[] = [
     period: "2023 — 2026",
     status: "Completed",
     highlights: [
-      "Core coursework in Data Structures, Object-Oriented Programming (Java/C++), Relational Database Management Systems (RDBMS), and Web Technologies.",
       "Developed independent backend and web development projects throughout the program.",
     ],
   },

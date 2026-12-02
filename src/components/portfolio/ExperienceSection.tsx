@@ -53,7 +53,7 @@ interface ExperienceSectionProps {
   experiences?: ExperienceItem[];
 }
 
-export function ExperienceSection({ experiences: _ }: ExperienceSectionProps) {
+export function ExperienceSection(_props: ExperienceSectionProps) {
   return (
     <section
       id="experience"
@@ -67,46 +67,46 @@ export function ExperienceSection({ experiences: _ }: ExperienceSectionProps) {
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
             Engineering in{" "}
-            <em className="not-italic text-[var(--acc)]">production.</em>
+            <em className="not-italic text-gradient-accent">production.</em>
           </h2>
         </div>
 
         {/* Reference Vertical Timeline (.tl) */}
-        <div className="relative pl-[30px] border-l-2 border-[var(--line)] ml-[6px]">
+        <div className="relative pl-6 sm:pl-[30px] border-l-2 border-[var(--line)] ml-2 sm:ml-[6px]">
           {REFERENCE_EXPERIENCES.map((exp) => (
             <div
               key={exp.id}
-              className="relative mb-[30px] last:mb-0 before:content-[''] before:absolute before:-left-[39px] before:top-2 before:w-4 before:h-4 before:rounded-full before:bg-[var(--bg)] before:border-[3px] before:border-[var(--acc)]"
+              className="relative mb-6 sm:mb-[30px] last:mb-0 before:content-[''] before:absolute before:-left-[32px] sm:before:-left-[39px] before:top-2 before:w-3.5 before:h-3.5 sm:before:w-4 sm:before:h-4 before:rounded-full before:bg-[var(--bg)] before:border-[3px] before:border-[var(--acc)]"
             >
-              <div className="rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px]">
+              <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-5 sm:p-7 min-w-0">
                 {/* Metadata Line */}
-                <div className="font-mono text-[12px] text-[var(--sec)] mb-2 leading-relaxed">
+                <div className="font-mono text-[11px] sm:text-[12px] text-[var(--sec)] mb-2 leading-relaxed break-words">
                   {exp.meta}
                 </div>
 
                 {/* Role & Company */}
-                <h3 className="text-[22px] sm:text-[24px] font-bold text-[var(--text)] m-0 tracking-[-0.02em]">
+                <h3 className="text-[19px] sm:text-[24px] font-bold text-[var(--text)] m-0 tracking-[-0.02em] leading-snug break-words">
                   {exp.role}
                 </h3>
                 {exp.companyLine && (
-                  <p className="my-1 text-[var(--acc)] font-medium text-[15px]">
+                  <p className="my-1 text-[var(--acc)] font-medium text-[14px] sm:text-[15px] break-words">
                     {exp.companyLine}
                   </p>
                 )}
 
                 {/* Verified Contributions List (ul.pts) */}
-                <ul className="list-disc pl-[18px] text-[var(--sec)] my-[14px] space-y-[7px] text-[15px] leading-[1.6]">
+                <ul className="list-disc pl-4 sm:pl-[18px] text-[var(--sec)] my-3 sm:my-[14px] space-y-2 sm:space-y-[7px] text-[14px] sm:text-[15px] leading-[1.65]">
                   {exp.highlights.map((highlight, index) => (
                     <li key={index}>{highlight}</li>
                   ))}
                 </ul>
 
-                {/* Text-Only Technology Tags (.tags) */}
-                <div className="flex flex-wrap gap-[6px]">
+                {/* Technology Tags */}
+                <div className="flex flex-wrap gap-1.5 pt-2">
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-[12px] px-[10px] py-[4px] rounded-[8px] bg-[var(--soft)] text-[var(--text)]"
+                      className="font-mono text-[11px] sm:text-[11.5px] px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[var(--sec)]"
                     >
                       {tech}
                     </span>
