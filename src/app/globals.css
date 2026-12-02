@@ -316,6 +316,9 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   min-height: 100vh;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -331,37 +334,23 @@ body {
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Phase 7: Scoped Restrained Glass Treatment on /portfolio Selected Cards & Tiles */
-.portfolio-experience [aria-label="Key Engineering Metrics"] .rounded-\[18px\],
-.portfolio-experience #stack [data-skill-tile]:not([aria-pressed="true"]),
-.portfolio-experience #about .rounded-\[22px\],
-.portfolio-experience #experience .rounded-\[22px\],
-.portfolio-experience #projects article,
-.portfolio-experience #what-i-build .rounded-\[22px\],
-.portfolio-experience #contact .rounded-\[22px\] {
-  background-color: var(--glass-bg);
-  border-color: var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portfolio-experience #stack [data-skill-tile]:not([aria-pressed="true"]):hover {
-    border-color: var(--cursor-blue-border);
-    background-image: radial-gradient(
-      220px circle at 50% 25%,
-      var(--cursor-blue-2),
-      transparent 75%
-    );
-  }
-}
-
 /* Reference Blinking Terminal Caret */
 @keyframes caret-blink {
   50% {
     opacity: 0;
   }
+}
+
+/* Reference Technology Tile Entrance */
+@keyframes tile-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.ref-tile-pop {
+  animation: tile-pop 0.4s both;
 }
 
 .ref-caret {

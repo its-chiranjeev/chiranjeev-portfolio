@@ -15,10 +15,12 @@ interface PortfolioHeroProps {
   name?: string;
   title?: string;
   location: string;
+  children?: React.ReactNode;
 }
 
 export function PortfolioHero({
   location = "Ghaziabad, India",
+  children,
 }: PortfolioHeroProps) {
   const [typedText, setTypedText] = useState<string>(ROLES[0]);
 
@@ -79,7 +81,7 @@ export function PortfolioHero({
     <header
       id="hero"
       aria-label="Introduction"
-      className="pt-[64px] pb-[52px] min-[901px]:pt-[88px] min-[901px]:pb-[70px] border-b border-[var(--line)]"
+      className="pt-[88px] pb-[52px] min-[901px]:pt-[112px] min-[901px]:pb-[70px] border-b border-[var(--line)]"
     >
       <Container size="reference">
         {/* Availability & Location Pill */}
@@ -118,7 +120,7 @@ export function PortfolioHero({
         </p>
 
         {/* Three Reference Pill CTAs */}
-        <div className="flex flex-wrap gap-3 mt-[30px] mb-[12px]">
+        <div className="flex flex-wrap gap-3 mt-[30px] mb-[48px]">
           <a
             href="#projects"
             onClick={(e) => handleScroll(e, "#projects")}
@@ -143,6 +145,7 @@ export function PortfolioHero({
             Resume
           </a>
         </div>
+        {children}
       </Container>
     </header>
   );

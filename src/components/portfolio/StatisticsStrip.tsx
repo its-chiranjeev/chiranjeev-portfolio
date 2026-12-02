@@ -1,25 +1,20 @@
-import { Container } from "@/components/ui/Container";
-
 interface StatItem {
   value: string;
   label: string;
-  accent?: boolean;
 }
 
 interface StatisticsStripProps {
   internshipDuration: string;
   featuredProjectCount: number;
   skillCount: number;
-  degreeCode: string;
-  degreeSubtitle: string;
+  platformCount?: number;
 }
 
 export function StatisticsStrip({
   internshipDuration,
   featuredProjectCount,
   skillCount,
-  degreeCode,
-  degreeSubtitle,
+  platformCount = 2,
 }: StatisticsStripProps) {
   const stats: StatItem[] = [
     {
@@ -29,44 +24,35 @@ export function StatisticsStrip({
     {
       value: String(featuredProjectCount).padStart(2, "0"),
       label: "Featured projects",
-      accent: true,
     },
     {
       value: String(skillCount),
-      label: "Verified technical skills",
+      label: "Tech stack",
     },
     {
-      value: degreeCode,
-      label: degreeSubtitle,
+      value: String(platformCount),
+      label: "Production client platforms",
     },
   ];
 
   return (
-    <section
+    <div
       aria-label="Key Engineering Metrics"
-      className="py-8 min-[901px]:py-10 border-b border-[var(--line)] bg-[var(--bg)]"
+      className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-[14px]"
     >
-      <Container size="reference">
-        <div className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-[14px]">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-[18px] bg-[var(--surf)] border border-[var(--line)] p-[18px] transition-colors hover:border-[var(--acc)]/50"
-            >
-              <b
-                className={`block text-[30px] leading-tight font-bold tracking-[-0.03em] tabular-nums mb-1 ${
-                  stat.accent ? "text-[var(--acc)]" : "text-[var(--text)]"
-                }`}
-              >
-                {stat.value}
-              </b>
-              <small className="block text-[13px] text-[var(--sec)] leading-snug">
-                {stat.label}
-              </small>
-            </div>
-          ))}
+      {stats.map((stat) => (
+        <div
+          key={stat.label}
+          className="rounded-[18px] bg-[var(--surf)] border border-[var(--line)] p-[18px]"
+        >
+          <b className="block text-[30px] leading-tight font-bold tracking-[-0.03em] tabular-nums text-[var(--text)]">
+            {stat.value}
+          </b>
+          <small className="text-[13px] text-[var(--sec)] leading-snug">
+            {stat.label}
+          </small>
         </div>
-      </Container>
-    </section>
+      ))}
+    </div>
   );
 }

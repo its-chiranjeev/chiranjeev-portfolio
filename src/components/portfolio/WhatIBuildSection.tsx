@@ -9,10 +9,10 @@ interface CapabilityGroup {
 const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     title: "Backend Systems & APIs",
-    summary: "Modular server architectures with Node.js, NestJS, and TypeScript.",
+    summary: "Modular server architectures with Node.js, NestJS and TypeScript.",
     capabilities: [
       "REST design, DTO validation, Swagger",
-      "Stateless JWT and RBAC",
+      "JWT and RBAC",
       "Razorpay, RazorpayX, webhooks",
       "PostgreSQL, TypeORM migrations",
     ],
@@ -21,8 +21,8 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: "Full-Stack Applications",
     summary: "React and Next.js interfaces on top of dependable APIs.",
     capabilities: [
-      "Multi-role dashboards and admin portals",
-      "App Router server/client rendering",
+      "Multi-role dashboards, admin portals",
+      "App Router rendering",
       "Accessible form workflows",
       "Component-driven UI",
     ],
@@ -31,8 +31,8 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: "Real-Time Applications",
     summary: "Event-driven channels for live status and coordination.",
     capabilities: [
-      "WebSocket / Socket.IO channels",
-      "Booking and technician dispatch updates",
+      "WebSocket / Socket.IO",
+      "Booking and dispatch updates",
       "In-app notifications",
     ],
   },
@@ -40,9 +40,9 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: "Tested & Hardened Services",
     summary: "Defensive practices at every API boundary.",
     capabilities: [
-      "Automated Jest and Supertest suites",
-      "Rate limiting, Helmet, CORS, CSRF",
-      "Docker Compose and Git workflows",
+      "Jest and Supertest",
+      "Throttling, Helmet, CORS, CSRF",
+      "Docker Compose, Git workflows",
     ],
   },
 ];

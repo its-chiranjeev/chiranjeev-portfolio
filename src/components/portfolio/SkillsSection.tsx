@@ -1,214 +1,137 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
-import { TechLogo } from "@/components/ui/TechLogo";
-import { SkillCategory, SkillItem } from "@/types/skill";
-import { getResolvedTechnologies } from "@/lib/skills";
-import { TechnologyInfoPanel } from "@/components/skills/TechnologyInfoPanel";
-import { Filter, ChevronDown } from "lucide-react";
-import { BottomSheet, BottomSheetOption } from "@/components/ui/BottomSheet";
-import { scrollToTarget } from "@/lib/smoothScroll";
+import { SkillCategory } from "@/types/skill";
 
-interface StackGroupDefinition {
-  id: string;
-  title: string;
-  description: string;
-  sourceCategoryIds: string[];
+interface StackItem {
+  name: string;
+  bg: string;
+  fg: string;
+  mark: string | "react-atom";
 }
 
-const STACK_GROUPS: StackGroupDefinition[] = [
-  {
-    id: "languages",
-    title: "Languages",
-    description:
-      "Core programming and query languages used across backend logic and web systems",
-    sourceCategoryIds: ["languages"],
-  },
-  {
-    id: "frontend",
-    title: "Frontend",
-    description:
-      "Component-driven UI frameworks, styling, state management, and motion",
-    sourceCategoryIds: ["frontend"],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    description:
-      "Server-side runtimes, APIs, real-time channels, and defensive security",
-    sourceCategoryIds: ["backend", "security"],
-  },
-  {
-    id: "databases",
-    title: "Database & ORM",
-    description:
-      "Relational and document databases paired with schema-first ORMs",
-    sourceCategoryIds: ["databases"],
-  },
-  {
-    id: "cloud-devops",
-    title: "Cloud & DevOps",
-    description:
-      "Cloud storage, hosting, reverse proxies, containers, and version control",
-    sourceCategoryIds: ["cloud", "devops"],
-  },
-  {
-    id: "tools-testing",
-    title: "Tools & Testing",
-    description:
-      "Automated test suites, API tooling, and computer science fundamentals",
-    sourceCategoryIds: ["testing", "fundamentals"],
-  },
-];
+const STACK_DATA: Record<string, StackItem[]> = {
+  Languages: [
+    { name: "TypeScript", bg: "#3178c6", fg: "#fff", mark: "TS" },
+    { name: "JavaScript", bg: "#f7df1e", fg: "#000", mark: "JS" },
+    { name: "Java", bg: "#e76f00", fg: "#fff", mark: "Jv" },
+    { name: "SQL", bg: "#336791", fg: "#fff", mark: "SQL" },
+    { name: "C / C++", bg: "#00599c", fg: "#fff", mark: "C++" },
+  ],
+  Frontend: [
+    { name: "React", bg: "#20232a", fg: "#61dafb", mark: "react-atom" },
+    { name: "Next.js", bg: "#000", fg: "#fff", mark: "N" },
+    { name: "Tailwind CSS", bg: "#06b6d4", fg: "#fff", mark: "TW" },
+    { name: "HTML & CSS", bg: "#e34f26", fg: "#fff", mark: "H5" },
+    { name: "Redux Toolkit", bg: "#764abc", fg: "#fff", mark: "Rx" },
+    { name: "GSAP", bg: "#0ae448", fg: "#000", mark: "Gs" },
+  ],
+  Backend: [
+    { name: "Node.js", bg: "#339933", fg: "#fff", mark: "No" },
+    { name: "NestJS", bg: "#e0234e", fg: "#fff", mark: "Ne" },
+    { name: "Express.js", bg: "#222", fg: "#fff", mark: "ex" },
+    { name: "REST APIs", bg: "#5b3df5", fg: "#fff", mark: "API" },
+    { name: "Socket.IO", bg: "#010101", fg: "#fff", mark: "IO" },
+    { name: "JWT", bg: "#d63aff", fg: "#fff", mark: "JWT" },
+  ],
+  Database: [
+    { name: "PostgreSQL", bg: "#336791", fg: "#fff", mark: "Pg" },
+    { name: "MySQL", bg: "#00758f", fg: "#fff", mark: "My" },
+    { name: "MongoDB", bg: "#47a248", fg: "#fff", mark: "Mg" },
+    { name: "TypeORM", bg: "#e83524", fg: "#fff", mark: "TO" },
+    { name: "Redis", bg: "#dc382d", fg: "#fff", mark: "Rd" },
+    { name: "Prisma", bg: "#0c344b", fg: "#fff", mark: "Pr" },
+  ],
+  "Cloud & DevOps": [
+    { name: "AWS", bg: "#ff9900", fg: "#232f3e", mark: "AWS" },
+    { name: "Docker", bg: "#2496ed", fg: "#fff", mark: "Dk" },
+    { name: "Nginx", bg: "#009639", fg: "#fff", mark: "Nx" },
+    { name: "Git", bg: "#f05032", fg: "#fff", mark: "Git" },
+    { name: "GitHub", bg: "#181717", fg: "#fff", mark: "GH" },
+    { name: "Linux", bg: "#fcc624", fg: "#000", mark: "Lx" },
+    { name: "Vercel", bg: "#000", fg: "#fff", mark: "▲" },
+  ],
+  "Tools & Testing": [
+    { name: "Jest", bg: "#c21325", fg: "#fff", mark: "Jt" },
+    { name: "Supertest", bg: "#1f2937", fg: "#fff", mark: "St" },
+    { name: "Swagger", bg: "#85ea2d", fg: "#173647", mark: "Sw" },
+    { name: "Postman", bg: "#ff6c37", fg: "#fff", mark: "Pm" },
+    { name: "VS Code", bg: "#007acc", fg: "#fff", mark: "VS" },
+  ],
+};
 
-interface ResolvedStackGroup {
-  id: string;
-  title: string;
-  description: string;
-  skills: SkillItem[];
+const CATEGORY_KEYS = ["All", ...Object.keys(STACK_DATA)] as const;
+const TOTAL_STACK_COUNT = Object.values(STACK_DATA).reduce(
+  (sum, items) => sum + items.length,
+  0
+);
+
+function ReactAtomSvg() {
+  return (
+    <svg
+      viewBox="-12 -12 24 24"
+      fill="none"
+      stroke="#61dafb"
+      strokeWidth="1.2"
+      className="w-[28px] h-[28px]"
+      aria-hidden="true"
+    >
+      <circle r="1.8" fill="#61dafb" />
+      <ellipse rx="10" ry="4" />
+      <ellipse rx="10" ry="4" transform="rotate(60)" />
+      <ellipse rx="10" ry="4" transform="rotate(120)" />
+    </svg>
+  );
 }
 
 interface SkillsSectionProps {
-  categories: SkillCategory[];
+  categories?: SkillCategory[];
 }
 
-export function SkillsSection({ categories }: SkillsSectionProps) {
-  const [activeGroupId, setActiveGroupId] = useState<string>("all");
-  const [selectedTechId, setSelectedTechId] = useState<string | null>(null);
-  const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
+export function SkillsSection({ categories: _ }: SkillsSectionProps) {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const fbarRef = useRef<HTMLDivElement>(null);
 
-  const allResolvedTechnologies = useMemo(() => getResolvedTechnologies(), []);
-
-  // Map the 9 underlying data categories cleanly into the 6 visual groups
-  const groupedStack = useMemo<ResolvedStackGroup[]>(() => {
-    return STACK_GROUPS.map((groupDef) => {
-      const skills = groupDef.sourceCategoryIds.flatMap((catId) => {
-        const found = categories.find((c) => c.id === catId);
-        return found ? found.skills : [];
-      });
-      return {
-        id: groupDef.id,
-        title: groupDef.title,
-        description: groupDef.description,
-        skills,
-      };
-    });
-  }, [categories]);
-
-  const selectedTech = useMemo(() => {
-    if (!selectedTechId) return null;
-    return allResolvedTechnologies.find((t) => t.id === selectedTechId) || null;
-  }, [selectedTechId, allResolvedTechnologies]);
-
-  const findGroupForCategory = (categoryId: string): string => {
-    const match = STACK_GROUPS.find((g) =>
-      g.sourceCategoryIds.includes(categoryId)
-    );
-    return match ? match.id : "all";
-  };
-
-  // Interactive selection handler
-  const handleSelectTech = (id: string) => {
-    if (selectedTechId === id) {
-      setSelectedTechId(null);
-      return;
-    }
-
-    setSelectedTechId(id);
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        scrollToTarget("#technology-analysis", {
-          offset: 96,
-          duration: 0.85,
-          ease: "power2.out",
-          updateHash: false,
-        });
-      });
-    });
-  };
-
-  // Handle group filter change
-  const handleGroupChange = (newGroupId: string) => {
-    setActiveGroupId(newGroupId);
-
-    if (newGroupId === "all") {
-      setSelectedTechId(null);
-      return;
-    }
-
-    const groupDef = STACK_GROUPS.find((g) => g.id === newGroupId);
-    if (!groupDef) return;
-
-    const currentTech = allResolvedTechnologies.find(
-      (t) => t.id === selectedTechId
-    );
-    const currentBelongs =
-      currentTech && groupDef.sourceCategoryIds.includes(currentTech.categoryId);
-
-    if (!currentBelongs) {
-      const firstTech = allResolvedTechnologies.find((t) =>
-        groupDef.sourceCategoryIds.includes(t.categoryId)
-      );
-      if (firstTech) {
-        setSelectedTechId(firstTech.id);
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        fbarRef.current &&
+        !fbarRef.current.contains(event.target as Node)
+      ) {
+        setMenuOpen(false);
       }
-    }
-  };
-
-  // Synchronized related technology selection handler
-  const handleSelectRelatedByName = (techName: string) => {
-    const found = allResolvedTechnologies.find(
-      (t) => t.name.toLowerCase() === techName.toLowerCase()
-    );
-    if (found) {
-      setSelectedTechId(found.id);
-      const targetGroupId = findGroupForCategory(found.categoryId);
-      if (activeGroupId !== "all" && targetGroupId !== activeGroupId) {
-        setActiveGroupId(targetGroupId);
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
       }
+    };
+    document.addEventListener("click", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("click", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  const visibleItems = useMemo<StackItem[]>(() => {
+    if (activeCategory === "All") {
+      return Object.values(STACK_DATA).flat();
     }
+    return STACK_DATA[activeCategory] ?? [];
+  }, [activeCategory]);
+
+  const getCategoryCount = (category: string): number => {
+    if (category === "All") return TOTAL_STACK_COUNT;
+    return STACK_DATA[category]?.length ?? 0;
   };
 
-  const displayedGroups = useMemo(() => {
-    if (activeGroupId === "all") {
-      return groupedStack;
-    }
-    return groupedStack.filter((g) => g.id === activeGroupId);
-  }, [groupedStack, activeGroupId]);
-
-  const displayedSkills = useMemo(
-    () => displayedGroups.flatMap((g) => g.skills),
-    [displayedGroups]
-  );
-
-  const totalSkillCount = useMemo(
-    () => groupedStack.reduce((sum, g) => sum + g.skills.length, 0),
-    [groupedStack]
-  );
-
-  const groupFilters = useMemo(() => {
-    return [
-      { id: "all", title: "All", count: totalSkillCount },
-      ...groupedStack.map((g) => ({
-        id: g.id,
-        title: g.title,
-        count: g.skills.length,
-      })),
-    ];
-  }, [groupedStack, totalSkillCount]);
-
-  const activeFilter =
-    groupFilters.find((f) => f.id === activeGroupId) || groupFilters[0];
-
-  const bottomSheetOptions: BottomSheetOption[] = useMemo(() => {
-    return groupFilters.map((f) => ({
-      id: f.id,
-      label: f.title,
-      count: f.count,
-    }));
-  }, [groupFilters]);
+  const handleSelectCategory = (category: string) => {
+    setActiveCategory(category);
+    setMenuOpen(false);
+  };
 
   return (
     <section
@@ -216,146 +139,133 @@ export function SkillsSection({ categories }: SkillsSectionProps) {
       className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
     >
       <Container size="reference">
-        {/* Reference Eyebrow, Heading & Lead */}
-        <div className="mb-8 min-[901px]:mb-10">
+        <div>
           <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Stack
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
-            The tools I{" "}
-            <em className="not-italic text-[var(--acc)]">work with.</em>
+            The tools I <em className="not-italic text-[var(--acc)]">work with.</em>
           </h2>
-          <p className="text-[var(--sec)] max-w-[640px] leading-[1.6]">
-            {totalSkillCount} verified technologies across 6 engineering groups.
-            Select any tile to inspect project evidence and related tools.
+          <p className="text-[var(--sec)] max-w-[640px] mb-[40px] mt-0 leading-[1.6]">
+            Languages, frameworks, databases and tooling I use across projects
+            and coursework.
           </p>
         </div>
 
-        {/* Mobile Filter Trigger (<= 900px) */}
-        <div className="min-[901px]:hidden mb-6">
-          <button
-            type="button"
-            onClick={() => setIsFilterSheetOpen(true)}
-            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[var(--surf)] border border-[var(--line)] text-[14px] font-medium text-[var(--text)] hover:border-[var(--acc)] transition-colors cursor-pointer min-h-[44px]"
-            aria-label="Filter stack by group"
-            aria-haspopup="dialog"
-            aria-expanded={isFilterSheetOpen}
-          >
-            <Filter className="w-4 h-4 text-[var(--sec)] shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>{activeFilter.title}</span>
-            <span className="font-mono text-[12px] text-[var(--sec)]">
-              ({activeFilter.count})
-            </span>
-            <ChevronDown className="w-4 h-4 text-[var(--sec)] shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          </button>
-        </div>
-
-        {/* Desktop Pill Filter Tabs (> 900px) */}
+        {/* .fbar */}
         <div
-          role="tablist"
-          aria-label="Filter stack by engineering group"
-          className="hidden min-[901px]:flex flex-wrap gap-2 mb-6"
+          ref={fbarRef}
+          className="relative flex items-center gap-2 mb-6 max-[900px]:block"
         >
-          {groupFilters.map((filter) => {
-            const isActive = activeGroupId === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                data-filter-id={filter.id}
-                onClick={() => handleGroupChange(filter.id)}
-                className={`inline-flex items-center gap-1.5 font-mono text-[13px] px-[14px] py-[8px] rounded-full border cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                  isActive
-                    ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] font-medium"
-                    : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--acc)]"
-                }`}
-              >
-                <span>{filter.title}</span>
-                <span
-                  className={`text-[11px] tabular-nums ${
-                    isActive ? "opacity-80" : "opacity-65"
-                  }`}
-                >
-                  {filter.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Mobile Bottom Sheet Filter Dialog */}
-        <BottomSheet
-          isOpen={isFilterSheetOpen}
-          onClose={() => setIsFilterSheetOpen(false)}
-          title="Select Stack Group"
-          description="Filter proficiencies by engineering domain"
-          options={bottomSheetOptions}
-          selectedId={activeGroupId}
-          onSelect={(id) => handleGroupChange(id)}
-        />
-
-        {/* Reference Technology Tile Grid */}
-        <div className="grid gap-[12px] grid-cols-[repeat(auto-fill,minmax(128px,1fr))] max-[900px]:grid-cols-3 max-[520px]:grid-cols-2">
-          {displayedSkills.map((skill) => {
-            const resolved = allResolvedTechnologies.find(
-              (t) => t.name === skill.name
-            );
-            const isSelected = resolved?.id === selectedTechId;
-            const isCore = skill.level === "Core";
-
-            return (
-              <button
-                key={skill.name}
-                type="button"
-                data-skill-tile
-                data-skill-name={skill.name}
-                aria-pressed={isSelected}
-                onClick={() => resolved && handleSelectTech(resolved.id)}
-                className={`group flex flex-col items-center justify-between gap-2.5 px-2.5 py-5 rounded-[18px] border text-center cursor-pointer transition-all duration-200 hover:-translate-y-1 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                  isSelected
-                    ? "bg-[var(--soft)] border-[var(--acc)]"
-                    : "bg-[var(--surf)] border-[var(--line)] hover:border-[var(--acc)]"
-                }`}
-              >
-                <div
-                  className={`w-[44px] h-[44px] rounded-[12px] grid place-items-center border transition-colors ${
+          {/* Desktop .tabs */}
+          <div
+            className="hidden min-[901px]:flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Technology categories"
+          >
+            {CATEGORY_KEYS.map((category) => {
+              const isSelected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => handleSelectCategory(category)}
+                  className={`font-mono text-[13px] px-[14px] py-[8px] rounded-full border cursor-pointer transition-colors duration-200 ${
                     isSelected
-                      ? "bg-[var(--acc)] text-[var(--acc-ink)] border-[var(--acc)]"
-                      : "bg-[var(--surf-2)] text-[var(--text)] border-[var(--line)] group-hover:border-[var(--acc)]/40"
+                      ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)]"
+                      : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
                   }`}
                 >
-                  <TechLogo name={skill.name} className="w-6 h-6" />
-                </div>
+                  {category}
+                </button>
+              );
+            })}
+          </div>
 
-                <span className="text-[13px] font-medium text-[var(--text)] leading-snug">
-                  {skill.name}
-                </span>
+          {/* Mobile #fbtn */}
+          <button
+            id="fbtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded={menuOpen}
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuOpen((prev) => !prev);
+            }}
+            className="inline-flex min-[901px]:hidden items-center gap-[10px] px-[16px] py-[10px] rounded-full font-medium text-[15px] border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] cursor-pointer transition-colors hover:border-[var(--acc)]"
+          >
+            <svg
+              className="w-[18px] h-[18px] fill-none stroke-current stroke-[2]"
+              viewBox="0 0 24 24"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
+            </svg>
+            <span id="fl">{activeCategory}</span>
+            <svg
+              className="w-[18px] h-[18px] fill-none stroke-current stroke-[2]"
+              viewBox="0 0 24 24"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
 
-                {skill.level && (
-                  <span
-                    className={`font-mono text-[10px] px-2 py-0.5 rounded-full ${
-                      isCore
-                        ? "bg-[var(--soft)] text-[var(--acc)] border border-[var(--acc)]/25"
-                        : "bg-[var(--surf-2)] text-[var(--sec)] border border-[var(--line)]"
+          {/* Mobile #fmenu */}
+          {menuOpen && (
+            <div
+              id="fmenu"
+              role="menu"
+              className="min-[901px]:hidden absolute top-[calc(100%+8px)] left-0 right-0 z-20 bg-[var(--surf)] border border-[var(--line)] rounded-[16px] p-2 shadow-[0_18px_40px_rgba(0,0,0,0.18)]"
+            >
+              {CATEGORY_KEYS.map((category) => {
+                const isSelected = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={isSelected}
+                    onClick={() => handleSelectCategory(category)}
+                    className={`flex justify-between w-full border-0 text-[15px] px-[14px] py-[12px] rounded-[10px] cursor-pointer text-left ${
+                      isSelected
+                        ? "bg-[var(--soft)] text-[var(--acc)] font-medium"
+                        : "bg-transparent text-[var(--text)]"
                     }`}
                   >
-                    {skill.level}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+                    <span>{category}</span>
+                    <span>{getCategoryCount(category)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Preserved TechnologyInfoPanel & Related-Technology Navigation */}
-        <div className="mt-8" id="technology-analysis">
-          <TechnologyInfoPanel
-            selectedTech={selectedTech}
-            onSelectRelated={handleSelectRelatedByName}
-            onClose={() => setSelectedTechId(null)}
-          />
+        {/* .grid */}
+        <div className="grid grid-cols-2 min-[521px]:grid-cols-3 min-[901px]:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-3">
+          {visibleItems.map((item, index) => (
+            <div
+              key={`${activeCategory}-${item.name}`}
+              style={{ animationDelay: `${index * 25}ms` }}
+              className="ref-tile-pop flex flex-col items-center gap-3 px-[10px] py-[20px] border border-[var(--line)] rounded-[18px] bg-[var(--surf)] text-[14px] font-medium text-[var(--text)] text-center transition-all duration-200 hover:-translate-y-1 hover:border-[var(--acc)]"
+            >
+              <div
+                style={{ backgroundColor: item.bg, color: item.fg }}
+                className="w-[44px] h-[44px] rounded-[12px] grid place-items-center font-bold text-[15px] tracking-[-0.04em] shrink-0"
+                aria-hidden="true"
+              >
+                {item.mark === "react-atom" ? <ReactAtomSvg /> : item.mark}
+              </div>
+              <span>{item.name}</span>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

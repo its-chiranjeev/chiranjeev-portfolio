@@ -9,7 +9,6 @@ import { SkillsSection } from "@/components/portfolio/SkillsSection";
 import { StatisticsStrip } from "@/components/portfolio/StatisticsStrip";
 import { TechMarquee } from "@/components/portfolio/TechMarquee";
 import { WhatIBuildSection } from "@/components/portfolio/WhatIBuildSection";
-import { CursorGlow } from "@/components/ui/CursorGlow";
 import {
   getAllSkills,
   getCertifications,
@@ -81,11 +80,6 @@ export default function PortfolioPage() {
   const education = getEducation();
   const certifications = getCertifications();
 
-  const totalSkillCount = skills.reduce(
-    (sum, category) => sum + category.skills.length,
-    0
-  );
-
   const verifiedTechNames = [
     ...skills.flatMap((category) => category.skills.map((s) => s.name)),
     ...projects.flatMap((project) => project.techStack.map((t) => t.name)),
@@ -95,30 +89,26 @@ export default function PortfolioPage() {
     verifiedTechNames.some((entry) => entry.includes(label.toLowerCase()))
   );
 
-  const primaryDegree =
-    education.find((item) => item.id === "bca-ccsu") ?? education[0];
+  const productionPlatformCount = projects.filter(
+    (p) => p.category === "Professional Experience"
+  ).length;
 
   return (
-    <div className="portfolio-experience relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <CursorGlow />
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PortfolioNavbar />
       <main id="main-content" className="flex-1 relative z-10">
         <PortfolioHero
           name={site.name}
           title={site.title}
           location={site.location}
-        />
-        <StatisticsStrip
-          internshipDuration="6 mo"
-          featuredProjectCount={projects.length}
-          skillCount={totalSkillCount}
-          degreeCode={primaryDegree ? "BCA" : "BCA"}
-          degreeSubtitle={
-            primaryDegree
-              ? `CCSU, ${primaryDegree.period.replace(/\s*—\s*/, "–")}`
-              : "CCSU, 2023–2026"
-          }
-        />
+        >
+          <StatisticsStrip
+            internshipDuration="6 mo"
+            featuredProjectCount={projects.length}
+            skillCount={35}
+            platformCount={productionPlatformCount}
+          />
+        </PortfolioHero>
         <TechMarquee technologies={marqueeTechnologies} />
         <AboutSection
           education={education}

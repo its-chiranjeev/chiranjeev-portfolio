@@ -2,7 +2,6 @@
 
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { CRMonogramSvg } from "@/components/brand/CRLogo";
-import { Container } from "@/components/ui/Container";
 import { Download, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -216,6 +215,9 @@ export function PortfolioNavbar() {
     };
   }, [mobileMenuOpen]);
 
+  const activeItem =
+    NAV_ITEMS.find((item) => item.id === activeSection) ?? NAV_ITEMS[0];
+
   return (
     <>
       {/* Top Scroll-Progress Indicator */}
@@ -226,97 +228,22 @@ export function PortfolioNavbar() {
         className="fixed top-0 left-0 h-[3px] w-0 bg-[var(--acc)] z-[60] pointer-events-none"
       />
 
-      {/* Reference Sticky Full-Width 64px Navigation */}
+      {/* Standalone Far-Left CR Monogram (Reference B Screenshot) */}
+      <Link
+        href={isPortfolioPage ? "#hero" : "/portfolio"}
+        onClick={handleLogoClick}
+        aria-label="Chiranjeev Rastogi — Home"
+        className="fixed top-[calc(1rem+env(safe-area-inset-top,0px))] sm:top-[calc(1.25rem+env(safe-area-inset-top,0px))] left-4 sm:left-6 z-50 inline-flex items-center justify-center p-1 rounded-lg text-[var(--text)] hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+      >
+        <CRMonogramSvg size={30} />
+      </Link>
+
+      {/* Desktop Centered Floating Glass Pill Navbar (>= 1024px, Reference B Screenshot) */}
       <nav
         aria-label="Primary Navigation"
-        className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
+        className="hidden lg:flex fixed top-[calc(1rem+env(safe-area-inset-top,0px))] sm:top-[calc(1.25rem+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 z-50 items-center gap-2 xl:gap-4 px-3 xl:px-4 py-1.5 rounded-full bg-[var(--surf)]/85 backdrop-blur-md border border-[var(--line)] shadow-[0_8px_28px_rgba(0,0,0,0.16)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] max-w-[calc(100vw-136px)]"
       >
-        <Container
-          size="reference"
-          className="flex items-center justify-between h-16 gap-4"
-        >
-          {/* Preserved CRLogo Monogram */}
-          <Link
-            href={isPortfolioPage ? "#hero" : "/portfolio"}
-            onClick={handleLogoClick}
-            aria-label="Chiranjeev Rastogi — Home"
-            className="inline-flex items-center justify-center p-1 -ml-1 rounded-lg text-[var(--text)] hover:opacity-80 transition-opacity shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            <CRMonogramSvg size={30} />
-          </Link>
-
-          {/* Desktop Pill Navigation (> 900px) */}
-          <div className="hidden min-[901px]:flex items-center gap-0.5">
-            {NAV_ITEMS.map((item) => {
-              const isActive = isPortfolioPage && activeSection === item.id;
-              const targetHref = isPortfolioPage
-                ? item.href
-                : `/portfolio${item.href}`;
-              return (
-                <a
-                  key={item.id}
-                  href={targetHref}
-                  onClick={(e) => handleNavClick(e, item.id, item.href)}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`px-3 py-[7px] rounded-full text-[14px] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                    isActive
-                      ? "text-[var(--text)] bg-[var(--soft)] font-medium"
-                      : "text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--soft)]"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </div>
-
-          {/* Right Controls: ThemeToggle + Resume + Mobile Menu Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
-            <ThemeToggle className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] hover:border-[var(--acc)]" />
-
-            <a
-              id="rs"
-              href="/resume/Chiranjeev_Rastogi_Resume.pdf"
-              download="Chiranjeev_Rastogi_Resume.pdf"
-              className="hidden min-[901px]:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--text)] text-[var(--bg)] border border-[var(--text)] text-[14px] font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span>Resume</span>
-            </a>
-
-            <button
-              ref={menuButtonRef}
-              id="menu"
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={
-                mobileMenuOpen
-                  ? "Close navigation menu"
-                  : "Open navigation menu"
-              }
-              aria-expanded={mobileMenuOpen}
-              aria-controls="portfolio-mobile-menu"
-              className="min-[901px]:hidden inline-flex w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] items-center justify-center transition-colors hover:border-[var(--acc)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-[18px] h-[18px]" strokeWidth={1.75} />
-              ) : (
-                <Menu className="w-[18px] h-[18px]" strokeWidth={1.75} />
-              )}
-            </button>
-          </div>
-        </Container>
-      </nav>
-
-      {/* Mobile Drawer (<= 900px) */}
-      {mobileMenuOpen && (
-        <div
-          ref={mobileDropdownRef}
-          id="portfolio-mobile-menu"
-          role="region"
-          aria-label="Mobile Navigation"
-          className="min-[901px]:hidden fixed inset-x-0 top-16 z-40 bg-[var(--bg)] border-b border-[var(--line)] px-5 pt-3 pb-5 flex flex-col gap-1 shadow-lg"
-        >
+        <div className="flex items-center gap-0.5 xl:gap-1.5">
           {NAV_ITEMS.map((item) => {
             const isActive = isPortfolioPage && activeSection === item.id;
             const targetHref = isPortfolioPage
@@ -328,35 +255,126 @@ export function PortfolioNavbar() {
                 href={targetHref}
                 onClick={(e) => handleNavClick(e, item.id, item.href)}
                 aria-current={isActive ? "location" : undefined}
-                className={`flex items-center justify-between px-3 py-[13px] rounded-xl text-[16px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+                className={`relative px-2 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                   isActive
-                    ? "text-[var(--text)] bg-[var(--soft)] font-medium"
-                    : "text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--soft)]"
+                    ? "text-[var(--text)] after:absolute after:bottom-0.5 after:inset-x-2 xl:after:inset-x-3 after:h-[2px] after:bg-[#3B82F6] after:rounded-full"
+                    : "text-[var(--sec)] hover:text-[var(--text)]"
                 }`}
               >
-                <span>{item.label}</span>
-                {isActive && (
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-[var(--acc)]"
-                    aria-hidden="true"
-                  />
-                )}
+                {item.label}
               </a>
             );
           })}
-
-          <div className="pt-2 mt-1 border-t border-[var(--line)]">
-            <a
-              href="/resume/Chiranjeev_Rastogi_Resume.pdf"
-              download="Chiranjeev_Rastogi_Resume.pdf"
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-full bg-[var(--text)] text-[var(--bg)] text-[15px] font-medium transition-colors"
-            >
-              <Download className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>Resume</span>
-            </a>
-          </div>
         </div>
-      )}
+
+        {/* Vertical Divider */}
+        <div className="h-4 w-px bg-[var(--line)] shrink-0" />
+
+        {/* Right Controls: Theme Toggle + Blue Resume Pill */}
+        <div className="flex items-center gap-2 shrink-0">
+          <ThemeToggle className="w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--surf-2)]/70 text-[var(--sec)] hover:text-[var(--text)] hover:border-[var(--line-strong)]" />
+
+          <a
+            id="rs"
+            href="/resume/Chiranjeev_Rastogi_Resume.pdf"
+            download="Chiranjeev_Rastogi_Resume.pdf"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+          >
+            <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+        </div>
+      </nav>
+
+      {/* Mobile & Tablet Compact Floating Navbar (< 1024px) */}
+      <div className="lg:hidden fixed top-[calc(1rem+env(safe-area-inset-top,0px))] right-4 z-50 flex flex-col items-end">
+        <div className="flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[var(--surf)]/90 backdrop-blur-md border border-[var(--line)] shadow-[0_8px_28px_rgba(0,0,0,0.16)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] max-w-[calc(100vw-80px)]">
+          <span className="text-xs font-medium text-[var(--text)] truncate max-w-[84px] sm:max-w-none pr-1">
+            {isPortfolioPage ? activeItem.label : "Menu"}
+          </span>
+
+          <ThemeToggle className="w-8 h-8 rounded-full border border-[var(--line)] bg-[var(--surf-2)]/70 text-[var(--sec)] hover:text-[var(--text)]" />
+
+          <a
+            href="/resume/Chiranjeev_Rastogi_Resume.pdf"
+            download="Chiranjeev_Rastogi_Resume.pdf"
+            aria-label="Download Resume"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[32px] rounded-full bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+          >
+            <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span className="hidden sm:inline">Resume</span>
+          </a>
+
+          <button
+            ref={menuButtonRef}
+            id="menu"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={mobileMenuOpen}
+            aria-controls="portfolio-mobile-menu"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf-2)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" strokeWidth={1.75} />
+            ) : (
+              <Menu className="w-4 h-4" strokeWidth={1.75} />
+            )}
+          </button>
+        </div>
+
+        {/* Animated Accessible Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div
+            ref={mobileDropdownRef}
+            id="portfolio-mobile-menu"
+            role="region"
+            aria-label="Mobile Navigation"
+            className="mt-2 w-64 rounded-2xl bg-[var(--surf)]/95 backdrop-blur-md border border-[var(--line)] shadow-[0_12px_36px_rgba(0,0,0,0.28)] p-2 space-y-1 animate-in fade-in slide-in-from-top-2 duration-150"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = isPortfolioPage && activeSection === item.id;
+              const targetHref = isPortfolioPage
+                ? item.href
+                : `/portfolio${item.href}`;
+              return (
+                <a
+                  key={item.id}
+                  href={targetHref}
+                  onClick={(e) => handleNavClick(e, item.id, item.href)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`flex items-center justify-between px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+                    isActive
+                      ? "bg-[var(--soft)] text-[var(--text)] border-l-2 border-[#3B82F6]"
+                      : "text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf-2)]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              );
+            })}
+
+            <div className="pt-1.5 mt-1.5 border-t border-[var(--line)]">
+              <a
+                href="/resume/Chiranjeev_Rastogi_Resume.pdf"
+                download="Chiranjeev_Rastogi_Resume.pdf"
+                className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-medium transition-colors"
+              >
+                <Download className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
     </>
   );
 }

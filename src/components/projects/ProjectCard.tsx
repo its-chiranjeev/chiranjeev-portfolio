@@ -17,10 +17,10 @@ interface ProjectCardProps {
   featuredSpan?: boolean;
 }
 
-const IDENTITY_ACCENTS: Record<string, string> = {
-  poojawala: "border-amber-500/30 hover:border-amber-500/60",
-  hichandra: "border-emerald-500/30 hover:border-emerald-500/60",
-  "nestjs-url-shortener": "border-indigo-500/30 hover:border-[var(--acc)]",
+const REFERENCE_GRADIENTS: Record<string, string> = {
+  poojawala: "linear-gradient(135deg,#d97706,#9d174d)",
+  hichandra: "linear-gradient(135deg,#047857,#155e75)",
+  "nestjs-url-shortener": "linear-gradient(135deg,#4338ca,#0369a1)",
 };
 
 export function ProjectCard({
@@ -40,8 +40,9 @@ export function ProjectCard({
     const attributionLine = isInternshipProject
       ? `Internship Project${project.organization ? ` · ${project.organization}` : ""}`
       : `Independent Development · ${project.role}`;
-    const identityFrame =
-      IDENTITY_ACCENTS[project.slug] ?? "border-[var(--line)]";
+    const gradientBg =
+      REFERENCE_GRADIENTS[project.slug] ??
+      "linear-gradient(135deg,#4338ca,#0369a1)";
 
     return (
       <article
@@ -49,30 +50,33 @@ export function ProjectCard({
           featuredSpan ? "min-[901px]:col-span-2 min-[901px]:flex-row" : ""
         }`}
       >
-        {/* Real Project Cover Visual */}
+        {/* Real Project Cover Visual with Reference Gradient Framing */}
         {imageSrc && (
           <Link
             href={`/projects/${project.slug}`}
             tabIndex={-1}
             aria-hidden="true"
-            className={`relative block overflow-hidden bg-[var(--surf-2)] border-b ${
+            style={{ background: gradientBg }}
+            className={`relative block overflow-hidden p-3 sm:p-4 ${
               featuredSpan
-                ? "aspect-[16/9] min-[901px]:aspect-auto min-[901px]:flex-[1.15] min-[901px]:min-h-[300px] min-[901px]:border-b-0 min-[901px]:border-r"
+                ? "aspect-[16/9] min-[901px]:aspect-auto min-[901px]:flex-[1.15] min-[901px]:min-h-[300px]"
                 : "aspect-[16/9]"
-            } ${identityFrame}`}
+            }`}
           >
-            <Image
-              src={imageSrc}
-              alt={project.coverImageAlt || `${project.title} Cover Preview`}
-              fill
-              sizes={
-                featuredSpan
-                  ? "(max-width: 900px) 100vw, 560px"
-                  : "(max-width: 900px) 100vw, 520px"
-              }
-              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
-              priority={priority}
-            />
+            <div className="relative w-full h-full rounded-[12px] overflow-hidden shadow-lg border border-white/15">
+              <Image
+                src={imageSrc}
+                alt={project.coverImageAlt || `${project.title} Cover Preview`}
+                fill
+                sizes={
+                  featuredSpan
+                    ? "(max-width: 900px) 100vw, 560px"
+                    : "(max-width: 900px) 100vw, 520px"
+                }
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
+                priority={priority}
+              />
+            </div>
           </Link>
         )}
 
@@ -88,38 +92,22 @@ export function ProjectCard({
 
           <h3
             className={`font-bold tracking-[-0.02em] text-[var(--text)] mt-1.5 mb-0.5 group-hover:text-[var(--acc)] transition-colors ${
-              featuredSpan ? "text-[28px] min-[901px]:text-[36px]" : "text-[26px]"
+              featuredSpan ? "text-[28px] min-[901px]:text-[36px]" : "text-[28px]"
             }`}
           >
             <Link href={`/projects/${project.slug}`}>{project.title}</Link>
           </h3>
 
-          <p className="font-medium text-[15px] text-[var(--text)] mb-2.5">
+          <p className="font-medium text-[15px] text-[var(--text)] m-0 mb-2.5">
             {project.tagline}
           </p>
 
-          <p className="text-[15px] text-[var(--sec)] leading-[1.6] mb-4">
+          <p className="text-[15px] text-[var(--sec)] leading-[1.6] m-0">
             {project.shortDescription}
           </p>
 
-          {/* Compact Technology Stack Tags */}
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.techStack.slice(0, featuredSpan ? 8 : 6).map((tech) => (
-              <span
-                key={tech.name}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-[8px] bg-[var(--soft)] text-[var(--text)]"
-              >
-                <TechLogo
-                  name={tech.name}
-                  className="w-3 h-3 text-[var(--acc)] shrink-0"
-                />
-                <span>{tech.name}</span>
-              </span>
-            ))}
-          </div>
-
           {/* Actions (.row) */}
-          <div className="flex flex-wrap gap-2.5 mt-auto pt-3 border-t border-[var(--line)]">
+          <div className="flex flex-wrap gap-2.5 mt-auto pt-5">
             <Link
               href={`/projects/${project.slug}`}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[14px] font-medium bg-[var(--text)] text-[var(--bg)] border border-[var(--text)] hover:-translate-y-0.5 hover:border-[var(--acc)] transition-all duration-200"
@@ -135,7 +123,6 @@ export function ProjectCard({
                 aria-label={`View ${project.title} source code on GitHub`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[14px] font-medium bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] hover:-translate-y-0.5 hover:border-[var(--acc)] transition-all duration-200"
               >
-                <GithubIcon className="w-3.5 h-3.5" />
                 <span>GitHub</span>
               </a>
             )}
@@ -148,7 +135,6 @@ export function ProjectCard({
                 aria-label={`View live demo of ${project.title}`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[14px] font-medium bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] hover:-translate-y-0.5 hover:border-[var(--acc)] transition-all duration-200"
               >
-                <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                 <span>Live demo</span>
               </a>
             )}
