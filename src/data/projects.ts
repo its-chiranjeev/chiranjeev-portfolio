@@ -597,3 +597,36 @@ export class UrlsController {
     ],
   },
 ];
+
+export interface HeroShowcaseProject {
+  id: string;
+  href: string;
+  label: string;
+  name: string;
+  subtitle: string;
+  description: string;
+  techs: string[];
+}
+
+export const heroShowcaseProjects: HeroShowcaseProject[] = [
+  {
+    id: "hichandra",
+    href: "/projects/hichandra",
+    label: "INTERNSHIP · DIGIXITO MEDIA",
+    name: "HiChandra",
+    subtitle: "Home services platform",
+    description:
+      "Radius-based technician dispatch, dynamic itemized pricing, Socket.IO alerts, and RazorpayX payouts.",
+    techs: ["NestJS", "Socket.IO", "TypeORM"],
+  },
+  {
+    id: "poojawala",
+    href: "/projects/poojawala",
+    label: "INTERNSHIP · DIGIXITO MEDIA",
+    name: "Poojawala",
+    subtitle: "Backend engineering",
+    description:
+      "Multi-role RBAC, booking lifecycles, HMAC webhooks, PDFs, S3 KYC.",
+    techs: ["NestJS", "PostgreSQL", "AWS S3"],
+  },
+];

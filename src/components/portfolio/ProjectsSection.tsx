@@ -21,7 +21,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
             Systems built and{" "}
-            <em className="not-italic text-[var(--acc)]">shipped.</em>
+            <em className="not-italic text-gradient-accent">shipped.</em>
           </h2>
           <p className="text-[var(--sec)] max-w-[640px] leading-[1.6]">
             Production internship platforms and an independent open-source API.
@@ -29,8 +29,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           </p>
         </div>
 
-        {/* Reference .pg 2-Column Grid with First Project Spanning 2 Columns (.proj.big) */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-[18px]">
+        {/* 2-Column Editorial Grid with Featured Spotlight Spanning 2 Columns */}
+        <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-5 sm:gap-6">
           {projects.map((project, idx) => (
             <ProjectCard
               key={project.slug}
@@ -43,8 +43,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           ))}
         </div>
 
-        {/* Centered View All Projects CTA (.more) */}
-        <div className="text-center mt-7">
+        {/* Right-aligned View All Projects CTA */}
+        <div className="flex justify-end mt-7">
           <Link
             href="/projects"
             className="inline-flex items-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] hover:-translate-y-0.5 hover:border-[var(--acc)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"

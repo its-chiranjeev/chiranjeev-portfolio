@@ -1,47 +1,22 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 
 interface CopyEmailButtonProps {
   email: string;
-  className?: string;
 }
 
-export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
+export function CopyEmailButton({ email }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    let success = false;
     try {
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.writeText(email);
-        success = true;
-      }
-    } catch {
-      // Fallback if clipboard API is restricted or not permitted
-    }
-
-    if (!success && typeof document !== "undefined") {
-      try {
-        const textArea = document.createElement("textarea");
-        textArea.value = email;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-999999px";
-        textArea.style.top = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        success = document.execCommand("copy");
-        document.body.removeChild(textArea);
-      } catch {
-        success = false;
-      }
-    }
-
-    if (success) {
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable; ignore silently
     }
   };
 
@@ -49,24 +24,19 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className={
-        className ??
-        `relative inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] after:absolute after:-inset-1 sm:after:hidden after:content-[''] ${
-          copied
-            ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime-muted)] text-[var(--accent-lime)]"
-            : "border-[var(--btn-tertiary-border)] bg-[var(--btn-tertiary-bg)] hover:bg-[var(--btn-tertiary-hover-bg)] hover:border-[var(--border-strong)] text-[var(--btn-tertiary-fg)] hover:text-[var(--btn-tertiary-hover-fg)]"
-        }`
-      }
-      aria-label={copied ? "Email address copied to clipboard" : "Copy email address"}
-      title={copied ? "Copied!" : "Copy email address"}
+      aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-mono bg-[var(--surf)] border border-[var(--line)] text-[var(--sec)] hover:text-[var(--text)] hover:border-[var(--acc)] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
     >
-      <span className="sr-only" aria-live="polite">
-        {copied ? "Email address copied to clipboard" : ""}
-      </span>
       {copied ? (
-        <Check className="w-3.5 h-3.5 text-[var(--accent-lime)]" aria-hidden="true" />
+        <>
+          <Check className="w-3.5 h-3.5 text-emerald-500" strokeWidth={2} />
+          <span className="text-emerald-500">Copied</span>
+        </>
       ) : (
-        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+        <>
+          <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />
+          <span>Copy</span>
+        </>
       )}
     </button>
   );

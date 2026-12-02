@@ -29,25 +29,25 @@ export const metadata: Metadata = {
     "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
   ...(canonicalUrl
     ? {
-        alternates: {
-          canonical: canonicalUrl,
-        },
-        openGraph: {
-          title: "Main Portfolio | Chiranjeev Rastogi",
-          description:
-            "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
-          url: canonicalUrl,
-          images: [
-            {
-              url: "/images/og-image-v2.png",
-              width: 1200,
-              height: 630,
-              type: "image/png",
-              alt: "Chiranjeev Rastogi — Main Portfolio",
-            },
-          ],
-        },
-      }
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title: "Main Portfolio | Chiranjeev Rastogi",
+        description:
+          "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
+        url: canonicalUrl,
+        images: [
+          {
+            url: "/images/og-image-v2.png",
+            width: 1200,
+            height: 630,
+            type: "image/png",
+            alt: "Chiranjeev Rastogi — Main Portfolio",
+          },
+        ],
+      },
+    }
     : {}),
   twitter: {
     card: "summary_large_image",
@@ -95,11 +95,12 @@ export default function PortfolioPage() {
     verifiedTechNames.some((entry) => entry.includes(label.toLowerCase()))
   );
 
-  const primaryDegree =
-    education.find((item) => item.id === "bca-ccsu") ?? education[0];
+  const productionPlatformCount = projects.filter(
+    (p) => p.category === "Professional Experience"
+  ).length;
 
   return (
-    <div className="portfolio-experience relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <CursorGlow />
       <PortfolioNavbar />
       <main id="main-content" className="flex-1 relative z-10">
@@ -107,18 +108,14 @@ export default function PortfolioPage() {
           name={site.name}
           title={site.title}
           location={site.location}
-        />
-        <StatisticsStrip
-          internshipDuration="6 mo"
-          featuredProjectCount={projects.length}
-          skillCount={totalSkillCount}
-          degreeCode={primaryDegree ? "BCA" : "BCA"}
-          degreeSubtitle={
-            primaryDegree
-              ? `CCSU, ${primaryDegree.period.replace(/\s*—\s*/, "–")}`
-              : "CCSU, 2023–2026"
-          }
-        />
+        >
+          <StatisticsStrip
+            internshipDuration="6 mo"
+            featuredProjectCount={projects.length}
+            skillCount={35}
+            platformCount={productionPlatformCount}
+          />
+        </PortfolioHero>
         <TechMarquee technologies={marqueeTechnologies} />
         <AboutSection
           education={education}

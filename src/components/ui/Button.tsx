@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
@@ -7,7 +8,10 @@ export type ButtonVariant =
   | "secondary"
   | "tertiary"
   | "outline"
-  | "ghost";
+  | "ghost"
+  | "pill-primary"
+  | "pill-secondary"
+  | "resume";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -40,6 +44,9 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
+  const pillPrimaryStyle =
+    "bg-[var(--pill-primary-bg)] text-[var(--pill-primary-fg)] hover:bg-[var(--pill-primary-hover)] hover:-translate-y-0.5 active:scale-[0.98] font-medium rounded-full focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]";
+
   const variantStyles: Record<ButtonVariant, string> = {
     primary:
       "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] active:scale-[0.98] font-semibold shadow-xs focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
@@ -51,16 +58,40 @@ export function Button({
       "bg-[var(--btn-secondary-bg)] text-[var(--btn-secondary-fg)] border border-[var(--btn-secondary-border)] hover:bg-[var(--btn-secondary-hover-bg)] hover:border-[var(--btn-secondary-hover-border)] active:scale-[0.98] font-medium focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
     ghost:
       "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] active:scale-[0.98] font-medium",
+    "pill-primary": pillPrimaryStyle,
+    "pill-secondary":
+      "bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] hover:border-[var(--acc)] hover:-translate-y-0.5 active:scale-[0.98] font-medium rounded-full focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+    resume: pillPrimaryStyle,
   };
+
+  const isPill =
+    variant === "pill-primary" ||
+    variant === "pill-secondary" ||
+    variant === "resume";
 
   const sizeStyles: Record<ButtonSize, string> = {
-    sm: "px-3 py-1.5 text-xs rounded-lg min-h-[36px]",
-    md: "px-4 py-2 text-sm rounded-lg min-h-[40px]",
-    lg: "px-6 py-3 text-base rounded-lg font-medium min-h-[48px]",
+    sm: isPill
+      ? "px-4 py-2 text-[14px] min-h-[36px]"
+      : "px-3 py-1.5 text-xs rounded-lg min-h-[36px]",
+    md: isPill
+      ? "px-[22px] py-[11px] text-[15px] min-h-[42px]"
+      : "px-4 py-2 text-sm rounded-lg min-h-[40px]",
+    lg: isPill
+      ? "px-7 py-3.5 text-base min-h-[48px]"
+      : "px-6 py-3 text-base rounded-lg font-medium min-h-[48px]",
   };
 
+  const content = (
+    <>
+      {children}
+      {variant === "resume" && (
+        <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+      )}
+    </>
+  );
+
   const combinedClassName = cn(
-    "inline-flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus-visible:outline-none",
+    "inline-flex items-center justify-center gap-2 transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none focus-visible:outline-none whitespace-nowrap",
     variantStyles[variant],
     sizeStyles[size],
     className
@@ -82,7 +113,7 @@ export function Button({
           className={combinedClassName}
           {...restAnchorProps}
         >
-          {children}
+          {content}
         </a>
       );
     }
@@ -97,7 +128,7 @@ export function Button({
         className={combinedClassName}
         {...restAnchorProps}
       >
-        {children}
+        {content}
       </Link>
     );
   }
@@ -106,7 +137,34 @@ export function Button({
 
   return (
     <button className={combinedClassName} {...buttonProps}>
-      {children}
+      {content}
     </button>
+  );
+}
+
+/** Shared Resume action pill matching the reference Resume button treatment. */
+export function ResumeButton({
+  size = "sm",
+  className,
+  children = "Resume",
+  href = "/resume/Chiranjeev_Rastogi_Resume.pdf",
+  download = "Chiranjeev_Rastogi_Resume.pdf",
+}: {
+  size?: ButtonSize;
+  className?: string;
+  children?: React.ReactNode;
+  href?: string;
+  download?: boolean | string;
+}) {
+  return (
+    <Button
+      variant="resume"
+      size={size}
+      href={href}
+      download={download}
+      className={className}
+    >
+      {children}
+    </Button>
   );
 }

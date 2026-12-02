@@ -12,39 +12,39 @@ interface ProjectDetailHeroProps {
 
 export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
   return (
-    <section className="pt-12 pb-16 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+    <section className="pt-12 pb-16 border-b border-[var(--line)]">
       <Container size="wide">
         {/* Top Indicator */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-lime)] px-2.5 py-1 rounded bg-[var(--accent-lime-muted)] border border-[var(--accent-lime)]/30">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--acc)] px-3 py-1 rounded-full bg-[var(--acc-muted)] border border-[var(--acc)]/25">
             CASE STUDY 0{project.order}
           </span>
-          <Badge variant={project.category === "Professional Experience" ? "lime" : "default"}>
+          <Badge variant={project.category === "Professional Experience" ? "accent" : "pill"}>
             {project.category}
           </Badge>
         </div>
 
         {/* Title */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
+        <h1 className="text-[clamp(34px,5.5vw,60px)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--text)] mb-4">
           {project.title}
         </h1>
 
         {/* Tagline */}
-        <p className="font-mono text-base sm:text-lg text-[var(--text-secondary)] mb-6 max-w-3xl leading-relaxed">
+        <p className="font-mono text-base sm:text-lg text-[var(--sec)] mb-7 max-w-3xl leading-relaxed">
           {project.tagline}
         </p>
 
         {/* Metadata Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-5 sm:p-6 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] mb-8">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-[var(--bg-surface-elevated)] text-[var(--accent-lime)] shrink-0">
+            <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
               <User className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sec)] block">
                 Engineering Role
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+              <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                 {project.role}
               </span>
             </div>
@@ -53,7 +53,7 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
           {project.organization && (
             <div className="flex items-start gap-3">
               {project.organizationLogo ? (
-                <div className="w-8 h-8 rounded-lg bg-black border border-[var(--border-subtle)] shrink-0 flex items-center justify-center p-1 overflow-hidden">
+                <div className="w-8 h-8 rounded-[10px] bg-black border border-[var(--line)] shrink-0 flex items-center justify-center p-1 overflow-hidden">
                   <Image
                     src={project.organizationLogo}
                     alt={project.organization}
@@ -63,15 +63,15 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
                   />
                 </div>
               ) : (
-                <div className="p-2 rounded-lg bg-[var(--bg-surface-elevated)] text-[var(--accent-lime)] shrink-0">
+                <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
               )}
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sec)] block">
                   Organization
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                   {project.organization}
                 </span>
               </div>
@@ -80,14 +80,14 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
           {project.duration && (
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-[var(--bg-surface-elevated)] text-[var(--accent-lime)] shrink-0">
+              <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
                 <Calendar className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sec)] block">
                   Timeline
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] font-mono">
+                <span className="text-xs sm:text-sm font-semibold text-[var(--text)] font-mono">
                   {project.duration}
                 </span>
               </div>
@@ -97,28 +97,28 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
         {/* Executive Summary */}
         <div className="mb-8 max-w-4xl">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)] mb-2">
+          <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--acc)] mb-2">
             Executive Summary
           </h2>
-          <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-base text-[var(--sec)] leading-relaxed">
             {project.shortDescription}
           </p>
         </div>
 
         {/* Tech Stack Pills */}
         <div className="mb-8">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)] mb-3">
+          <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--acc)] mb-3">
             Core Technologies & Tooling
           </h2>
           <div className="flex flex-wrap gap-2">
             {project.techStack.map((tech) => (
               <span
                 key={tech.name}
-                className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-secondary)] flex items-center gap-2 hover:border-[var(--border-strong)] transition-colors"
+                className="px-3 py-1.5 rounded-[10px] bg-[var(--surf)] border border-[var(--line)] text-xs font-mono text-[var(--text)] flex items-center gap-2 hover:border-[var(--line-strong)] transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-lime)]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc2)]" />
                 <span>{tech.name}</span>
-                <span className="text-[10px] text-[var(--text-tertiary)] border-l border-[var(--border-subtle)] pl-1.5">
+                <span className="text-[10px] text-[var(--sec)] border-l border-[var(--line)] pl-1.5">
                   {tech.category}
                 </span>
               </span>
@@ -128,15 +128,14 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
         {/* Actions / Outgoing Links */}
         {(project.githubUrl || project.liveUrl) && (
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--line)]">
             {project.githubUrl && (
               <Button
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="primary"
+                variant="pill-primary"
                 size="sm"
-                className="font-mono text-xs"
               >
                 <GithubIcon className="w-4 h-4" />
                 <span>View GitHub Repository</span>
@@ -148,9 +147,8 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="secondary"
+                variant="pill-secondary"
                 size="sm"
-                className="font-mono text-xs"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>View Live Deployment</span>
@@ -159,9 +157,9 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
           </div>
         )}
 
-        {/* Project Detail Cover Image */}
+        {/* Project Detail Edge-to-Edge Cover Image */}
         {(project.coverImage || project.thumbnail) && (
-          <div className="mt-8 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl relative aspect-video w-full">
+          <div className="mt-8 relative aspect-video w-full rounded-[24px] overflow-hidden border border-[var(--line)] shadow-2xl bg-[var(--surf)]">
             <Image
               src={project.coverImage || project.thumbnail!}
               alt={project.coverImageAlt || `${project.title} Cover`}
@@ -169,6 +167,10 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
               className="object-cover object-center"
               priority
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none"
             />
           </div>
         )}

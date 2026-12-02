@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { CertificationItem, EducationItem } from "@/types/education";
+import { Award, GraduationCap } from "lucide-react";
 
 interface AboutSectionProps {
   education: EducationItem[];
@@ -10,7 +11,8 @@ export function AboutSection({
   education,
   certifications,
 }: AboutSectionProps) {
-  const verifiedBca = education.find((item) => item.id === "bca-ccsu");
+  const mcaItem = education.find((item) => item.id === "mca-aktu");
+  const bcaItem = education.find((item) => item.id === "bca-ccsu");
 
   return (
     <section
@@ -25,102 +27,105 @@ export function AboutSection({
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
             Clean interfaces on{" "}
-            <em className="not-italic text-[var(--acc)]">reliable</em> systems.
+            <em className="not-italic text-gradient-accent">reliable</em> systems.
           </h2>
         </div>
 
-        {/* Reference 6-Column Bento Grid */}
-        <div className="grid grid-cols-6 gap-[14px]">
-          {/* .c-a: Wide Narrative Biography Card */}
-          <div className="col-span-6 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px] text-[var(--sec)] leading-[1.65] space-y-3">
+        {/* 6-Column Bento Grid */}
+        <div className="grid grid-cols-6 gap-4 sm:gap-5">
+          {/* Wide Narrative Biography Card */}
+          <div className="col-span-6 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 sm:p-7 text-[var(--sec)] leading-[1.65] space-y-3.5 text-[15px]">
             <p>
-              I am a{" "}
-              <strong className="text-[var(--text)] font-medium">
-                Software Engineer and Full-Stack Developer
-              </strong>{" "}
-              based in Ghaziabad, India. My engineering work focuses on building
-              complete web applications—from React and Next.js interfaces to
-              Node.js server architectures, RESTful APIs, and transactional
-              database systems.
+              I&rsquo;m a Software Engineer and Full-Stack Developer based in
+              Ghaziabad, India. My work covers complete web applications: React
+              and Next.js interfaces, Node.js server architectures, RESTful APIs
+              and transactional database systems.
             </p>
             <p>
-              During my internship at{" "}
-              <strong className="text-[var(--text)] font-medium">
-                Digixito Media Pvt. Ltd.
-              </strong>
-              , I contributed individual backend engineering across Poojawala and
-              HiChandra: multi-role authentication (RBAC), booking lifecycles,
-              Razorpay payments, RazorpayX payouts, and automated PDF tax
-              invoice pipelines.
+              During my internship at Digixito Media Pvt. Ltd., I worked on the
+              backend of Poojawala and HiChandra: multi-role authentication
+              (RBAC), booking lifecycles, Razorpay payments, RazorpayX payouts
+              and automated PDF tax invoices.
             </p>
             <p>
-              In parallel, I maintain independent, test-covered backend systems
-              such as my open-source{" "}
-              <strong className="text-[var(--text)] font-medium">
-                NestJS URL Shortener
-              </strong>
-              , with TypeORM schema migrations, Jest and Supertest suites, and
-              OpenAPI documentation.
+              Alongside that, I maintain independent, test-covered backends such
+              as an open-source NestJS URL Shortener, with schema migrations,
+              Jest and Supertest suites and OpenAPI documentation.
             </p>
           </div>
 
-          {/* .c-b: Verified BCA Education Card (No MCA/AKTU) */}
-          <div className="col-span-6 min-[901px]:col-span-2 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px] flex flex-col justify-between">
+          {/* MCA — Ongoing (RD Engineering College) */}
+          <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <h3 className="text-[19px] font-bold text-[var(--text)] m-0">
-                  BCA
-                </h3>
-                <span className="font-mono text-[12px] text-[var(--acc2)] border border-[var(--acc2)] px-2.5 py-0.5 rounded-full">
-                  {verifiedBca?.status ?? "Completed"}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--acc2)] shrink-0">
+                  <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
+                </span>
+                <span className="font-mono text-[11px] font-medium text-[var(--acc2)] border border-[var(--acc2)]/50 bg-[var(--acc2)]/10 px-2.5 py-0.5 rounded-full">
+                  Pursuing
                 </span>
               </div>
-              <p className="text-[14px] text-[var(--text)] font-medium mb-1">
-                {verifiedBca?.institution ??
-                  "Chaudhary Charan Singh University (CCSU)"}
-              </p>
-              <p className="font-mono text-[12px] text-[var(--sec)] mb-3">
-                {verifiedBca?.period ?? "2023 — 2026"}
+              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-1.5 tracking-[-0.015em]">
+                MCA
+              </h3>
+              <p className="text-[14px] text-[var(--sec)] m-0 leading-[1.55]">
+                {mcaItem?.institution ?? "RD Engineering College"}
               </p>
             </div>
-            <p className="text-[14px] text-[var(--sec)] leading-relaxed">
-              Data Structures, OOP (Java/C++), Relational Database Management
-              Systems (RDBMS), and Web Technologies.
-            </p>
+            <span className="block font-mono text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
+              {mcaItem?.period
+                ? `Started ${mcaItem.period.replace(/\s*[—–-].*/, "")}`
+                : "Started 2026"}
+            </span>
           </div>
 
-          {/* .c-c: Verified Certifications Card */}
-          <div className="col-span-6 min-[901px]:col-span-2 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px] flex flex-col justify-between">
+          {/* BCA — Chaudhary Charan Singh University */}
+          <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
             <div>
-              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-3">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--acc)] shrink-0">
+                  <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
+                </span>
+                <span className="font-mono text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
+                  Completed
+                </span>
+              </div>
+              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-1.5 tracking-[-0.015em]">
+                BCA
+              </h3>
+              <p className="text-[14px] text-[var(--sec)] m-0 leading-[1.55]">
+                {bcaItem?.institution ??
+                  "Chaudhary Charan Singh University (CCSU)"}
+              </p>
+            </div>
+            <span className="block font-mono text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
+              2023 &ndash; 2026
+            </span>
+          </div>
+
+          {/* Courses — Core Java & Artificial Intelligence */}
+          <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--acc)] shrink-0">
+                  <Award className="w-4 h-4" strokeWidth={1.8} />
+                </span>
+                <span className="font-mono text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
+                  Certifications
+                </span>
+              </div>
+              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-2 tracking-[-0.015em]">
                 Courses
               </h3>
-              <ul className="space-y-2.5 text-[14px] text-[var(--sec)]">
+              <ul className="space-y-1.5 m-0 p-0 list-none text-[13.5px] text-[var(--sec)] leading-[1.5]">
                 {certifications.map((cert) => (
-                  <li key={cert.id} className="leading-snug">
-                    <span className="block text-[var(--text)] font-medium">
-                      {cert.title}
-                    </span>
-                    <span className="font-mono text-[12px] text-[var(--sec)]">
-                      {cert.issuer}
+                  <li key={cert.id} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc)] mt-1.5 shrink-0" />
+                    <span>
+                      {cert.title} &mdash; {cert.issuer}
                     </span>
                   </li>
                 ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* .c-d: Engineering Focus Card */}
-          <div className="col-span-6 min-[901px]:col-span-2 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] p-[26px] flex flex-col justify-between">
-            <div>
-              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-3">
-                Core Focus
-              </h3>
-              <ul className="space-y-1.5 text-[14px] text-[var(--sec)] leading-relaxed">
-                <li>Backend &amp; API Architecture</li>
-                <li>PostgreSQL &amp; TypeORM Modeling</li>
-                <li>JWT, RBAC &amp; Defensive Security</li>
-                <li>React &amp; Next.js Interfaces</li>
               </ul>
             </div>
           </div>

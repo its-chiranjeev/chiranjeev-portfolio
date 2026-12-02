@@ -1,7 +1,13 @@
 import { cn } from "@/lib/utils";
 import React from "react";
 
-export type BadgeVariant = "default" | "lime" | "accent" | "outline" | "subtle";
+export type BadgeVariant =
+  | "default"
+  | "lime"
+  | "accent"
+  | "outline"
+  | "subtle"
+  | "pill";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
@@ -27,6 +33,7 @@ export function Badge({
       "bg-transparent text-[var(--text-primary)] border border-[var(--border-strong)]",
     subtle:
       "bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] border border-[var(--border-subtle)]",
+    pill: "bg-[var(--surf)] text-[var(--sec)] border border-[var(--line)] rounded-full px-[14px] py-[6px]",
   };
 
   return (
