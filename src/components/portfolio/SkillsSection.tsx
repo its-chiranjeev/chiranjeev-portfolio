@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { TechLogo } from "@/components/ui/TechLogo";
 import { ModernChevronDownIcon, ModernFilterIcon } from "@/components/ui/icons";
 import { BottomSheet, BottomSheetOption } from "@/components/ui/BottomSheet";
-import { SkillCategory } from "@/types/skill";
 
 interface StackItem {
   name: string;
@@ -69,11 +68,7 @@ const TOTAL_STACK_COUNT = Object.values(STACK_DATA).reduce(
   0
 );
 
-interface SkillsSectionProps {
-  categories?: SkillCategory[];
-}
-
-export function SkillsSection(_props: SkillsSectionProps) {
+export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
 

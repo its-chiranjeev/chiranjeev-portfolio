@@ -10,49 +10,6 @@ export function isProjectPublished(project: ProjectCaseStudy): boolean {
 }
 
 /**
- * Explicit migration adapter for raw or legacy project data.
- * Resolves contradictory legacy fields to their canonical counterpart:
- * 1. Publication: 'published: boolean' is authoritative. If only legacy status is present,
- *    status === 'published' maps to true, status === 'draft' maps to false.
- * 2. Ordering: 'order: number' is authoritative over legacy displayOrder.
- * 3. Live URL: 'liveUrl: string' is authoritative over legacy liveDemoUrl.
- */
-export function normalizeProjectRecord(
-  raw: Partial<ProjectCaseStudy> & {
-    status?: "draft" | "published" | string;
-    displayOrder?: number;
-    liveDemoUrl?: string;
-  }
-): ProjectCaseStudy {
-  // If published is explicitly boolean, it takes precedence. Otherwise evaluate legacy status.
-  const published =
-    typeof raw.published === "boolean"
-      ? raw.published
-      : raw.status === "published";
-
-  // order takes precedence over legacy displayOrder
-  const order =
-    typeof raw.order === "number"
-      ? raw.order
-      : (typeof raw.displayOrder === "number" ? raw.displayOrder : 99);
-
-  // liveUrl takes precedence over legacy liveDemoUrl
-  const liveUrl = raw.liveUrl || raw.liveDemoUrl;
-
-  const { ...rest } = raw;
-  delete (rest as Record<string, unknown>).status;
-  delete (rest as Record<string, unknown>).displayOrder;
-  delete (rest as Record<string, unknown>).liveDemoUrl;
-
-  return {
-    ...rest,
-    published,
-    order,
-    liveUrl,
-  } as ProjectCaseStudy;
-}
-
-/**
  * Validates project records against the portfolio contract.
  * Used in test suites, CI checks, and build-time verification.
  */

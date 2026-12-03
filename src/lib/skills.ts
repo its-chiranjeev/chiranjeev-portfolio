@@ -136,35 +136,3 @@ export function getResolvedTechnologies(
 
   return resolved;
 }
-
-/**
- * Retrieves a single resolved technology by slugified ID.
- */
-export function getResolvedTechnologyById(
-  id: string,
-  technologies?: ResolvedTechnology[]
-): ResolvedTechnology | undefined {
-  const techList = technologies || getResolvedTechnologies();
-  return techList.find((tech) => tech.id === id);
-}
-
-/**
- * Retrieves resolved technologies filtered by CMS category ID.
- */
-export function getResolvedTechnologiesByCategory(
-  categoryId: string,
-  technologies?: ResolvedTechnology[]
-): ResolvedTechnology[] {
-  const techList = technologies || getResolvedTechnologies();
-  if (!categoryId || categoryId === "all") {
-    return techList;
-  }
-  return techList.filter((tech) => tech.categoryId === categoryId);
-}
-
-/**
- * Returns raw skill categories from CMS data.
- */
-export function getSkillCategories(): SkillCategory[] {
-  return skillsData;
-}

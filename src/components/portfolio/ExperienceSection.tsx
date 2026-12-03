@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { ExperienceItem } from "@/types/experience";
 
 interface ExperienceEntryConfig {
   id: string;
@@ -49,11 +48,7 @@ const REFERENCE_EXPERIENCES: ExperienceEntryConfig[] = [
   },
 ];
 
-interface ExperienceSectionProps {
-  experiences?: ExperienceItem[];
-}
-
-export function ExperienceSection(_props: ExperienceSectionProps) {
+export function ExperienceSection() {
   return (
     <section
       id="experience"
