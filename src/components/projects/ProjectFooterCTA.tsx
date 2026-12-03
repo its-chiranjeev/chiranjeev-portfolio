@@ -6,7 +6,7 @@ export function ProjectFooterCTA() {
   return (
     <section className="py-16 text-center">
       <div className="max-w-2xl mx-auto p-8 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] relative overflow-hidden">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--acc-muted)] border border-[var(--acc)]/25 text-[var(--acc)] text-xs font-mono font-medium mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--acc-muted)] border border-[var(--acc)]/25 text-[var(--acc)] text-xs font-medium mb-4">
           <span className="w-2 h-2 rounded-full bg-[var(--acc2)] animate-pulse motion-reduce:animate-none" />
           Open for Backend Opportunities
         </div>

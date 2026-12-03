@@ -62,7 +62,7 @@ export function ExperienceSection(_props: ExperienceSectionProps) {
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
         <div className="mb-8 min-[901px]:mb-10">
-          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Experience
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
@@ -80,7 +80,7 @@ export function ExperienceSection(_props: ExperienceSectionProps) {
             >
               <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-5 sm:p-7 min-w-0">
                 {/* Metadata Line */}
-                <div className="font-mono text-[11px] sm:text-[12px] text-[var(--sec)] mb-2 leading-relaxed break-words">
+                <div className="text-[11px] sm:text-[12px] text-[var(--sec)] mb-2 leading-relaxed break-words">
                   {exp.meta}
                 </div>
 
@@ -106,7 +106,7 @@ export function ExperienceSection(_props: ExperienceSectionProps) {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-[11px] sm:text-[11.5px] px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[var(--sec)]"
+                      className="text-[11px] sm:text-[11.5px] px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[var(--sec)]"
                     >
                       {tech}
                     </span>

@@ -320,7 +320,7 @@ export function PortfolioBootLoader({
             </h1>
             <p
               ref={scene3SubRef}
-              className="font-mono text-[11px] sm:text-xs md:text-sm text-zinc-400 uppercase tracking-[0.3em] sm:tracking-[0.35em] mt-3 sm:mt-4 font-normal"
+              className="text-[11px] sm:text-xs md:text-sm text-zinc-400 uppercase tracking-[0.3em] sm:tracking-[0.35em] mt-3 sm:mt-4 font-normal"
             >
               Software Engineer
             </p>
@@ -332,7 +332,7 @@ export function PortfolioBootLoader({
             className="absolute inset-0 flex items-center justify-center"
           >
             <p
-              className="font-mono text-xs sm:text-sm md:text-base text-zinc-300 uppercase tracking-[0.35em] sm:tracking-[0.4em] font-medium"
+              className="text-xs sm:text-sm md:text-base text-zinc-300 uppercase tracking-[0.35em] sm:tracking-[0.4em] font-medium"
               style={{
                 textShadow: "0 0 15px rgba(255, 255, 255, 0.3)",
               }}
@@ -354,7 +354,7 @@ export function PortfolioBootLoader({
         {/* Minimal Skip Controls & Instruction */}
         <div className="fixed bottom-6 right-6 z-50 sm:bottom-8 sm:right-8 flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-3 pointer-events-auto">
           {/* Responsive instruction hint: tap on mobile/tablet, click or key on desktop */}
-          <span className="text-[11px] font-mono text-zinc-400 select-none tracking-wide text-right">
+          <span className="text-[11px] text-zinc-400 select-none tracking-wide text-right">
             <span className="hidden md:inline">Press any key or click anywhere to skip</span>
             <span className="inline md:hidden">Tap anywhere to skip</span>
           </span>
@@ -365,7 +365,7 @@ export function PortfolioBootLoader({
               e.stopPropagation();
               handleSkip();
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-black/60 backdrop-blur-md text-zinc-300 hover:text-white hover:border-white/25 transition-all text-xs font-mono cursor-pointer focus:outline-none focus:ring-1 focus:ring-white shrink-0 shadow-lg"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-black/60 backdrop-blur-md text-zinc-300 hover:text-white hover:border-white/25 transition-all text-xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-white shrink-0 shadow-lg"
             title="Skip Introduction"
             aria-label="Skip cinematic introduction"
           >

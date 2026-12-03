@@ -91,7 +91,7 @@ export function ContactSection({ site }: ContactSectionProps) {
       <Container size="reference">
         {/* Eyebrow, Heading & Lead */}
         <div className="mb-8 min-[901px]:mb-10">
-          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Contact
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
@@ -122,14 +122,14 @@ export function ContactSection({ site }: ContactSectionProps) {
             <div className="relative z-10">
               {/* Availability & Response Time Strip */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-5 border-b border-[var(--line)]/70">
-                <span className="inline-flex items-center gap-2 text-xs font-mono text-[var(--text)]">
+                <span className="inline-flex items-center gap-2 text-xs text-[var(--text)]">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                   </span>
                   <span>Open to work</span>
                 </span>
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] font-mono text-[var(--sec)]">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] text-[var(--sec)]">
                   Replies in 1–2 days
                 </span>
               </div>
@@ -137,8 +137,8 @@ export function ContactSection({ site }: ContactSectionProps) {
               {/* Direct Email Card */}
               <div className="rounded-[18px] bg-[var(--surf-2)]/70 border border-[var(--line)] p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--acc)]">
-                    <Mail className="w-3.5 h-3.5" strokeWidth={1.85} />
+                  <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.12em] uppercase text-[var(--sec)]">
+                    <Mail className="w-3.5 h-3.5 text-[var(--text)]" strokeWidth={1.85} />
                     <span>Direct Email</span>
                   </span>
                   <CopyEmailButton email={site.email} />
@@ -158,7 +158,7 @@ export function ContactSection({ site }: ContactSectionProps) {
 
               {/* Best Suited For */}
               <div className="mt-6">
-                <span className="block font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--sec)] mb-3">
+                <span className="block text-[11px] tracking-[0.14em] uppercase text-[var(--sec)] mb-3">
                   Best suited for
                 </span>
                 <ul className="space-y-2.5 m-0 p-0 list-none">
@@ -177,7 +177,7 @@ export function ContactSection({ site }: ContactSectionProps) {
 
             {/* Social Links Strip */}
             <div className="relative z-10 mt-7 pt-5 border-t border-[var(--line)]/70">
-              <span className="block font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--sec)] mb-3">
+              <span className="block text-[11px] tracking-[0.14em] uppercase text-[var(--sec)] mb-3">
                 Connect
               </span>
               <div className="flex flex-wrap gap-2.5">
@@ -189,7 +189,7 @@ export function ContactSection({ site }: ContactSectionProps) {
                     rel={item.external ? "noopener noreferrer" : undefined}
                     aria-label={item.name}
                     title={item.name}
-                    className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf-2)]/80 text-[var(--sec)] hover:text-[var(--acc)] hover:-translate-y-0.5 hover:border-[var(--acc)] inline-flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf-2)]/80 text-[var(--text)] hover:-translate-y-0.5 hover:border-[var(--acc)] inline-flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                   >
                     <svg
                       className="w-[17px] h-[17px] fill-none stroke-current stroke-[1.9]"

@@ -39,7 +39,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono transition-colors",
+        "inline-flex items-center px-2.5 py-1 rounded-md text-xs  transition-colors",
         variantStyles[variant],
         className
       )}

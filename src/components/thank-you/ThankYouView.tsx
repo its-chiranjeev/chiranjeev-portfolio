@@ -77,7 +77,7 @@ export function ThankYouView() {
             </div>
 
             {/* Monospace Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)]">
               <ShieldCheck className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
               <span>Inquiry confirmed</span>
             </div>
@@ -96,7 +96,7 @@ export function ThankYouView() {
 
           {/* Direct Channel Details */}
           <div className="mt-8 pt-6 border-t border-[var(--line)] space-y-3">
-            <div className="p-3.5 rounded-[12px] bg-[var(--surf-2)] border border-[var(--line)] flex items-center justify-between gap-3 text-xs font-mono">
+            <div className="p-3.5 rounded-[12px] bg-[var(--surf-2)] border border-[var(--line)] flex items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 text-[var(--sec)] truncate">
                 <Mail className="w-4 h-4 text-[var(--acc)] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span className="truncate">Destination: chiranjeevrastogi@gmail.com</span>
@@ -106,7 +106,7 @@ export function ThankYouView() {
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[12px] bg-[var(--surf-2)] border border-[var(--line)] flex items-center gap-2.5 text-xs font-mono text-[var(--sec)]">
+            <div className="p-3.5 rounded-[12px] bg-[var(--surf-2)] border border-[var(--line)] flex items-center gap-2.5 text-xs text-[var(--sec)]">
               <Clock className="w-4 h-4 text-[var(--acc)] shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>
                 Response SLA: <strong className="text-[var(--text)] font-medium">Within 24 hours</strong>
@@ -121,7 +121,7 @@ export function ThankYouView() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <div className="flex items-center justify-between text-xs font-mono text-[var(--sec)]">
+            <div className="flex items-center justify-between text-xs text-[var(--sec)]">
               <span>Automatic redirect in progress</span>
               <span className="font-medium text-[var(--acc)] tabular-nums">
                 {secondsLeft}s remaining
@@ -169,7 +169,7 @@ export function ThankYouView() {
       </main>
 
       {/* Bottom Footer Notice */}
-      <footer className="w-full max-w-5xl mx-auto text-center pt-6 text-[11px] font-mono text-[var(--sec)] relative z-10">
+      <footer className="w-full max-w-5xl mx-auto text-center pt-6 text-[11px] text-[var(--sec)] relative z-10">
         <span>&copy; {new Date().getFullYear()} Chiranjeev Rastogi &bull; All rights reserved.</span>
       </footer>
     </div>

@@ -16,7 +16,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       <Container size="reference">
         {/* Reference Eyebrow, Heading & Lead */}
         <div className="mb-8 min-[901px]:mb-10">
-          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Projects
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">

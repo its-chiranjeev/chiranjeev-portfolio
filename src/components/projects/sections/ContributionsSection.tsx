@@ -10,7 +10,7 @@ export function ContributionsSection({ section }: ContributionsSectionProps) {
     <section id={section.id} className="py-12 border-b border-[var(--border-subtle)]">
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-sm font-bold text-[var(--accent-lime)]">
+        <span className="text-sm font-bold text-[var(--accent-lime)]">
           {section.sectionNumber} {"//"}
         </span>
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -43,7 +43,7 @@ export function ContributionsSection({ section }: ContributionsSectionProps) {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] font-mono text-[11px] text-[var(--text-secondary)]"
+                        className="px-2 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[11px] text-[var(--text-secondary)]"
                       >
                         {tag}
                       </span>

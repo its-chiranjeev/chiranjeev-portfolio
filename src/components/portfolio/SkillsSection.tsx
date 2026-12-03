@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { TechLogo } from "@/components/ui/TechLogo";
+import { ModernChevronDownIcon, ModernFilterIcon } from "@/components/ui/icons";
 import { BottomSheet, BottomSheetOption } from "@/components/ui/BottomSheet";
 import { SkillCategory } from "@/types/skill";
 
@@ -105,7 +106,7 @@ export function SkillsSection(_props: SkillsSectionProps) {
     >
       <Container size="reference">
         <div>
-          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Stack
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
@@ -134,11 +135,11 @@ export function SkillsSection(_props: SkillsSectionProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectCategory(category)}
-                  className={`font-mono text-[13px] px-[14px] py-[8px] rounded-full border cursor-pointer transition-colors duration-200 ${
-                    isSelected
-                      ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)]"
-                      : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
-                  }`}
+                  className={`text-[13px] px-[14px] py-[8px] rounded-full border cursor-pointer transition-colors duration-200 ${
+ isSelected
+ ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)]"
+ : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
+ }`}
                 >
                   {category}
                 </button>
@@ -156,26 +157,12 @@ export function SkillsSection(_props: SkillsSectionProps) {
             className="flex lg:hidden w-full items-center justify-between px-[16px] py-[11px] rounded-full font-medium text-[14px] border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] cursor-pointer transition-colors hover:border-[var(--acc)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
             <span className="inline-flex items-center gap-[10px]">
-              <svg
-                className="w-[16px] h-[16px] fill-none stroke-current stroke-[2] text-[var(--acc)]"
-                viewBox="0 0 24 24"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
-              </svg>
-              <span id="fl">{activeCategory}</span>
+              <ModernFilterIcon className="w-4 h-4 text-[var(--text)]" />
+              <span id="fl">
+                {activeCategory === "All" ? "Filter by Category" : activeCategory}
+              </span>
             </span>
-            <svg
-              className="w-[16px] h-[16px] fill-none stroke-current stroke-[2] text-[var(--sec)]"
-              viewBox="0 0 24 24"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            <ModernChevronDownIcon className="w-4 h-4 text-[var(--text)]" />
           </button>
         </div>
 

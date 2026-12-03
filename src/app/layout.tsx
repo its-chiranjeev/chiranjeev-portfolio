@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono, Instrument_Serif, Caveat, Noto_Sans_Devanagari, Space_Grotesk } from "next/font/google";
+import { Caveat, Noto_Sans_Devanagari, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { IntroController } from "@/components/loader/IntroController";
@@ -10,26 +10,6 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "700"],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 const caveat = Caveat({
@@ -148,9 +128,9 @@ const jsonLd = {
   jobTitle: site.title,
   ...(siteUrl
     ? {
-        url: siteUrl,
-        image: `${siteUrl}/images/og-image-v2.png`,
-      }
+      url: siteUrl,
+      image: `${siteUrl}/images/og-image-v2.png`,
+    }
     : {}),
   sameAs: [
     site.socials.github,
@@ -186,7 +166,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${caveat.variable} ${notoSansDevanagari.variable}`}
+      className={`${spaceGrotesk.variable} ${caveat.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -200,7 +180,7 @@ export default function RootLayout({
         {/* Skip to Main Content Link for Keyboard and Screen Reader Accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--acc)] focus:text-[var(--acc-ink)] focus:font-mono focus:text-xs focus:font-medium focus:rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--acc)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--acc)] focus:text-[var(--acc-ink)] focus:text-xs focus:font-medium focus:rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--acc)]"
         >
           Skip to main content
         </a>

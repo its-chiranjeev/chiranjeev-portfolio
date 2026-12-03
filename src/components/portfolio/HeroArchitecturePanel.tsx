@@ -123,10 +123,10 @@ export function HeroArchitecturePanel() {
 
       {/* Panel Header */}
       <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[var(--border-subtle)]">
-        <span className="font-mono text-xs font-medium text-[var(--text-primary)]">
+        <span className="text-xs font-medium text-[var(--text-primary)]">
           Application Architecture
         </span>
-        <span className="font-mono text-[11px] text-[var(--mute)]">
+        <span className="text-[11px] text-[var(--mute)]">
           Select a layer
         </span>
       </div>
@@ -145,19 +145,19 @@ export function HeroArchitecturePanel() {
                 onMouseEnter={() => setSelectedId(layer.id)}
                 aria-pressed={isSelected}
                 className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                  isSelected
-                    ? "bg-[var(--acc-muted)] border-[var(--acc)]/50"
-                    : "bg-[var(--bg-surface-elevated)]/70 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-                }`}
+ isSelected
+ ? "bg-[var(--acc-muted)] border-[var(--acc)]/50"
+ : "bg-[var(--bg-surface-elevated)]/70 border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+ }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected
-                          ? "bg-[var(--acc)] text-[var(--acc-ink)] border-[var(--acc)]"
-                          : "bg-[var(--bg-surface)] text-[var(--mute)] border-[var(--border-subtle)]"
-                      }`}
+ isSelected
+ ? "bg-[var(--acc)] text-[var(--acc-ink)] border-[var(--acc)]"
+ : "bg-[var(--bg-surface)] text-[var(--mute)] border-[var(--border-subtle)]"
+ }`}
                     >
                       <Icon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                     </div>
@@ -166,9 +166,9 @@ export function HeroArchitecturePanel() {
                     </span>
                   </div>
                   <span
-                    className={`font-mono text-[11px] shrink-0 ${
-                      isSelected ? "text-[var(--acc-text)]" : "text-[var(--mute)]"
-                    }`}
+                    className={`text-[11px] shrink-0 ${
+ isSelected ? "text-[var(--acc-text)]" : "text-[var(--mute)]"
+ }`}
                   >
                     {layer.role}
                   </span>
@@ -178,11 +178,11 @@ export function HeroArchitecturePanel() {
                   {layer.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className={`px-2 py-0.5 rounded-md font-mono text-xs border transition-colors ${
-                        isSelected
-                          ? "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--acc)]/30"
-                          : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
-                      }`}
+                      className={`px-2 py-0.5 rounded-md text-xs border transition-colors ${
+ isSelected
+ ? "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--acc)]/30"
+ : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
+ }`}
                     >
                       {tech}
                     </span>
@@ -210,7 +210,7 @@ export function HeroArchitecturePanel() {
       >
         <div className="flex items-center gap-2 mb-1">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc)]" aria-hidden="true" />
-          <span className="font-mono text-xs font-medium text-[var(--acc-text)]">
+          <span className="text-xs font-medium text-[var(--acc-text)]">
             {activeLayer.name}
           </span>
         </div>

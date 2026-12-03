@@ -157,7 +157,7 @@ export function PortfolioFooter({
           <div className="grid grid-cols-2 gap-8 sm:gap-10 w-fit mx-auto text-left lg:contents">
             {/* Column 2: Navigate */}
             <div>
-              <h6 className="m-0 mb-3 font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
+              <h6 className="m-0 mb-3 font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
                 Navigate
               </h6>
               <Link
@@ -192,7 +192,7 @@ export function PortfolioFooter({
 
             {/* Column 3: More */}
             <div>
-              <h6 className="m-0 mb-3 font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
+              <h6 className="m-0 mb-3 font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
                 More
               </h6>
               <Link

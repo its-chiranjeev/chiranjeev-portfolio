@@ -12,7 +12,7 @@ export default function NotFound() {
             <Terminal className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gradient-accent font-semibold block mb-0.5">
+            <span className="text-[11px] uppercase tracking-[0.14em] text-gradient-accent font-semibold block mb-0.5">
               HTTP 404 Error
             </span>
             <h1 className="text-2xl font-bold tracking-[-0.02em] text-[var(--text)]">

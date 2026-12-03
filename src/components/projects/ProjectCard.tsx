@@ -51,8 +51,8 @@ export function ProjectCard({
     return (
       <article
         className={`group relative rounded-[24px] bg-[var(--surf)] border border-[var(--line)] overflow-hidden flex flex-col transition-all duration-300 hover:border-[var(--acc)]/60 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_24px_56px_rgba(0,0,0,0.48)] motion-reduce:transform-none ${
-          featuredSpan ? "min-[901px]:col-span-2 min-[901px]:flex-row" : ""
-        }`}
+ featuredSpan ? "min-[901px]:col-span-2 min-[901px]:flex-row" : ""
+ }`}
       >
         {/* Subtle per-project ambient glow on hover */}
         <div
@@ -68,10 +68,10 @@ export function ProjectCard({
             tabIndex={-1}
             aria-hidden="true"
             className={`relative block overflow-hidden bg-[var(--bg)] shrink-0 ${
-              featuredSpan
-                ? "aspect-[16/10] min-[901px]:aspect-auto min-[901px]:w-[52%] min-[901px]:min-h-[340px]"
-                : "aspect-[16/10]"
-            }`}
+ featuredSpan
+ ? "aspect-[16/10] min-[901px]:aspect-auto min-[901px]:w-[52%] min-[901px]:min-h-[340px]"
+ : "aspect-[16/10]"
+ }`}
           >
             <Image
               src={imageSrc}
@@ -97,7 +97,7 @@ export function ProjectCard({
 
             {/* Floating Top-Left Index Pill */}
             <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-black/55 backdrop-blur-md text-white/95 border border-white/15">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/55 backdrop-blur-md text-white/95 border border-white/15">
                 <span className="text-[var(--acc2)]">{displayNum}</span>
                 {featuredSpan && (
                   <>
@@ -118,23 +118,23 @@ export function ProjectCard({
         {/* Editorial Content Column */}
         <div
           className={`relative z-10 flex flex-col flex-1 min-w-0 ${
-            featuredSpan
-              ? "p-6 sm:p-7 min-[901px]:p-9 justify-between"
-              : "p-6 sm:p-7"
-          }`}
+ featuredSpan
+ ? "p-6 sm:p-7 min-[901px]:p-9 justify-between"
+ : "p-6 sm:p-7"
+ }`}
         >
           <div>
-            <div className="flex items-center gap-2 font-mono text-[11.5px] tracking-wide uppercase text-[var(--acc)]">
+            <div className="flex items-center gap-2 text-[11.5px] tracking-wide uppercase text-[var(--acc)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc2)] shrink-0" />
               <span className="truncate">{attributionLine}</span>
             </div>
 
             <h3
               className={`font-bold tracking-[-0.025em] text-[var(--text)] mt-2 mb-1 group-hover:text-[var(--acc)] transition-colors ${
-                featuredSpan
-                  ? "text-[26px] sm:text-[30px] min-[901px]:text-[34px] leading-[1.12]"
-                  : "text-[24px] sm:text-[26px] leading-[1.16]"
-              }`}
+ featuredSpan
+ ? "text-[26px] sm:text-[30px] min-[901px]:text-[34px] leading-[1.12]"
+ : "text-[24px] sm:text-[26px] leading-[1.16]"
+ }`}
             >
               <Link href={`/projects/${project.slug}`}>{project.title}</Link>
             </h3>
@@ -153,7 +153,7 @@ export function ProjectCard({
                 {visibleTechs.map((tech) => (
                   <span
                     key={tech.name}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] font-mono text-[var(--sec)]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] text-[var(--sec)]"
                   >
                     <TechLogo
                       name={tech.name}
@@ -163,7 +163,7 @@ export function ProjectCard({
                   </span>
                 ))}
                 {remainingTechs > 0 && (
-                  <span className="inline-flex items-center px-2 py-1 rounded-full bg-[var(--surf-2)]/70 border border-[var(--line)] text-[11px] font-mono text-[var(--sec)]">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full bg-[var(--surf-2)]/70 border border-[var(--line)] text-[11px] text-[var(--sec)]">
                     +{remainingTechs}
                   </span>
                 )}
@@ -205,7 +205,7 @@ export function ProjectCard({
                 aria-label={`View live demo of ${project.title}`}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13.5px] font-medium bg-[var(--surf-2)]/80 text-[var(--text)] border border-[var(--line)] hover:-translate-y-0.5 hover:border-[var(--acc)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-[var(--acc)]" strokeWidth={1.75} />
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--text)]" strokeWidth={1.75} />
                 <span>Live</span>
               </a>
             )}
@@ -235,8 +235,8 @@ export function ProjectCard({
 
       <div
         className={`relative z-10 flex flex-col ${
-          isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-        } items-stretch`}
+ isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+ } items-stretch`}
       >
         {/* Edge-to-Edge Media Showcase */}
         {imageSrc && (
@@ -265,7 +265,7 @@ export function ProjectCard({
 
             {/* Floating Top-Left Index & Category Badge */}
             <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-black/60 backdrop-blur-md text-white/95 border border-white/15">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md text-white/95 border border-white/15">
                 <span className="text-[var(--acc2)]">{displayNum}</span>
                 <span className="text-white/40">·</span>
                 <span>
@@ -274,7 +274,7 @@ export function ProjectCard({
               </span>
 
               {showFeaturedBadge && project.featured && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-400/25">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-400/25">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>Featured</span>
                 </span>
@@ -292,7 +292,7 @@ export function ProjectCard({
         <div className="flex-1 min-w-0 p-5 sm:p-7 lg:p-8 flex flex-col justify-between">
           <div>
             {/* Clean Single-Line Role & Organization Eyebrow */}
-            <div className="flex items-center gap-2 text-[11.5px] font-mono text-[var(--sec)] mb-2">
+            <div className="flex items-center gap-2 text-[11.5px] text-[var(--sec)] mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc)] shrink-0" />
               <span className="truncate">
                 {project.role}
@@ -317,7 +317,7 @@ export function ProjectCard({
               {visibleCatalogTechs.map((tech) => (
                 <span
                   key={tech.name}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11.5px] font-mono text-[var(--sec)]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11.5px] text-[var(--sec)]"
                 >
                   <TechLogo
                     name={tech.name}
@@ -327,7 +327,7 @@ export function ProjectCard({
                 </span>
               ))}
               {remainingCatalogTechs > 0 && (
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--surf-2)]/70 border border-[var(--line)] text-[11.5px] font-mono text-[var(--sec)]">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--surf-2)]/70 border border-[var(--line)] text-[11.5px] text-[var(--sec)]">
                   +{remainingCatalogTechs} more
                 </span>
               )}
@@ -368,7 +368,7 @@ export function ProjectCard({
                 aria-label={`View live demo of ${project.title}`}
               >
                 <ExternalLink
-                  className="w-3.5 h-3.5 text-[var(--acc)]"
+                  className="w-3.5 h-3.5 text-[var(--text)]"
                   strokeWidth={1.75}
                 />
                 <span>Live demo</span>

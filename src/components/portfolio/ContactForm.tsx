@@ -2,7 +2,8 @@
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, ChevronDown, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { ModernChevronDownIcon } from "@/components/ui/icons";
 
 export const PURPOSE_OPTIONS = [
   "Job Opportunity",
@@ -231,7 +232,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-purpose"
-            className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
+            className="block text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
           >
             Topic
           </label>
@@ -254,11 +255,7 @@ export function ContactForm() {
                 </option>
               ))}
             </select>
-            <ChevronDown
-              className="w-4 h-4 text-[var(--sec)] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
+            <ModernChevronDownIcon className="w-4 h-4 text-[var(--text)] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
           </div>
         </div>
 
@@ -267,7 +264,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-name"
-              className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
+              className="block text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
             >
               Full name <span className="text-[var(--acc)]">*</span>
             </label>
@@ -288,14 +285,14 @@ export function ContactForm() {
               aria-invalid={!!errors.name}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
               className={`w-full text-[14.5px] px-3.5 py-2.5 rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)]/60 focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 transition-all ${
-                errors.name ? "border-rose-500/80" : "border-[var(--line)]"
-              }`}
+ errors.name ? "border-rose-500/80" : "border-[var(--line)]"
+ }`}
             />
             {errors.name && (
               <p
                 id="contact-name-error"
                 role="alert"
-                className="text-xs font-mono text-rose-400 mt-1"
+                className="text-xs text-rose-400 mt-1"
               >
                 {errors.name}
               </p>
@@ -305,7 +302,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-email"
-              className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
+              className="block text-[11px] tracking-[0.12em] uppercase text-[var(--sec)] mb-1.5"
             >
               Email address <span className="text-[var(--acc)]">*</span>
             </label>
@@ -328,14 +325,14 @@ export function ContactForm() {
                 errors.email ? "contact-email-error" : undefined
               }
               className={`w-full text-[14.5px] px-3.5 py-2.5 rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)]/60 focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 transition-all ${
-                errors.email ? "border-rose-500/80" : "border-[var(--line)]"
-              }`}
+ errors.email ? "border-rose-500/80" : "border-[var(--line)]"
+ }`}
             />
             {errors.email && (
               <p
                 id="contact-email-error"
                 role="alert"
-                className="text-xs font-mono text-rose-400 mt-1"
+                className="text-xs text-rose-400 mt-1"
               >
                 {errors.email}
               </p>
@@ -348,11 +345,11 @@ export function ContactForm() {
           <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor="contact-message"
-              className="block font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--sec)]"
+              className="block text-[11px] tracking-[0.12em] uppercase text-[var(--sec)]"
             >
               Message <span className="text-[var(--acc)]">*</span>
             </label>
-            <span className="font-mono text-[10.5px] text-[var(--sec)]/80 tabular-nums">
+            <span className="text-[10.5px] text-[var(--sec)]/80 tabular-nums">
               {message.length} / {MAX_MESSAGE_LENGTH}
             </span>
           </div>
@@ -376,14 +373,14 @@ export function ContactForm() {
               errors.message ? "contact-message-error" : undefined
             }
             className={`w-full text-[14.5px] px-3.5 py-2.5 rounded-[12px] border bg-[var(--bg)] text-[var(--text)] placeholder-[var(--sec)]/60 focus:outline-none focus:border-[var(--acc)] focus:ring-2 focus:ring-[var(--acc)]/20 disabled:opacity-50 transition-all resize-y ${
-              errors.message ? "border-rose-500/80" : "border-[var(--line)]"
-            }`}
+ errors.message ? "border-rose-500/80" : "border-[var(--line)]"
+ }`}
           />
           {errors.message && (
             <p
               id="contact-message-error"
               role="alert"
-              className="text-xs font-mono text-rose-400 mt-1"
+              className="text-xs text-rose-400 mt-1"
             >
               {errors.message}
             </p>

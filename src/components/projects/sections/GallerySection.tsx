@@ -272,7 +272,7 @@ export function GallerySection({ section }: GallerySectionProps) {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <div className="flex items-center gap-3 mb-2">
-            <span className="font-mono text-sm font-bold text-[var(--accent-lime)]">
+            <span className="text-sm font-bold text-[var(--accent-lime)]">
               {section.eyebrow || `${section.sectionNumber} // PRODUCT EXPERIENCE`}
             </span>
           </div>
@@ -285,7 +285,7 @@ export function GallerySection({ section }: GallerySectionProps) {
         </div>
 
         {/* Dynamic total count badge */}
-        <div className="flex items-center gap-2 self-start sm:self-auto font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] px-3.5 py-2 rounded-lg shadow-2xs shrink-0">
+        <div className="flex items-center gap-2 self-start sm:self-auto text-xs text-[var(--text-secondary)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] px-3.5 py-2 rounded-lg shadow-2xs shrink-0">
           <span className="w-2 h-2 rounded-full bg-[var(--accent-lime)] inline-block animate-pulse" />
           <span>{showcaseItems.length} Promotional Showcases Available</span>
         </div>
@@ -296,11 +296,11 @@ export function GallerySection({ section }: GallerySectionProps) {
         <div className="flex items-center justify-between gap-4 mb-5">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[var(--accent-lime)]" />
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)] font-semibold">
+            <h3 className="text-xs uppercase tracking-wider text-[var(--text-tertiary)] font-semibold">
               Core Platform Experiences &bull; 16:9 Production Presentation
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-[var(--text-tertiary)] hidden sm:inline">
+          <span className="text-[11px] text-[var(--text-tertiary)] hidden sm:inline">
             Click any artwork to inspect in fullscreen
           </span>
         </div>
@@ -329,10 +329,10 @@ export function GallerySection({ section }: GallerySectionProps) {
 
                 {/* Top badges: Role & Product Showcase badge */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                  <span className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md bg-black/80 text-[var(--accent-lime)] backdrop-blur-md border border-white/10 shadow-xs">
+                  <span className="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-black/80 text-[var(--accent-lime)] backdrop-blur-md border border-white/10 shadow-xs">
                     {item.roleBadge}
                   </span>
-                  <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-md bg-black/70 text-zinc-300 backdrop-blur-md border border-white/10 flex items-center gap-1">
+                  <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider rounded-md bg-black/70 text-zinc-300 backdrop-blur-md border border-white/10 flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-[var(--accent-lime)]" />
                     <span>Product Showcase</span>
                   </span>
@@ -340,7 +340,7 @@ export function GallerySection({ section }: GallerySectionProps) {
 
                 {/* Hover expand overlay hint */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                  <span className="px-3.5 py-2 rounded-lg bg-black/85 backdrop-blur-md text-white text-xs font-mono border border-white/20 flex items-center gap-2 shadow-2xl">
+                  <span className="px-3.5 py-2 rounded-lg bg-black/85 backdrop-blur-md text-white text-xs border border-white/20 flex items-center gap-2 shadow-2xl">
                     <Maximize2 className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
                     Expand Showcase
                   </span>
@@ -350,7 +350,7 @@ export function GallerySection({ section }: GallerySectionProps) {
               {/* Card Meta Content */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div className="space-y-2 mb-4">
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-tertiary)]">
+                  <div className="flex items-center gap-2 text-[11px] text-[var(--text-tertiary)]">
                     <span>ROLE: {item.role.toUpperCase()}</span>
                     <span>&bull;</span>
                     <span className="truncate">{item.subtitle}</span>
@@ -369,14 +369,14 @@ export function GallerySection({ section }: GallerySectionProps) {
                     {item.techTags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                        className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <span className="text-xs font-mono text-[var(--accent-lime)] flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
+                  <span className="text-xs text-[var(--accent-lime)] flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
                     <span>Inspect</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -392,11 +392,11 @@ export function GallerySection({ section }: GallerySectionProps) {
         <div className="flex items-center justify-between gap-4 mb-5 pt-8 border-t border-[var(--border-subtle)]">
           <div className="flex items-center gap-2">
             <Smartphone className="w-4 h-4 text-[var(--accent-lime)]" />
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)] font-semibold">
+            <h3 className="text-xs uppercase tracking-wider text-[var(--text-tertiary)] font-semibold">
               Supporting Cross-Device Product Experiences &bull; Tablet & Handheld Workflows
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-[var(--text-tertiary)] hidden sm:inline">
+          <span className="text-[11px] text-[var(--text-tertiary)] hidden sm:inline">
             Adaptive Touch & Mobile Captures
           </span>
         </div>
@@ -427,10 +427,10 @@ export function GallerySection({ section }: GallerySectionProps) {
 
                   {/* Top badges: Role & Product Showcase badge */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                    <span className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md bg-black/80 text-[var(--accent-lime)] backdrop-blur-md border border-white/10 shadow-xs">
+                    <span className="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-black/80 text-[var(--accent-lime)] backdrop-blur-md border border-white/10 shadow-xs">
                       {item.roleBadge}
                     </span>
-                    <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-md bg-black/70 text-zinc-300 backdrop-blur-md border border-white/10 flex items-center gap-1">
+                    <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider rounded-md bg-black/70 text-zinc-300 backdrop-blur-md border border-white/10 flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-[var(--accent-lime)]" />
                       <span>Product Showcase</span>
                     </span>
@@ -438,7 +438,7 @@ export function GallerySection({ section }: GallerySectionProps) {
 
                   {/* Hover expand overlay hint */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                    <span className="px-3.5 py-2 rounded-lg bg-black/85 backdrop-blur-md text-white text-xs font-mono border border-white/20 flex items-center gap-2 shadow-2xl">
+                    <span className="px-3.5 py-2 rounded-lg bg-black/85 backdrop-blur-md text-white text-xs border border-white/20 flex items-center gap-2 shadow-2xl">
                       <Maximize2 className="w-3.5 h-3.5 text-[var(--accent-lime)]" />
                       Expand Showcase
                     </span>
@@ -448,7 +448,7 @@ export function GallerySection({ section }: GallerySectionProps) {
                 {/* Card Meta Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-tertiary)]">
+                    <div className="flex items-center gap-2 text-[11px] text-[var(--text-tertiary)]">
                       <span>ROLE: {item.role.toUpperCase()}</span>
                       <span>&bull;</span>
                       <span className="truncate">{item.subtitle}</span>
@@ -467,14 +467,14 @@ export function GallerySection({ section }: GallerySectionProps) {
                       {item.techTags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                          className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <span className="text-xs font-mono text-[var(--accent-lime)] flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
+                    <span className="text-xs text-[var(--accent-lime)] flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
                       <span>Inspect</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
@@ -505,7 +505,7 @@ export function GallerySection({ section }: GallerySectionProps) {
           >
             {/* Identity & Badges */}
             <div className="flex items-center gap-3 truncate">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded border flex items-center gap-1.5 bg-amber-500/10 text-amber-300 border-amber-500/30">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded border flex items-center gap-1.5 bg-amber-500/10 text-amber-300 border-amber-500/30">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>Product Showcase</span>
               </span>
@@ -514,7 +514,7 @@ export function GallerySection({ section }: GallerySectionProps) {
                 <h3 className="text-sm sm:text-base font-bold text-white truncate max-w-sm sm:max-w-md lg:max-w-xl">
                   {currentLightboxItem.title}
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-400">
+                <span className="text-[11px] text-zinc-400">
                   {currentLightboxItem.role} &bull; {lightboxIndex + 1} / {showcaseItems.length}
                 </span>
               </div>
@@ -548,7 +548,7 @@ export function GallerySection({ section }: GallerySectionProps) {
               {zoomLevel > 1 && (
                 <button
                   onClick={handleResetZoom}
-                  className="p-2 rounded-lg bg-zinc-900 border border-white/10 text-[var(--accent-lime)] hover:bg-zinc-800 transition-colors cursor-pointer font-mono text-xs flex items-center gap-1"
+                  className="p-2 rounded-lg bg-zinc-900 border border-white/10 text-[var(--accent-lime)] hover:bg-zinc-800 transition-colors cursor-pointer text-xs flex items-center gap-1"
                   title="Reset Zoom (0)"
                   aria-label="Reset zoom"
                 >
@@ -624,7 +624,7 @@ export function GallerySection({ section }: GallerySectionProps) {
 
           {/* Lightbox Bottom Caption Bar */}
           <div
-            className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 font-mono shrink-0"
+            className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 truncate text-center sm:text-left">

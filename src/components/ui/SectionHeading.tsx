@@ -65,7 +65,7 @@ export function SectionHeading({
       {badge && (
         <div
           className={cn(
-            "flex items-center gap-3 mb-3 text-xs font-mono text-[var(--acc-text)]",
+            "flex items-center gap-3 mb-3 text-xs  text-[var(--acc-text)]",
             align === "center" ? "justify-center" : "justify-start"
           )}
         >

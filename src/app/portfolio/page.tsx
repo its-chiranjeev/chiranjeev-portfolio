@@ -24,7 +24,7 @@ const siteUrl = (process.env.SITE_URL?.trim() || "http://localhost:3000").replac
 const canonicalUrl = `${siteUrl}/portfolio`;
 
 export const metadata: Metadata = {
-  title: "Main Portfolio",
+  title: "Portfolio",
   description:
     "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
   ...(canonicalUrl
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         canonical: canonicalUrl,
       },
       openGraph: {
-        title: "Main Portfolio | Chiranjeev Rastogi",
+        title: "Portfolio | Chiranjeev Rastogi",
         description:
           "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
         url: canonicalUrl,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
             width: 1200,
             height: 630,
             type: "image/png",
-            alt: "Chiranjeev Rastogi — Main Portfolio",
+            alt: "Chiranjeev Rastogi — Portfolio",
           },
         ],
       },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     : {}),
   twitter: {
     card: "summary_large_image",
-    title: "Main Portfolio | Chiranjeev Rastogi",
+    title: "Portfolio | Chiranjeev Rastogi",
     description:
       "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
     images: ["/images/og-image-v2.png"],
