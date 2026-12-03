@@ -74,3 +74,98 @@ export function LeetCodeIcon({ className = "w-4 h-4" }: { className?: string }) 
     </svg>
   );
 }
+
+/** Modern staggered 3-line hamburger menu icon (balanced 3px step: 16 -> 13 -> 10) */
+export function ModernMenuIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 7h16" />
+      <path d="M7 12h13" />
+      <path d="M10 17h10" />
+    </svg>
+  );
+}
+
+/** Modern asymmetric close (X) icon: shorter left arms, longer right arms */
+export function ModernCloseIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M8.5 8.5L18 18" />
+      <path d="M18 6L8.5 15.5" />
+    </svg>
+  );
+}
+
+/** Modern staggered filter bars icon */
+export function ModernFilterIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 7h16" />
+      <path d="M7 12h10" />
+      <path d="M10 17h4" />
+    </svg>
+  );
+}
+
+/** Modern bento/directory grid icon for Project Navigation */
+export function ModernProjectsNavIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+      <path d="M14 15.5h6M14 19h4" />
+    </svg>
+  );
+}
+
+/** Modern crisp downward chevron */
+export function ModernChevronDownIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="m6.5 9.5 5.5 5 5.5-5" />
+    </svg>
+  );
+}

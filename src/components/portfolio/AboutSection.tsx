@@ -22,7 +22,7 @@ export function AboutSection({
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
         <div className="mb-8 min-[901px]:mb-10">
-          <span className="block font-mono font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
+          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             About
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
@@ -58,10 +58,10 @@ export function AboutSection({
           <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--acc2)] shrink-0">
+                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
                   <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
                 </span>
-                <span className="font-mono text-[11px] font-medium text-[var(--acc2)] border border-[var(--acc2)]/50 bg-[var(--acc2)]/10 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-medium text-[var(--acc2)] border border-[var(--acc2)]/50 bg-[var(--acc2)]/10 px-2.5 py-0.5 rounded-full">
                   Pursuing
                 </span>
               </div>
@@ -72,7 +72,7 @@ export function AboutSection({
                 {mcaItem?.institution ?? "RD Engineering College"}
               </p>
             </div>
-            <span className="block font-mono text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
+            <span className="block text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
               {mcaItem?.period
                 ? `Started ${mcaItem.period.replace(/\s*[—–-].*/, "")}`
                 : "Started 2026"}
@@ -83,10 +83,10 @@ export function AboutSection({
           <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--acc)] shrink-0">
+                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
                   <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
                 </span>
-                <span className="font-mono text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
                   Completed
                 </span>
               </div>
@@ -98,7 +98,7 @@ export function AboutSection({
                   "Chaudhary Charan Singh University (CCSU)"}
               </p>
             </div>
-            <span className="block font-mono text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
+            <span className="block text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
               2023 &ndash; 2026
             </span>
           </div>
@@ -107,10 +107,10 @@ export function AboutSection({
           <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--acc)] shrink-0">
+                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
                   <Award className="w-4 h-4" strokeWidth={1.8} />
                 </span>
-                <span className="font-mono text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
                   Certifications
                 </span>
               </div>

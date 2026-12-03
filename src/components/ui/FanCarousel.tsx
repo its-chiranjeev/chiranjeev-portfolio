@@ -152,9 +152,9 @@ export function FanCarousel<T>({
   const isMobile = stageWidth < 560;
   const cardWidth = isMobile
     ? Math.round(stageWidth * 0.7)
-    : Math.min(300, Math.round(stageWidth * 0.27));
-  const spacingFactor = isMobile ? 0.34 : 0.18;
-  const stageHeight = isMobile ? 425 : 410;
+    : Math.max(275, Math.min(310, Math.round(stageWidth * 0.28)));
+  const spacingFactor = isMobile ? 0.34 : 0.19;
+  const stageHeight = isMobile ? 380 : 375;
 
   return (
     <div

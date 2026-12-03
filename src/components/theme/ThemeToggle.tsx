@@ -16,7 +16,7 @@ function useMounted(): boolean {
 /**
  * Half-filled circular contrast icon for light/dark theme switching.
  */
-function HalfCircleThemeIcon({ isDark }: { isDark: boolean }) {
+export function HalfCircleThemeIcon({ isDark }: { isDark: boolean }) {
   return (
     <svg
       width="16"
@@ -53,7 +53,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       <button
         type="button"
         aria-label="Toggle theme"
-        className={`w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 text-[var(--text-secondary)] flex items-center justify-center transition-colors ${className}`}
+        className={`w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] flex items-center justify-center transition-colors ${className}`}
       >
         <span className="w-4 h-4 block" />
       </button>
@@ -72,7 +72,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className={`w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shrink-0 ${className}`}
+      className={`w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--text)] hover:border-[var(--acc)] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] shrink-0 ${className}`}
     >
       <HalfCircleThemeIcon isDark={isDark} />
     </button>

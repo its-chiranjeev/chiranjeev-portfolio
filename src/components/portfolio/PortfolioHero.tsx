@@ -89,7 +89,7 @@ export function PortfolioHero({
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-10 lg:gap-8 items-center mb-[48px]">
           <div className="min-w-0">
             {/* Availability & Location Pill */}
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] px-[14px] py-[6px] border border-[var(--line)] rounded-full bg-[var(--surf)] text-[var(--sec)] max-w-full">
+            <span className="inline-flex items-center gap-2 text-[12px] px-[14px] py-[6px] border border-[var(--line)] rounded-full bg-[var(--surf)] text-[var(--sec)] max-w-full">
               <i
                 aria-hidden="true"
                 className="w-2 h-2 rounded-full bg-[#22c55e] shrink-0 animate-pulse motion-reduce:animate-none"
@@ -107,7 +107,7 @@ export function PortfolioHero({
             {/* Terminal Role Line with Blinking Caret */}
             <div
               aria-live="off"
-              className="font-mono font-medium text-[clamp(16px,2.2vw,22px)] text-[var(--sec)] min-h-[34px] flex items-center gap-2"
+              className="font-medium text-[clamp(16px,2.2vw,22px)] text-[var(--sec)] min-h-[34px] flex items-center gap-2"
             >
               <span aria-hidden="true">&gt;</span>
               <span className="text-[var(--text)]">{typedText}</span>

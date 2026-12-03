@@ -10,7 +10,7 @@ export function ArchitectureSection({ section }: ArchitectureSectionProps) {
     <section id={section.id} className="py-12 border-b border-[var(--border-subtle)]">
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-sm font-bold text-[var(--accent-lime)]">
+        <span className="text-sm font-bold text-[var(--accent-lime)]">
           {section.sectionNumber} {"//"}
         </span>
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -28,7 +28,7 @@ export function ArchitectureSection({ section }: ArchitectureSectionProps) {
         <div className="mb-10">
           <div className="flex items-center gap-2 mb-4">
             <Layers className="w-4 h-4 text-[var(--accent-lime)]" />
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)]">
+            <h3 className="text-xs uppercase tracking-wider text-[var(--text-tertiary)]">
               Topology & Service Components
             </h3>
           </div>
@@ -40,11 +40,11 @@ export function ArchitectureSection({ section }: ArchitectureSectionProps) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <h4 className="font-mono text-sm font-bold text-[var(--text-primary)]">
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">
                       {comp.name}
                     </h4>
                     {comp.portOrLayer && (
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--accent-lime-muted)] text-[var(--accent-lime)] border border-[var(--accent-lime)]/30 shrink-0">
+                      <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--accent-lime-muted)] text-[var(--accent-lime)] border border-[var(--accent-lime)]/30 shrink-0">
                         {comp.portOrLayer}
                       </span>
                     )}
@@ -64,7 +64,7 @@ export function ArchitectureSection({ section }: ArchitectureSectionProps) {
         <div>
           <div className="flex items-center gap-2 mb-4">
             <Cpu className="w-4 h-4 text-[var(--accent-lime)]" />
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-tertiary)]">
+            <h3 className="text-xs uppercase tracking-wider text-[var(--text-tertiary)]">
               Execution Flow & Request Lifecycle
             </h3>
           </div>
@@ -75,7 +75,7 @@ export function ArchitectureSection({ section }: ArchitectureSectionProps) {
                 className="p-5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] relative"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs font-bold text-[var(--accent-lime)] px-2 py-0.5 rounded bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
+                  <span className="text-xs font-bold text-[var(--accent-lime)] px-2 py-0.5 rounded bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
                     STEP {flow.step}
                   </span>
                   {idx < (section.flowSteps?.length ?? 0) - 1 && (

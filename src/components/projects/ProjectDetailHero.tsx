@@ -16,7 +16,7 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
       <Container size="wide">
         {/* Top Indicator */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--acc)] px-3 py-1 rounded-full bg-[var(--acc-muted)] border border-[var(--acc)]/25">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--acc)] px-3 py-1 rounded-full bg-[var(--acc-muted)] border border-[var(--acc)]/25">
             CASE STUDY 0{project.order}
           </span>
           <Badge variant={project.category === "Professional Experience" ? "accent" : "pill"}>
@@ -30,18 +30,18 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
         </h1>
 
         {/* Tagline */}
-        <p className="font-mono text-base sm:text-lg text-[var(--sec)] mb-7 max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg text-[var(--sec)] mb-7 max-w-3xl leading-relaxed">
           {project.tagline}
         </p>
 
         {/* Metadata Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-5 sm:p-6 rounded-[22px] bg-[var(--surf)] border border-[var(--line)] mb-8">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
+            <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--text)] shrink-0">
               <User className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sec)] block">
+              <span className="text-[10px] uppercase tracking-wider text-[var(--sec)] block">
                 Engineering Role
               </span>
               <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
@@ -52,23 +52,11 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
           {project.organization && (
             <div className="flex items-start gap-3">
-              {project.organizationLogo ? (
-                <div className="w-8 h-8 rounded-[10px] bg-black border border-[var(--line)] shrink-0 flex items-center justify-center p-1 overflow-hidden">
-                  <Image
-                    src={project.organizationLogo}
-                    alt={project.organization}
-                    width={28}
-                    height={28}
-                    className="object-contain"
-                  />
-                </div>
-              ) : (
-                <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-              )}
+              <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--text)] shrink-0">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sec)] block">
+                <span className="text-[10px] uppercase tracking-wider text-[var(--sec)] block">
                   Organization
                 </span>
                 <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
@@ -80,14 +68,14 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
           {project.duration && (
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--acc)] shrink-0">
+              <div className="p-2 rounded-[10px] bg-[var(--surf-2)] border border-[var(--line)] text-[var(--text)] shrink-0">
                 <Calendar className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sec)] block">
+                <span className="text-[10px] uppercase tracking-wider text-[var(--sec)] block">
                   Timeline
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-[var(--text)] font-mono">
+                <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                   {project.duration}
                 </span>
               </div>
@@ -97,7 +85,7 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
         {/* Executive Summary */}
         <div className="mb-8 max-w-4xl">
-          <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--acc)] mb-2">
+          <h2 className="text-xs uppercase tracking-[0.14em] text-[var(--acc)] mb-2">
             Executive Summary
           </h2>
           <p className="text-base text-[var(--sec)] leading-relaxed">
@@ -107,14 +95,14 @@ export function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
 
         {/* Tech Stack Pills */}
         <div className="mb-8">
-          <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--acc)] mb-3">
+          <h2 className="text-xs uppercase tracking-[0.14em] text-[var(--acc)] mb-3">
             Core Technologies & Tooling
           </h2>
           <div className="flex flex-wrap gap-2">
             {project.techStack.map((tech) => (
               <span
                 key={tech.name}
-                className="px-3 py-1.5 rounded-[10px] bg-[var(--surf)] border border-[var(--line)] text-xs font-mono text-[var(--text)] flex items-center gap-2 hover:border-[var(--line-strong)] transition-colors"
+                className="px-3 py-1.5 rounded-[10px] bg-[var(--surf)] border border-[var(--line)] text-xs text-[var(--text)] flex items-center gap-2 hover:border-[var(--line-strong)] transition-colors"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc2)]" />
                 <span>{tech.name}</span>

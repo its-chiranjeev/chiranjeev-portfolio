@@ -134,7 +134,7 @@ export function CRLogo({
         </div>
 
         {/* Wordmark below loader emblem */}
-        <div className="mt-3 text-center font-mono">
+        <div className="mt-3 text-center">
           <span className="text-sm font-medium text-[var(--text-primary)] block">
             Chiranjeev Rastogi
           </span>
@@ -159,7 +159,7 @@ export function CRLogo({
             Chiranjeev Rastogi
           </span>
           {showSubtitle && (
-            <span className="text-[11px] font-mono text-[var(--text-tertiary)] group-hover:text-[var(--acc-text)] transition-colors leading-tight">
+            <span className="text-[11px] text-[var(--text-tertiary)] group-hover:text-[var(--acc-text)] transition-colors leading-tight">
               {subtitle}
             </span>
           )}
@@ -195,7 +195,7 @@ export function CRLogo({
             Chiranjeev Rastogi
           </span>
           {showSubtitle && (
-            <span className="text-xs font-mono text-[var(--text-secondary)]">
+            <span className="text-xs text-[var(--text-secondary)]">
               {subtitle}
             </span>
           )}

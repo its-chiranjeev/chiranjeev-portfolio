@@ -1,8 +1,10 @@
 "use client";
 
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { HalfCircleThemeIcon, ThemeToggle } from "@/components/theme/ThemeToggle";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { CRMonogramSvg } from "@/components/brand/CRLogo";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { ModernCloseIcon, ModernMenuIcon } from "@/components/ui/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -25,6 +27,7 @@ const SCROLL_OFFSET = 96;
 export function PortfolioNavbar() {
   const [activeSection, setActiveSection] = useState<SectionId>("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
   const progressBarRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -229,6 +232,14 @@ export function PortfolioNavbar() {
         className="fixed top-0 left-0 h-[3px] w-0 bg-[var(--acc)] z-[60] pointer-events-none"
       />
 
+      {/* Mobile & Tablet Frosted Header Bar (< 1024px) connecting CR monogram & hamburger */}
+      <div
+        aria-hidden="true"
+        className={`lg:hidden fixed top-0 inset-x-0 z-40 h-[calc(4rem+env(safe-area-inset-top,0px))] bg-[var(--bg)]/85 backdrop-blur-xl pointer-events-none ${
+          isPortfolioPage ? "border-b border-[var(--line)]/60" : ""
+        }`}
+      />
+
       {/* Standalone Far-Left CR Monogram (Reference B Screenshot) */}
       <Link
         href={isPortfolioPage ? "#hero" : "/portfolio"}
@@ -256,11 +267,10 @@ export function PortfolioNavbar() {
                 href={targetHref}
                 onClick={(e) => handleNavClick(e, item.id, item.href)}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative px-2 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                  isActive
+                className={`relative px-2 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
                     ? "text-[var(--text)] after:absolute after:bottom-0.5 after:inset-x-2 xl:after:inset-x-3 after:h-[2px] after:bg-[#3B82F6] after:rounded-full"
                     : "text-[var(--sec)] hover:text-[var(--text)]"
-                }`}
+                  }`}
               >
                 {item.label}
               </a>
@@ -303,12 +313,12 @@ export function PortfolioNavbar() {
           }
           aria-expanded={mobileMenuOpen}
           aria-controls="portfolio-mobile-menu"
-          className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--surf)]/90 backdrop-blur-md border border-[var(--line)] shadow-[0_8px_28px_rgba(0,0,0,0.16)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] text-[var(--sec)] hover:text-[var(--text)] hover:border-[var(--line-strong)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--surf)]/90 backdrop-blur-md border border-[var(--line)] shadow-[0_8px_28px_rgba(0,0,0,0.16)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] text-[var(--text)] hover:border-[var(--line-strong)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
         >
           {mobileMenuOpen ? (
-            <X className="w-4 h-4" strokeWidth={1.75} />
+            <ModernCloseIcon className="w-5 h-5" />
           ) : (
-            <Menu className="w-4 h-4" strokeWidth={1.75} />
+            <ModernMenuIcon className="w-5 h-5" />
           )}
         </button>
 
@@ -342,7 +352,7 @@ export function PortfolioNavbar() {
                 aria-label="Close navigation menu"
                 className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--surf)] flex items-center justify-center text-[var(--text)] hover:border-[var(--acc)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
-                <X className="w-5 h-5" strokeWidth={1.75} />
+                <ModernCloseIcon className="w-5 h-5" />
               </button>
             </div>
 
@@ -359,11 +369,10 @@ export function PortfolioNavbar() {
                     href={targetHref}
                     onClick={(e) => handleNavClick(e, item.id, item.href)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`flex items-center justify-between px-4 py-3 min-h-[48px] rounded-2xl text-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                      isActive
+                    className={`flex items-center justify-between px-4 py-3 min-h-[48px] rounded-2xl text-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
                         ? "bg-[var(--soft)] text-[var(--text)] border-l-2 border-[#3B82F6]"
                         : "text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf)]"
-                    }`}
+                      }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
@@ -377,14 +386,24 @@ export function PortfolioNavbar() {
               })}
             </nav>
 
-            {/* Bottom Controls: Theme + Resume */}
+            {/* Bottom Controls: Theme (full-row clickable) + Resume */}
             <div className="pt-4 border-t border-[var(--line)] space-y-3">
-              <div className="flex items-center justify-between px-4 py-2 min-h-[48px] rounded-2xl bg-[var(--surf)] border border-[var(--line)]">
-                <span className="text-sm font-medium text-[var(--sec)]">
+              <button
+                type="button"
+                onClick={() => {
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark");
+                  setMobileMenuOpen(false);
+                }}
+                aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
+                className="flex items-center justify-between w-full px-4 py-2 min-h-[48px] rounded-2xl bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)] text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <span className="text-sm font-medium text-[var(--text)]">
                   Theme
                 </span>
-                <ThemeToggle className="w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--surf-2)] text-[var(--sec)] hover:text-[var(--text)]" />
-              </div>
+                <span className="w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--surf-2)] text-[var(--text)] flex items-center justify-center shrink-0">
+                  <HalfCircleThemeIcon isDark={resolvedTheme === "dark"} />
+                </span>
+              </button>
 
               <a
                 href="/resume/Chiranjeev_Rastogi_Resume.pdf"

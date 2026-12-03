@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { X, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { ModernCloseIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export interface BottomSheetOption {
@@ -296,7 +297,7 @@ export function BottomSheet({
             className="w-9 h-9 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf-2)] transition-colors cursor-pointer"
             aria-label="Close bottom sheet"
           >
-            <X className="w-4 h-4" />
+            <ModernCloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -323,14 +324,14 @@ export function BottomSheet({
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     <span
                       className={cn(
-                        "text-xs font-mono tracking-tight truncate",
+                        "text-xs  tracking-tight truncate",
                         isSelected ? "font-bold text-[var(--text)]" : "font-medium"
                       )}
                     >
                       {option.label}
                     </span>
                     {option.badge && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--surf)] text-[var(--sec)] border border-[var(--line)] shrink-0">
+                      <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--surf)] text-[var(--sec)] border border-[var(--line)] shrink-0">
                         {option.badge}
                       </span>
                     )}
@@ -340,7 +341,7 @@ export function BottomSheet({
                     {typeof option.count === "number" && (
                       <span
                         className={cn(
-                          "text-[11px] font-mono px-2 py-0.5 rounded-full",
+                          "text-[11px]  px-2 py-0.5 rounded-full",
                           isSelected
                             ? "bg-[var(--acc)] text-[var(--acc-ink)] font-bold"
                             : "bg-[var(--surf)] text-[var(--sec)] border border-[var(--line)]"

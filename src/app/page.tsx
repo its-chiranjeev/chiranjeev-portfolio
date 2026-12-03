@@ -44,7 +44,7 @@ export default function RootPage() {
       <noscript>
         <meta httpEquiv="refresh" content="0;url=/portfolio" />
         <div className="p-6 rounded-xl border border-[var(--border-subtle)] bg-[#121216] text-center space-y-4 max-w-md w-full">
-          <p className="font-mono text-sm text-[var(--accent-lime)] font-bold">
+          <p className="text-sm text-[var(--accent-lime)] font-bold">
             Chiranjeev Rastogi — Software Engineer & Full-Stack Developer
           </p>
           <p className="text-xs text-[var(--text-secondary)]">
@@ -52,7 +52,7 @@ export default function RootPage() {
           </p>
           <a
             href="/portfolio"
-            className="inline-block px-4 py-2 rounded-lg bg-[var(--accent-lime)] text-black font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
+            className="inline-block px-4 py-2 rounded-lg bg-[var(--accent-lime)] text-black text-xs font-semibold hover:opacity-90 transition-opacity"
           >
             Enter Portfolio Directly &rarr;
           </a>

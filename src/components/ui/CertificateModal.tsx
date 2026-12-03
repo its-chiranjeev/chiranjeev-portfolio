@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { X, ExternalLink, Download, FileText, ShieldCheck } from "lucide-react";
+import { ExternalLink, Download, FileText, ShieldCheck } from "lucide-react";
+import { ModernCloseIcon } from "@/components/ui/icons";
 
 export interface CertificateModalProps {
   isOpen: boolean;
@@ -129,7 +130,7 @@ export function CertificateModal({
               </h3>
               <p
                 id="certificate-modal-subtitle"
-                className="font-mono text-xs text-[var(--accent-lime)] truncate mt-0.5"
+                className="text-xs text-[var(--accent-lime)] truncate mt-0.5"
               >
                 {subtitle}
               </p>
@@ -143,7 +144,7 @@ export function CertificateModal({
             aria-label="Close certificate modal"
             className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] border border-transparent hover:border-[var(--border-subtle)] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-lime)]"
           >
-            <X className="w-5 h-5" />
+            <ModernCloseIcon className="w-5 h-5" />
           </button>
         </div>
 
@@ -157,14 +158,14 @@ export function CertificateModal({
             />
           </div>
 
-          <p className="text-[11px] font-mono text-[var(--text-tertiary)] mt-2 text-center shrink-0">
+          <p className="text-[11px] text-[var(--text-tertiary)] mt-2 text-center shrink-0">
             Official document preview. For full-resolution multi-page view, tap &ldquo;View Full&rdquo;.
           </p>
         </div>
 
         {/* Footer Actions */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 px-5 sm:px-6 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] shrink-0">
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-[var(--accent-lime)]">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--accent-lime)]">
             <ShieldCheck className="w-4 h-4 text-[var(--accent-lime)] shrink-0" />
             <span>Verified 6-Month Internship Credential</span>
           </div>
@@ -174,7 +175,7 @@ export function CertificateModal({
               href={fileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--accent-lime-muted)] text-[var(--text-primary)] hover:text-[var(--accent-lime)] border border-[var(--border-subtle)] hover:border-[var(--accent-lime)]/40 transition-all cursor-pointer min-h-[42px] flex-1 sm:flex-initial"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--accent-lime-muted)] text-[var(--text-primary)] hover:text-[var(--accent-lime)] border border-[var(--border-subtle)] hover:border-[var(--accent-lime)]/40 transition-all cursor-pointer min-h-[42px] flex-1 sm:flex-initial"
               aria-label="Open complete certificate PDF in new tab"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -184,7 +185,7 @@ export function CertificateModal({
             <a
               href={fileUrl}
               download={downloadName}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[var(--accent-lime)] text-[var(--accent-lime-fg)] hover:opacity-90 shadow-xs transition-all cursor-pointer min-h-[42px] flex-1 sm:flex-initial"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--accent-lime)] text-[var(--accent-lime-fg)] hover:opacity-90 shadow-xs transition-all cursor-pointer min-h-[42px] flex-1 sm:flex-initial"
               aria-label="Download official certificate PDF"
             >
               <Download className="w-3.5 h-3.5" />

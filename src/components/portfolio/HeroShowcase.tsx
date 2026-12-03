@@ -92,7 +92,7 @@ export function HeroShowcase() {
         <div
           aria-hidden="true"
           style={{ animationDelay: "0s" }}
-          className="hidden min-[480px]:inline-flex items-center gap-2 absolute -top-4 left-2 sm:left-4 z-20 px-3 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surf)]/90 backdrop-blur-md text-[11px] font-mono text-[var(--text)] shadow-lg hero-chip-bob motion-reduce:animate-none"
+          className="hidden min-[480px]:inline-flex items-center gap-2 absolute -top-4 left-2 sm:left-4 z-20 px-3 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surf)]/90 backdrop-blur-md text-[11px] text-[var(--text)] shadow-lg hero-chip-bob motion-reduce:animate-none"
         >
           <span className="w-2 h-2 rounded-full bg-[#2dd4bf] animate-pulse motion-reduce:animate-none" />
           <span>Socket.IO live</span>
@@ -101,7 +101,7 @@ export function HeroShowcase() {
         <div
           aria-hidden="true"
           style={{ animationDelay: "1.3s" }}
-          className="hidden min-[480px]:inline-flex items-center gap-1.5 absolute -top-3 right-1 sm:right-2 z-20 px-3 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surf)]/90 backdrop-blur-md text-[11px] font-mono text-[var(--text)] shadow-lg hero-chip-bob motion-reduce:animate-none"
+          className="hidden min-[480px]:inline-flex items-center gap-1.5 absolute -top-3 right-1 sm:right-2 z-20 px-3 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surf)]/90 backdrop-blur-md text-[11px] text-[var(--text)] shadow-lg hero-chip-bob motion-reduce:animate-none"
         >
           <span>Razorpay webhook verified</span>
         </div>
@@ -109,7 +109,7 @@ export function HeroShowcase() {
         <div
           aria-hidden="true"
           style={{ animationDelay: "2.6s" }}
-          className="hidden min-[480px]:inline-flex items-center gap-1.5 absolute bottom-12 -right-1 sm:-right-3 z-20 px-3 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surf)]/90 backdrop-blur-md text-[11px] font-mono text-[var(--text)] shadow-lg hero-chip-bob motion-reduce:animate-none"
+          className="hidden min-[480px]:inline-flex items-center gap-1.5 absolute bottom-12 -right-1 sm:-right-3 z-20 px-3 py-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surf)]/90 backdrop-blur-md text-[11px] text-[var(--text)] shadow-lg hero-chip-bob motion-reduce:animate-none"
         >
           <TechLogo name="PostgreSQL" className="w-3.5 h-3.5 text-[#2dd4bf]" />
           <span>PostgreSQL</span>
@@ -131,7 +131,7 @@ export function HeroShowcase() {
             className="block group hero-showcase-enter motion-reduce:animate-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-lg"
           >
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-[#2dd4bf]">
+              <span className="text-[11px] tracking-[0.12em] uppercase text-[#2dd4bf]">
                 {activeProject.label}
               </span>
               <ArrowUpRight
@@ -143,7 +143,7 @@ export function HeroShowcase() {
             <h3 className="text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[var(--text)] m-0">
               {activeProject.name}
             </h3>
-            <p className="text-xs sm:text-sm font-mono text-[#7c6cf0] font-medium m-0 mb-3">
+            <p className="text-xs sm:text-sm text-[#7c6cf0] font-medium m-0 mb-3">
               {activeProject.subtitle}
             </p>
             <p className="text-xs sm:text-[14px] text-[var(--sec)] leading-relaxed m-0 mb-5 line-clamp-2">
@@ -154,7 +154,7 @@ export function HeroShowcase() {
               {activeProject.techs.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[var(--bg)]/80 border border-[var(--line)] dark:border-white/10 text-xs font-mono text-[var(--text)]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[var(--bg)]/80 border border-[var(--line)] dark:border-white/10 text-xs text-[var(--text)]"
                 >
                   <TechLogo name={tech} className="w-3.5 h-3.5 text-[#2dd4bf]" />
                   <span>{tech}</span>
@@ -180,11 +180,11 @@ export function HeroShowcase() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => handleSelectProject(idx)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                isSelected
-                  ? "bg-[var(--surf)] text-[var(--text)] border-[var(--line-strong)] font-semibold"
-                  : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+ isSelected
+ ? "bg-[var(--surf)] text-[var(--text)] border-[var(--line-strong)] font-semibold"
+ : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
+ }`}
             >
               {project.name}
             </button>
