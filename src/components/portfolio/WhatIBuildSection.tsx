@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { FanCarousel } from "@/components/ui/FanCarousel";
+import { TechLogo } from "@/components/ui/TechLogo";
 import {
   Database,
   Layers,
@@ -142,7 +143,7 @@ export function WhatIBuildSection() {
   return (
     <section
       id="what-i-build"
-      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-hidden"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
@@ -155,7 +156,9 @@ export function WhatIBuildSection() {
             <em className="not-italic text-gradient-accent">reliability.</em>
           </h2>
         </div>
+      </Container>
 
+      <div className="w-full">
         <FanCarousel
           items={CAPABILITY_GROUPS}
           getKey={(item) => item.id}
@@ -166,34 +169,68 @@ export function WhatIBuildSection() {
           renderItem={(group, _idx, isActive) => (
             <div
               tabIndex={isActive ? 0 : -1}
-              className={`h-[335px] sm:h-[325px] overflow-hidden flex flex-col rounded-[24px] bg-[var(--surf)] border p-5 transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                isActive
-                  ? "border-[var(--line-strong)] shadow-[0_18px_48px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_54px_rgba(0,0,0,0.55)]"
-                  : "border-[var(--line)] shadow-[0_10px_28px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.38)]"
-              }`}
+              className={`relative h-[325px] sm:h-[330px] overflow-hidden flex flex-col justify-between rounded-[24px] bg-[var(--surf)] border p-5 sm:p-6 transition-[border-color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
+                ? "border-[var(--line-strong)] shadow-[0_26px_64px_rgba(17,19,24,0.14),0_2px_8px_rgba(17,19,24,0.06)] dark:shadow-[0_28px_72px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                : "border-[var(--line)] shadow-[0_14px_34px_rgba(17,19,24,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.03)]"
+                }`}
             >
-              <div className="flex items-center justify-between gap-3 mb-2.5">
-                <span className="w-10 h-10 rounded-[12px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center shrink-0">
-                  <CapabilityIcon type={group.icon} />
-                </span>
+              {/* Subtle top studio sheen on active card */}
+              {isActive && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[var(--acc)]/[0.06] to-transparent"
+                />
+              )}
+
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="w-10 h-10 rounded-[12px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center shrink-0">
+                    <CapabilityIcon type={group.icon} />
+                  </span>
+                  <span className="text-[11px] font-medium text-[var(--sec)] px-2.5 py-1 rounded-full bg-[var(--surf-2)]/80 border border-[var(--line)]">
+                    {group.capabilities.length} capabilities
+                  </span>
+                </div>
+
+                <h3 className="text-[18px] sm:text-[19px] font-bold tracking-[-0.015em] text-[var(--text)] m-0 mb-1.5 leading-snug">
+                  {group.title}
+                </h3>
+                <p className="text-[12.5px] sm:text-[13px] text-[var(--sec)] leading-[1.45] m-0">
+                  {group.summary}
+                </p>
+
+                <ul className="mt-3 space-y-1.5 text-[12px] text-[var(--text)]/85 leading-[1.4]">
+                  {group.capabilities.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[6px] w-1 h-1 rounded-full bg-[var(--acc2)] shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <h3 className="text-[18px] sm:text-[19px] font-bold text-[var(--text)] m-0 mb-1 leading-snug">
-                {group.title}
-              </h3>
-              <p className="text-[12.5px] sm:text-[13px] text-[var(--sec)] leading-[1.42] m-0">
-                {group.summary}
-              </p>
-
-              <ul className="list-disc pl-4 mt-2.5 text-[12px] text-[var(--sec)] space-y-1 leading-[1.42]">
-                {group.capabilities.map((item) => (
-                  <li key={item}>{item}</li>
+              {/* Bottom Tech Stack Strip */}
+              <div className="relative z-10 pt-3 mt-3 border-t border-[var(--line)]/80 flex flex-wrap items-center gap-1.5">
+                {group.techs.map((tech) => (
+                  <span
+                    key={tech}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] font-medium text-[var(--sec)]"
+                  >
+                    <TechLogo
+                      name={tech}
+                      className="w-3 h-3 text-[var(--acc)] shrink-0"
+                    />
+                    <span>{tech}</span>
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           )}
         />
-      </Container>
+      </div>
     </section>
   );
 }
