@@ -14,7 +14,6 @@ import {
   getAllSkills,
   getCertifications,
   getEducation,
-  getExperience,
   getSiteConfig,
 } from "@/lib/content";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -76,15 +75,9 @@ const MARQUEE_ORDER = [
 export default function PortfolioPage() {
   const site = getSiteConfig();
   const skills = getAllSkills();
-  const experiences = getExperience();
   const projects = getFeaturedProjects();
   const education = getEducation();
   const certifications = getCertifications();
-
-  const totalSkillCount = skills.reduce(
-    (sum, category) => sum + category.skills.length,
-    0
-  );
 
   const verifiedTechNames = [
     ...skills.flatMap((category) => category.skills.map((s) => s.name)),
@@ -121,8 +114,8 @@ export default function PortfolioPage() {
           education={education}
           certifications={certifications}
         />
-        <SkillsSection categories={skills} />
-        <ExperienceSection experiences={experiences} />
+        <SkillsSection />
+        <ExperienceSection />
         <ProjectsSection projects={projects} />
         <WhatIBuildSection />
         <ContactSection site={site} />

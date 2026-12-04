@@ -273,7 +273,7 @@ export function GallerySection({ section }: GallerySectionProps) {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <span className="text-sm font-bold text-[var(--accent-lime)]">
-              {section.eyebrow || `${section.sectionNumber} // PRODUCT EXPERIENCE`}
+              {section.eyebrow || "PRODUCT EXPERIENCE"}
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] mb-3">

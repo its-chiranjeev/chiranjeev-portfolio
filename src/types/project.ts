@@ -160,6 +160,13 @@ export type CaseStudySection =
   | ResultsSection
   | GallerySection;
 
+export interface HeroShowcaseSlide {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   title: string;
@@ -180,10 +187,13 @@ export interface ProjectCaseStudy {
   solutions?: string[];
   architecture?: string;
   githubUrl?: string;
+  frontendGithubUrl?: string;
   liveUrl?: string;
+  domainLabel?: string;
   thumbnail?: string;
   coverImage?: string;
   coverImageAlt?: string;
+  heroShowcase?: HeroShowcaseSlide[];
   gallery?: string[];
   sections: CaseStudySection[];
 }

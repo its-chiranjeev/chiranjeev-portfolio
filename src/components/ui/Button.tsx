@@ -141,30 +141,3 @@ export function Button({
     </button>
   );
 }
-
-/** Shared Resume action pill matching the reference Resume button treatment. */
-export function ResumeButton({
-  size = "sm",
-  className,
-  children = "Resume",
-  href = "/resume/Chiranjeev_Rastogi_Resume.pdf",
-  download = "Chiranjeev_Rastogi_Resume.pdf",
-}: {
-  size?: ButtonSize;
-  className?: string;
-  children?: React.ReactNode;
-  href?: string;
-  download?: boolean | string;
-}) {
-  return (
-    <Button
-      variant="resume"
-      size={size}
-      href={href}
-      download={download}
-      className={className}
-    >
-      {children}
-    </Button>
-  );
-}
