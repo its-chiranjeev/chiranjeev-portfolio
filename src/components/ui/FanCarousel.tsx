@@ -17,6 +17,8 @@ export interface FanCarouselProps<T> {
   ariaLabel?: string;
 }
 
+const SLOTS = [-4, -3, -2, -1, 0, 1, 2, 3, 4] as const;
+
 export function FanCarousel<T>({
   items,
   renderItem,
@@ -27,14 +29,8 @@ export function FanCarousel<T>({
   ariaLabel = "Carousel",
 }: FanCarouselProps<T>) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [indexTracker, setIndexTracker] = useState({
-    curr: activeIndex,
-    prev: activeIndex,
-  });
-  if (indexTracker.curr !== activeIndex) {
-    setIndexTracker({ curr: activeIndex, prev: indexTracker.curr });
-  }
-  const [stageWidth, setStageWidth] = useState(960);
+  const [virtualIndex, setVirtualIndex] = useState<number>(activeIndex);
+  const [stageWidth, setStageWidth] = useState(1280);
   const [isCardHovered, setIsCardHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
@@ -45,12 +41,21 @@ export function FanCarousel<T>({
   const isDragging = useRef(false);
   const total = items.length;
 
+  // Keep virtualIndex synced if parent changes activeIndex externally
+  const normalizedVirtual = ((virtualIndex % total) + total) % total;
+  if (total > 0 && normalizedVirtual !== activeIndex) {
+    const rawDiff = activeIndex - normalizedVirtual;
+    const half = Math.floor(total / 2);
+    const shortestDiff = ((rawDiff + total + half) % total) - half;
+    setVirtualIndex(virtualIndex + shortestDiff);
+  }
+
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
 
     const updateWidth = () => {
-      setStageWidth(el.clientWidth || 960);
+      setStageWidth(el.clientWidth || 1280);
     };
 
     updateWidth();
@@ -58,7 +63,7 @@ export function FanCarousel<T>({
     if (typeof ResizeObserver !== "undefined") {
       const observer = new ResizeObserver((entries) => {
         for (const entry of entries) {
-          setStageWidth(entry.contentRect.width || 960);
+          setStageWidth(entry.contentRect.width || 1280);
         }
       });
       observer.observe(el);
@@ -108,13 +113,18 @@ export function FanCarousel<T>({
 
   const isPaused = !canAutoplay || isCardHovered || isFocused || isTabHidden;
 
-  const goNext = useCallback(() => {
-    onChangeIndex((activeIndex + 1) % total);
-  }, [activeIndex, onChangeIndex, total]);
+  const stepBy = useCallback(
+    (delta: number) => {
+      if (total <= 0) return;
+      const nextVirtual = virtualIndex + delta;
+      setVirtualIndex(nextVirtual);
+      onChangeIndex(((nextVirtual % total) + total) % total);
+    },
+    [virtualIndex, onChangeIndex, total]
+  );
 
-  const goPrev = useCallback(() => {
-    onChangeIndex((activeIndex - 1 + total) % total);
-  }, [activeIndex, onChangeIndex, total]);
+  const goNext = useCallback(() => stepBy(1), [stepBy]);
+  const goPrev = useCallback(() => stepBy(-1), [stepBy]);
 
   useEffect(() => {
     if (isPaused || total <= 1) return;
@@ -149,12 +159,22 @@ export function FanCarousel<T>({
     }
   };
 
-  const isMobile = stageWidth < 560;
+  const isMobile = stageWidth < 640;
+  const isTablet = stageWidth >= 640 && stageWidth < 1024;
   const cardWidth = isMobile
-    ? Math.round(stageWidth * 0.7)
-    : Math.max(275, Math.min(310, Math.round(stageWidth * 0.28)));
-  const spacingFactor = isMobile ? 0.34 : 0.19;
-  const stageHeight = isMobile ? 380 : 375;
+    ? Math.max(264, Math.min(320, stageWidth - 48))
+    : isTablet
+      ? Math.max(290, Math.min(335, Math.round(stageWidth * 0.42)))
+      : Math.max(305, Math.min(355, Math.round(stageWidth * 0.235)));
+
+  // Overlapping hand-of-cards fan spacing (zero gaps between adjacent cards, matching reference)
+  const stepX = isMobile
+    ? Math.round(cardWidth * 0.56)
+    : isTablet
+      ? Math.round(cardWidth * 0.68)
+      : Math.round(cardWidth * 0.72);
+
+  const stageHeight = isMobile ? 405 : 448;
 
   return (
     <div
@@ -176,7 +196,7 @@ export function FanCarousel<T>({
         }
       }}
     >
-      {/* Overflow-hidden Stage */}
+      {/* Full-bleed stage for continuous conveyor-fan entry/exit */}
       <div
         ref={stageRef}
         onPointerDown={handlePointerDown}
@@ -184,50 +204,46 @@ export function FanCarousel<T>({
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         style={{ height: `${stageHeight}px` }}
-        className="relative w-full overflow-hidden select-none touch-pan-y"
+        className="relative w-full overflow-x-clip overflow-y-visible select-none touch-pan-y"
       >
-        {items.map((item, index) => {
-          const key = getKey(item, index);
+        {SLOTS.map((slot) => {
+          const virtualPos = virtualIndex + slot;
+          const itemIndex = ((virtualPos % total) + total) % total;
+          const item = items[itemIndex];
+          const ad = Math.abs(slot);
+          const isActive = slot === 0;
+          const isOffscreen = isMobile || isTablet ? ad > 1 : ad > 2;
 
-          // Circular shortest-path offset so 5 -> 1 -> 2 -> 3 -> 4 -> 5 loops seamlessly
-          let d = index - activeIndex;
-          if (d > total / 2) d -= total;
-          if (d < -total / 2) d += total;
-
-          let prevD = index - indexTracker.prev;
-          if (prevD > total / 2) prevD -= total;
-          if (prevD < -total / 2) prevD += total;
-
-          const didWrap = Math.abs(d - prevD) > 2;
-
-          const ad = Math.abs(d);
-          const isHidden = ad > 2;
-          const isActive = d === 0;
-          const translateX = d * stageWidth * spacingFactor;
-          const translateY = ad * ad * 14;
-          const rotateDeg = d * 7;
-          const scale = 1 - ad * 0.09;
-          const opacity = isHidden
+          const translateX = slot * stepX;
+          const translateY = ad * ad * (isMobile ? 10 : 14);
+          const rotateDeg = slot * (isMobile ? 4 : 5.5);
+          const scale =
+            ad === 0 ? 1 : ad === 1 ? 0.94 : ad === 2 ? 0.88 : 0.82;
+          const opacity = isOffscreen
             ? 0
-            : isDark
-            ? Math.max(0, 1 - ad * 0.18)
             : isActive
-            ? 1
-            : ad === 1
-            ? 0.92
-            : 0.78;
+              ? 1
+              : isMobile
+                ? 0.45
+                : ad === 1
+                  ? isDark
+                    ? 0.96
+                    : 0.98
+                  : isDark
+                    ? 0.9
+                    : 0.94;
 
           return (
             <div
-              key={key}
+              key={`${virtualPos}-${getKey(item, itemIndex)}`}
               aria-hidden={!isActive}
               onMouseEnter={() => {
-                if (!isHidden) setIsCardHovered(true);
+                if (!isOffscreen) setIsCardHovered(true);
               }}
               onMouseLeave={() => setIsCardHovered(false)}
               onClick={() => {
-                if (!isActive && !isHidden) {
-                  onChangeIndex(index);
+                if (!isActive && !isOffscreen) {
+                  stepBy(slot);
                 }
               }}
               style={{
@@ -238,27 +254,53 @@ export function FanCarousel<T>({
                   ad === 0
                     ? "none"
                     : ad === 1
-                    ? isDark
-                      ? "blur(1.5px) brightness(0.84)"
-                      : "blur(1.5px)"
-                    : isDark
-                    ? "blur(3.5px) brightness(0.72)"
-                    : "blur(3.5px)",
+                      ? "none"
+                      : "blur(0.5px)",
                 zIndex: 10 - ad,
-                pointerEvents: isHidden ? "none" : "auto",
-                transition: didWrap
-                  ? "none"
-                  : "transform 500ms cubic-bezier(.2,.8,.2,1), opacity 500ms cubic-bezier(.2,.8,.2,1), filter 500ms cubic-bezier(.2,.8,.2,1)",
+                pointerEvents: isOffscreen ? "none" : "auto",
+                transition:
+                  "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 700ms cubic-bezier(0.22, 1, 0.36, 1)",
               }}
-              className={`absolute left-1/2 top-3 motion-reduce:!transition-none ${
+              className={`absolute left-1/2 top-6 motion-reduce:!transition-none ${
                 isActive ? "cursor-default" : "cursor-pointer"
               }`}
             >
-              {renderItem(item, index, isActive)}
+              {renderItem(item, itemIndex, isActive)}
             </div>
           );
         })}
       </div>
+
+      {/* Subtle Minimal Pagination Dots */}
+      {total > 1 && (
+        <div
+          className="flex items-center justify-center gap-1.5 mt-1"
+          role="tablist"
+          aria-label="Select capability card"
+        >
+          {items.map((item, idx) => {
+            const selected = idx === activeIndex;
+            const rawDiff = idx - activeIndex;
+            const half = Math.floor(total / 2);
+            const shortest = ((rawDiff + total + half) % total) - half;
+            return (
+              <button
+                key={getKey(item, idx)}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-label={`Show card ${idx + 1}`}
+                onClick={() => stepBy(shortest)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+                  selected
+                    ? "w-6 bg-[var(--acc)]"
+                    : "w-1.5 bg-[var(--line-strong)] hover:bg-[var(--sec)]"
+                }`}
+              />
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
