@@ -22,7 +22,7 @@ export function StatisticsStrip({
       label: "Backend developer internship",
     },
     {
-      value: String(featuredProjectCount).padStart(2, "0"),
+      value: String(featuredProjectCount),
       label: "Featured projects",
     },
     {

@@ -9,10 +9,7 @@ export function CodeExampleSection({ section }: CodeExampleSectionProps) {
   return (
     <section id={section.id} className="py-12 border-b border-[var(--border-subtle)]">
       {/* Section Header */}
-      <div className="flex items-center gap-3 mb-6">
-        <span className="text-sm font-bold text-[var(--accent-lime)]">
-          {section.sectionNumber} {"//"}
-        </span>
+      <div className="mb-6">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
           {section.title}
         </h2>

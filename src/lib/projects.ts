@@ -23,7 +23,7 @@ export function validateFeaturedProjectsCount(
 } {
   const published = projects.filter((p) => p.published === true);
   const featured = published.filter((p) => p.featured === true);
-  const isValid = featured.length === 3;
+  const isValid = featured.length === 2;
   const slugs = featured.map((p) => p.slug);
 
   return {
@@ -32,7 +32,7 @@ export function validateFeaturedProjectsCount(
     slugs,
     error: isValid
       ? undefined
-      : `[Portfolio Configuration Error]: Expected exactly 3 published featured projects, but found ${featured.length} (${slugs.join(", ") || "none"}).`,
+      : `[Portfolio Configuration Error]: Expected exactly 2 published featured projects, but found ${featured.length} (${slugs.join(", ") || "none"}).`,
   };
 }
 
@@ -48,9 +48,9 @@ export function getAllProjects(): ProjectCaseStudy[] {
 
 /**
  * Retrieves only published projects marked as featured for the main portfolio (/portfolio).
- * Strictly enforces that exactly 3 published projects are featured.
+ * Strictly enforces that exactly 2 published projects are featured.
  * Produces an actionable configuration error during development, build, and CI
- * if the count is zero, one, two, or more than three.
+ * if the count is not two.
  * Never silently selects arbitrary projects or hides configuration defects.
  */
 export function getFeaturedProjects(): ProjectCaseStudy[] {
@@ -58,7 +58,7 @@ export function getFeaturedProjects(): ProjectCaseStudy[] {
 
   if (!validation.isValid) {
     throw new Error(
-      `${validation.error} Please ensure exactly three published projects have 'featured: true' in src/data/projects.ts.`
+      `${validation.error} Please ensure exactly two published projects have 'featured: true' in src/data/projects.ts.`
     );
   }
 

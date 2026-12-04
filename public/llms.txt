@@ -1,0 +1,16 @@
+# Chiranjeev Rastogi — Software Engineer & Full-Stack Developer
+
+> Portfolio and engineering case studies of Chiranjeev Rastogi, specializing in Node.js, NestJS, TypeScript, PostgreSQL, TypeORM, Redis, Next.js, and React.
+
+## Key Pages
+- Portfolio: /portfolio
+- All Projects: /projects
+- Poojawala (1Pooja) Case Study: /projects/poojawala
+- HiChandra Case Study: /projects/hichandra
+- NestJS URL Shortener Case Study: /projects/nestjs-url-shortener
+- Resume: /resume/Chiranjeev_Rastogi_Resume.pdf
+
+## Contact & Links
+- Email: chiranjeevrastogi@gmail.com
+- GitHub: https://github.com/its-chiranjeev
+- LinkedIn: https://linkedin.com/in/chiranjeev-rastogi
