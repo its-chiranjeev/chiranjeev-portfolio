@@ -174,7 +174,7 @@ export function FanCarousel<T>({
       ? Math.round(cardWidth * 0.68)
       : Math.round(cardWidth * 0.72);
 
-  const stageHeight = isMobile ? 405 : 448;
+  const stageHeight = isMobile ? 430 : 475;
 
   return (
     <div

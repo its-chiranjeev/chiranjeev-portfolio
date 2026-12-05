@@ -169,7 +169,7 @@ export function WhatIBuildSection() {
           renderItem={(group, _idx, isActive) => (
             <div
               tabIndex={isActive ? 0 : -1}
-              className={`relative h-[325px] sm:h-[330px] overflow-hidden flex flex-col justify-between rounded-[24px] bg-[var(--surf)] border p-5 sm:p-6 transition-[border-color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
+              className={`relative h-[355px] sm:h-[360px] overflow-hidden flex flex-col justify-between rounded-[24px] bg-[var(--surf)] border p-5 sm:p-6 transition-[border-color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
                 ? "border-[var(--line-strong)] shadow-[0_26px_64px_rgba(17,19,24,0.14),0_2px_8px_rgba(17,19,24,0.06)] dark:shadow-[0_28px_72px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.08)]"
                 : "border-[var(--line)] shadow-[0_14px_34px_rgba(17,19,24,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.03)]"
                 }`}
@@ -217,7 +217,7 @@ export function WhatIBuildSection() {
                 {group.techs.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[11px] font-medium text-[var(--sec)]"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--surf-2)] border border-[var(--line)] text-[10.5px] font-medium text-[var(--sec)]"
                   >
                     <TechLogo
                       name={tech}
