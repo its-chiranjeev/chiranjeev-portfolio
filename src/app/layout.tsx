@@ -29,19 +29,31 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 const site = getSiteConfig();
-const siteUrl = (process.env.SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
+
+const siteUrl = (
+  process.env.SITE_URL?.trim() ||
+  "https://chiranjeevrastogi.vercel.app"
+).replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   title: {
     default: `${site.name} — Software Engineer & Full-Stack Developer`,
     template: `%s | ${site.name}`,
   },
+
   description:
     "Portfolio of Chiranjeev Rastogi — Software Engineer & Full-Stack Developer specializing in full-stack web applications, scalable backend architectures, and distributed systems with Next.js, Node.js, NestJS, and TypeScript.",
+
   applicationName: "Chiranjeev Rastogi Portfolio",
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
   metadataBase: new URL(siteUrl),
+
+  // Google Search Console ownership verification
+  verification: {
+    google: "3V7UkM2Scz2T6-POzUOLKLWWMDvlrpu0lsKpVnMfhS8",
+  },
+
   robots: {
     index: true,
     follow: true,
@@ -53,10 +65,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   openGraph: {
     type: "website",
     locale: "en_US",
-    ...(siteUrl ? { url: siteUrl } : {}),
+    url: siteUrl,
     siteName: `${site.name} Portfolio`,
     title: `${site.name} — Software Engineer`,
     description:
@@ -71,6 +84,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — Software Engineer`,
@@ -78,6 +92,7 @@ export const metadata: Metadata = {
       "Software Engineer building scalable backend systems, distributed architectures, and modern web applications with Node.js, NestJS, and TypeScript.",
     images: ["/images/og-image-v2.png"],
   },
+
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -126,19 +141,15 @@ const jsonLd = {
   "@type": "Person",
   name: site.name,
   jobTitle: site.title,
-  ...(siteUrl
-    ? {
-      url: siteUrl,
-      image: `${siteUrl}/images/og-image-v2.png`,
-    }
-    : {}),
+  url: siteUrl,
+  image: `${siteUrl}/images/og-image-v2.png`,
   sameAs: [
     site.socials.github,
     site.socials.linkedin,
     site.socials.x,
     site.socials.instagram,
     site.socials.leetcode,
-  ],
+  ].filter(Boolean),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Ghaziabad",
@@ -176,14 +187,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
+
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased transition-colors duration-200">
-        {/* Skip to Main Content Link for Keyboard and Screen Reader Accessibility */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--acc)] focus:text-[var(--acc-ink)] focus:text-xs focus:font-medium focus:rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--acc)]"
         >
           Skip to main content
         </a>
+
         <ThemeProvider>
           <IntroController>{children}</IntroController>
         </ThemeProvider>
