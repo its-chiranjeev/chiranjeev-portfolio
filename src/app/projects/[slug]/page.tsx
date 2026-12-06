@@ -8,7 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { getAdjacentProjects, getAllProjects, getProjectBySlug, isProjectPublished } from "@/lib/projects";
 import { getPublicImageDimensions } from "@/lib/image-dimensions";
-import { formatMetaDescription, SITE_URL } from "@/lib/seo";
+import {
+  buildOpenGraph,
+  DEFAULT_OG_IMAGE,
+  joinDescriptionSentences,
+  SITE_URL,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -35,11 +40,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `${SITE_URL}/projects/${project.slug}`;
-  const ogImageUrl = project.coverImage || project.thumbnail || "/images/og-image-v2.png";
+  const ogImageUrl = project.coverImage || project.thumbnail || DEFAULT_OG_IMAGE;
   const { width, height } = getPublicImageDimensions(ogImageUrl);
   const pageTitle = `${project.title} — Case Study`;
   const fullSocialTitle = `${pageTitle} | Chiranjeev Rastogi`;
-  const description = formatMetaDescription(`${project.tagline}. ${project.shortDescription}`);
+  const description = joinDescriptionSentences(
+    project.tagline,
+    project.shortDescription
+  );
 
   return {
     title: pageTitle,
@@ -47,20 +55,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: {
       canonical: canonicalUrl,
     },
-    openGraph: {
-      title: fullSocialTitle,
-      description,
+    openGraph: buildOpenGraph({
       type: "article",
       url: canonicalUrl,
-      images: [
-        {
-          url: ogImageUrl,
-          width,
-          height,
-          alt: project.coverImageAlt || `${project.title} Cover`,
-        },
-      ],
-    },
+      title: fullSocialTitle,
+      description,
+      image: {
+        url: ogImageUrl,
+        width,
+        height,
+        alt: project.coverImageAlt || `${project.title} Cover`,
+      },
+    }),
     twitter: {
       card: "summary_large_image",
       title: fullSocialTitle,

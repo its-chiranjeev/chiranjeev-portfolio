@@ -17,39 +17,37 @@ import {
   getSiteConfig,
 } from "@/lib/content";
 import { getFeaturedProjects } from "@/lib/projects";
-import { SITE_URL } from "@/lib/seo";
+import { buildOpenGraph, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const canonicalUrl = `${SITE_URL}/portfolio`;
+const socialTitle = "Full-Stack & Backend Engineering | Chiranjeev Rastogi";
+const pageDescription =
+  "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.";
 
 export const metadata: Metadata = {
   title: "Full-Stack & Backend Engineering",
-  description:
-    "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.",
+  description: pageDescription,
   alternates: {
     canonical: canonicalUrl,
   },
-  openGraph: {
-    title: "Full-Stack & Backend Engineering | Chiranjeev Rastogi",
-    description:
-      "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.",
+  openGraph: buildOpenGraph({
+    type: "website",
     url: canonicalUrl,
-    images: [
-      {
-        url: "/images/og-image-v2.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "Chiranjeev Rastogi — Full-Stack & Backend Engineering Portfolio",
-      },
-    ],
-  },
+    title: socialTitle,
+    description: pageDescription,
+    image: {
+      url: DEFAULT_OG_IMAGE,
+      width: 1200,
+      height: 630,
+      alt: "Chiranjeev Rastogi — Full-Stack & Backend Engineering Portfolio",
+    },
+  }),
   twitter: {
     card: "summary_large_image",
-    title: "Full-Stack & Backend Engineering | Chiranjeev Rastogi",
-    description:
-      "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.",
-    images: ["/images/og-image-v2.png"],
+    title: socialTitle,
+    description: pageDescription,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

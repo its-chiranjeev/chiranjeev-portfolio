@@ -4,7 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { IntroController } from "@/components/loader/IntroController";
 import { getSiteConfig } from "@/lib/content";
-import { SITE_URL } from "@/lib/seo";
+import { buildOpenGraph, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   description:
     "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
 
-  applicationName: "Chiranjeev Rastogi Portfolio",
+  applicationName: SITE_NAME,
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
   metadataBase: new URL(siteUrl),
@@ -67,24 +67,19 @@ export const metadata: Metadata = {
     },
   },
 
-  openGraph: {
+  openGraph: buildOpenGraph({
     type: "website",
-    locale: "en_US",
     url: siteUrl,
-    siteName: `${site.name} Portfolio`,
     title: `${site.name} — Full-Stack & Backend Engineer`,
     description:
       "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
-    images: [
-      {
-        url: "/images/og-image-v2.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: `${site.name} — Personal Brand Identity (CR Monogram)`,
-      },
-    ],
-  },
+    image: {
+      url: DEFAULT_OG_IMAGE,
+      width: 1200,
+      height: 630,
+      alt: `${site.name} — Personal Brand Identity (CR Monogram)`,
+    },
+  }),
 
   twitter: {
     card: "summary_large_image",

@@ -3,39 +3,37 @@ import { PortfolioFooter } from "@/components/layout/PortfolioFooter";
 import { ProjectsView } from "@/components/projects/ProjectsView";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { getAllProjects } from "@/lib/projects";
-import { SITE_URL } from "@/lib/seo";
+import { buildOpenGraph, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const canonicalUrl = `${SITE_URL}/projects`;
+const socialTitle = "Production Projects & Case Studies | Chiranjeev Rastogi";
+const pageDescription =
+  "Production full-stack projects and backend case studies by Chiranjeev Rastogi built with Next.js, NestJS, TypeScript, PostgreSQL, and Redis.";
 
 export const metadata: Metadata = {
   title: "Production Projects & Case Studies",
-  description:
-    "Production full-stack projects and backend case studies by Chiranjeev Rastogi built with Next.js, NestJS, TypeScript, PostgreSQL, and Redis.",
+  description: pageDescription,
   alternates: {
     canonical: canonicalUrl,
   },
-  openGraph: {
-    title: "Production Projects & Case Studies | Chiranjeev Rastogi",
-    description:
-      "Production full-stack projects and backend case studies by Chiranjeev Rastogi built with Next.js, NestJS, TypeScript, PostgreSQL, and Redis.",
+  openGraph: buildOpenGraph({
+    type: "website",
     url: canonicalUrl,
-    images: [
-      {
-        url: "/images/og-image-v2.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "Chiranjeev Rastogi — Production Projects & Case Studies",
-      },
-    ],
-  },
+    title: socialTitle,
+    description: pageDescription,
+    image: {
+      url: DEFAULT_OG_IMAGE,
+      width: 1200,
+      height: 630,
+      alt: "Chiranjeev Rastogi — Production Projects & Case Studies",
+    },
+  }),
   twitter: {
     card: "summary_large_image",
-    title: "Production Projects & Case Studies | Chiranjeev Rastogi",
-    description:
-      "Production full-stack projects and backend case studies by Chiranjeev Rastogi built with Next.js, NestJS, TypeScript, PostgreSQL, and Redis.",
-    images: ["/images/og-image-v2.png"],
+    title: socialTitle,
+    description: pageDescription,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

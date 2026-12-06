@@ -1,38 +1,36 @@
-import { SITE_URL } from "@/lib/seo";
+import { buildOpenGraph, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const canonicalUrl = `${SITE_URL}/`;
+const pageTitle = "Chiranjeev Rastogi — Full-Stack & Backend Engineer";
+const pageDescription =
+  "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Chiranjeev Rastogi — Full-Stack & Backend Engineer",
+    absolute: pageTitle,
   },
-  description:
-    "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
+  description: pageDescription,
   alternates: {
     canonical: canonicalUrl,
   },
-  openGraph: {
-    title: "Chiranjeev Rastogi — Full-Stack & Backend Engineer",
-    description:
-      "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
+  openGraph: buildOpenGraph({
+    type: "website",
     url: canonicalUrl,
-    images: [
-      {
-        url: "/images/og-image-v2.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "Chiranjeev Rastogi — Personal Brand Identity (CR Monogram)",
-      },
-    ],
-  },
+    title: pageTitle,
+    description: pageDescription,
+    image: {
+      url: DEFAULT_OG_IMAGE,
+      width: 1200,
+      height: 630,
+      alt: "Chiranjeev Rastogi — Personal Brand Identity (CR Monogram)",
+    },
+  }),
   twitter: {
     card: "summary_large_image",
-    title: "Chiranjeev Rastogi — Full-Stack & Backend Engineer",
-    description:
-      "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
-    images: ["/images/og-image-v2.png"],
+    title: pageTitle,
+    description: pageDescription,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
