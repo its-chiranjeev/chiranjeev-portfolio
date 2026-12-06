@@ -15,6 +15,7 @@ function MarqueeSequence({
     <div
       className="flex items-center shrink-0 gap-8 sm:gap-12 pr-8 sm:pr-12"
       aria-hidden={ariaHidden || undefined}
+      inert={ariaHidden || undefined}
     >
       {technologies.map((tech, index) => {
         const isAccent = index % 3 === 1;

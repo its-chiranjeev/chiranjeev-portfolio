@@ -237,6 +237,7 @@ export function FanCarousel<T>({
             <div
               key={`${virtualPos}-${getKey(item, itemIndex)}`}
               aria-hidden={!isActive}
+              inert={!isActive}
               onMouseEnter={() => {
                 if (!isOffscreen) setIsCardHovered(true);
               }}
