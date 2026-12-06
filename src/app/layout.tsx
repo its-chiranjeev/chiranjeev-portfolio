@@ -49,9 +49,12 @@ export const metadata: Metadata = {
   creator: site.name,
   metadataBase: new URL(siteUrl),
 
-  // Google Search Console ownership verification
+  // Search engine ownership verification (Google Search Console & Bing Webmaster Tools)
   verification: {
     google: "3V7UkM2Scz2T6-POzUOLKLWWMDvlrpu0lsKpVnMfhS8",
+    other: {
+      "msvalidate.01": "BF7AC4554014943865CD888064E66C65",
+    },
   },
 
   robots: {
