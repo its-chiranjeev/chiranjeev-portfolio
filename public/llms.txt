@@ -7,7 +7,7 @@
 - All Projects: /projects
 - Poojawala (1Pooja) Case Study: /projects/poojawala
 - HiChandra Case Study: /projects/hichandra
-- NestJS URL Shortener Case Study: /projects/nestjs-url-shortener
+- Nimbus Weather Case Study: /projects/nimbus-weather
 - Resume: /resume/Chiranjeev_Rastogi_Resume.pdf
 
 ## Contact & Links

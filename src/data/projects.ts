@@ -457,171 +457,196 @@ export const projectsData: ProjectCaseStudy[] = [
     ],
   },
   {
-    slug: "nestjs-url-shortener",
-    title: "NestJS URL Shortener",
-    tagline: "Production-Oriented REST API for High-Integrity Short URL Management",
+    slug: "nimbus-weather",
+    title: "Nimbus Weather",
+    tagline:
+      "Location-first weather intelligence with interactive precipitation radar and strict data integrity.",
     shortDescription:
-      "A modular, test-covered URL shortening API built with NestJS, TypeScript, PostgreSQL, and TypeORM, featuring custom aliases, expiration rules, rate limiting, and Swagger documentation.",
+      "A responsive Next.js 16 weather engineering project featuring explicit user-initiated geolocation, OpenStreetMap reverse geocoding, nullable metric normalization, versioned weather caching, and MapLibre GL precipitation radar.",
     category: "Independent Development",
-    role: "Creator & Maintainer",
+    role: "Creator & Full-Stack Engineer",
     duration: "2026",
     featured: false,
     published: true,
     order: 3,
-    domainLabel: "Backend API",
-    githubUrl: "https://github.com/its-chiranjeev/nestjs-url-shortener",
-    thumbnail: "/images/projects/nestjs-url-shortener-cover.webp",
-    coverImage: "/images/projects/nestjs-url-shortener-cover.webp",
+    domainLabel: "Weather & Mapping",
+    githubUrl: "https://github.com/its-chiranjeev/nimbus-weather",
+    thumbnail: "/images/projects/nimbus-weather/nimbus-weather-cover.webp",
+    coverImage: "/images/projects/nimbus-weather/nimbus-weather-cover.webp",
     coverImageAlt:
-      "Dark dashboard-style cover for a NestJS URL shortener: a long link transforming into a short link, with a QR code and click analytics charts.",
+      "Nimbus Weather showcase displaying mobile Today conditions, Locations manager with reverse-geocoded device location, and interactive MapLibre precipitation radar.",
     techStack: [
-      { name: "NestJS", category: "Backend" },
-      { name: "TypeScript", category: "Backend" },
-      { name: "Node.js", category: "Backend" },
-      { name: "PostgreSQL (Neon)", category: "Database" },
-      { name: "TypeORM", category: "Database" },
-      { name: "class-validator", category: "Testing" },
-      { name: "class-transformer", category: "Testing" },
-      { name: "Joi", category: "Testing" },
-      { name: "Helmet", category: "Security" },
-      { name: "@nestjs/throttler", category: "Security" },
-      { name: "Swagger / OpenAPI", category: "Tools" },
-      { name: "Jest & Supertest", category: "Testing" },
+      { name: "Next.js 16", category: "Frontend" },
+      { name: "React", category: "Frontend" },
+      { name: "TypeScript", category: "Frontend" },
+      { name: "Tailwind CSS v4", category: "Frontend" },
+      { name: "React Query", category: "Frontend" },
+      { name: "MapLibre GL", category: "Frontend" },
+      { name: "Framer Motion", category: "Frontend" },
+      { name: "Open-Meteo", category: "Cloud" },
+      { name: "OpenStreetMap Nominatim", category: "Cloud" },
+      { name: "RainViewer", category: "Cloud" },
     ],
     sections: [
       {
-        id: "shortener-overview",
+        id: "nimbus-overview",
         sectionNumber: "01",
-        title: "Project Scope & Design Objectives",
+        title: "Project Overview & Engineering Goals",
         type: "overview",
         problemStatement:
-          "Public URL shortening requires high data integrity, collision-resistant code generation, strict redirection validation, defensive rate limiting against automated abuse, and verifiable database migrations.",
+          "Many demo weather apps ship with hardcoded default cities, fabricate zero values when observations are missing, lack reverse geocoding for GPS coordinates, and leak stale responses during rapid location switching.",
         objectives: [
-          "Generate collision-resistant short codes and support optional human-readable custom aliases.",
-          "Execute HTTP 302 redirects with click count incrementation and last-accessed timestamp tracking.",
-          "Enforce URL expiration policies returning HTTP 410 Gone for elapsed links.",
-          "Implement unit testing with Jest and end-to-end HTTP endpoint testing with Supertest.",
+          "Deliver current conditions, hourly forecasts, multi-day outlooks, air-quality classification (US & European AQI), and interactive RainViewer precipitation radar.",
+          "Eliminate hardcoded launch cities via an intentional location onboarding flow and explicit, user-initiated Browser Geolocation.",
+          "Preserve nullable weather metrics (UV index, visibility, sunrise/sunset, AQI) so unavailable observations render honestly rather than as fabricated zeros.",
+          "Separate current device location, active weather location, saved locations, recent searches, and preferred default location using normalized 4-decimal coordinate IDs.",
         ],
       },
       {
-        id: "shortener-architecture",
+        id: "nimbus-architecture",
         sectionNumber: "02",
-        title: "Application Architecture & Request Lifecycle",
+        title: "Location-First Architecture & API Layer",
         type: "architecture",
         summary:
-          "The API implements NestJS's modular Controller-Service-Repository architecture, validating inputs via DTO pipes, persisting state to PostgreSQL via TypeORM migrations, and protecting routes with throttler guards.",
+          "Nimbus pairs Next.js 16 App Router API proxy routes (/api/weather, /api/geocode, /api/reverse-geocode, /api/radar) with React Query caching, AbortSignal cancellation, and versioned localStorage persistence (nimbus.state.v2 and nimbus.weather.cache.v2.*).",
         components: [
           {
-            name: "UrlsController",
-            role: "Exposes REST endpoints for creation, listing with pagination, status updates, deletion, and redirection.",
-            portOrLayer: "Presentation Layer",
+            name: "useNimbusStore & Cache Layer",
+            role: "Separates currentDeviceLocation, activeLocation, savedLocations, recentSearches, and defaultLocationId with strict coordinate and schema validation.",
+            portOrLayer: "Client State & Storage",
           },
           {
-            name: "UrlsService",
-            role: "Coordinates short-code uniqueness checking, collision retry logic, click metrics, and expiration evaluation.",
-            portOrLayer: "Domain Layer",
+            name: "Next.js Route Handlers (/api/*)",
+            role: "Normalizes Open-Meteo weather/AQI, OpenStreetMap Nominatim geocode/reverse-geocode, and RainViewer radar frame feeds with provider attribution.",
+            portOrLayer: "API Integration Layer",
           },
           {
-            name: "Neon PostgreSQL & TypeORM",
-            role: "Relational persistence with versioned migrations, soft-delete columns, and indexed lookup fields.",
-            portOrLayer: "Persistence Layer",
+            name: "MapLibre GL + RainViewer Radar",
+            role: "Renders interactive tile maps with custom Next.js 16 Turbopack worker configuration (/maplibre-gl-worker.mjs) and 12-frame precipitation playback.",
+            portOrLayer: "WebGL Visualization",
           },
         ],
         flowSteps: [
           {
             step: "01",
-            title: "Create Short URL",
-            description: "Client submits POST /api/urls; DTO validation checks URL format and custom alias availability before generating a code.",
+            title: "Explicit Location Onboarding",
+            description:
+              "First-time visitors start with zero hardcoded cities and choose either manual Nominatim search or user-initiated browser geolocation.",
           },
           {
             step: "02",
-            title: "Resolve & Redirect",
-            description: "GET /:shortCode queries active records; if valid, increments click count and responds with HTTP 302 Found.",
+            title: "Coordinate Normalization & Reverse Geocode",
+            description:
+              "Coordinates are bounds-checked via isValidCoordinates(), mapped to 4-decimal location IDs, and resolved to locality labels via /api/reverse-geocode.",
           },
           {
             step: "03",
-            title: "Expiration Guard",
-            description: "If current timestamp exceeds expiresAt, service halts redirection and returns HTTP 410 Gone.",
+            title: "Versioned Cache & Abort-Safe Fetch",
+            description:
+              "React Query propagates AbortSignal to prevent stale location races while validateCachedWeatherEntry() rejects mismatched or corrupted offline caches.",
           },
         ],
       },
       {
-        id: "shortener-features",
+        id: "nimbus-features",
         sectionNumber: "03",
-        title: "Verified Functional Capabilities",
+        title: "Core Capabilities & Geolocation Resilience",
         type: "key-features",
         features: [
           {
-            title: "Custom Alias & Short Code Engine",
-            description: "Generates collision-resistant alphanumeric identifiers or binds custom user-defined vanity aliases with conflict validation.",
+            title: "Privacy-Conscious Geolocation Flow",
+            description:
+              "Requests browser coordinates only on explicit user action and handles permission-denied, position-unavailable, timeout, and unsupported-browser states cleanly.",
           },
           {
-            title: "HTTP 302 Redirection & Access Tracking",
-            description: "Issues standards-compliant 302 Found headers while synchronously recording total clicks and last-accessed timestamps.",
+            title: "OpenStreetMap Nominatim Integration",
+            description:
+              "Provides keyboard-accessible location search and locality-first reverse geocoding without exposing street-level addresses.",
           },
           {
-            title: "Configurable Expiration & Soft Deletion",
-            description: "Supports optional ISO date expiration and non-destructive soft-deletion via TypeORM deleteDate columns.",
+            title: "Strict Nullable Weather Normalization",
+            description:
+              "Throws if mandatory current conditions are missing while preserving null for optional UV, visibility, sunrise/sunset, and AQI fields.",
           },
           {
-            title: "Defensive API Security",
-            description: "Protects public redirection and creation endpoints using @nestjs/throttler rate limits, CORS policies, and Helmet headers.",
+            title: "Versioned Offline Weather Cache",
+            description:
+              "Stores bundles under nimbus.weather.cache.v2.* and validates schemaVersion, lat/lon match, and JSON integrity before hydrating offline.",
           },
           {
-            title: "TypeORM Database Migrations",
-            description: "Maintains reproducible schema changes through checked-in TypeScript migrations rather than automated schema synchronization.",
+            title: "Interactive Precipitation Radar",
+            description:
+              "Fetches RainViewer radar hosts, filters invalid frames, caps playback at 12 past frames, and respects reduced-motion preferences.",
           },
           {
-            title: "Interactive OpenAPI Sandbox",
-            description: "Provides full Swagger UI documentation at /api/docs detailing request schemas, validation rules, and status codes.",
+            title: "Light & Dark Atmospheric Themes",
+            description:
+              "Supports system, light, and dark themes with responsive layouts across Today, Forecast, Locations, and Radar views.",
           },
         ],
       },
       {
-        id: "shortener-code",
+        id: "nimbus-challenges",
         sectionNumber: "04",
-        title: "Clean API Implementation Example",
+        title: "Engineering Challenges & Decisions",
+        type: "challenges-solutions",
+        items: [
+          {
+            challenge: "MapLibre GL Web Worker Resolution in Next.js 16 Turbopack",
+            solution:
+              "Configured maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs') during one-time map initialization so WebGL tile workers load reliably in Turbopack builds.",
+            context: "src/components/radar/RadarView.tsx",
+          },
+          {
+            challenge: "Stale Cache & Race Conditions on Rapid Location Switching",
+            solution:
+              "Propagated AbortSignal through React Query fetchers and enforced locationId + coordinate equality checks inside validateCachedWeatherEntry().",
+            context: "src/lib/weather/cache.ts & useWeatherQueries.ts",
+          },
+          {
+            challenge: "Misleading Zero Values When Provider Metrics Are Missing",
+            solution:
+              "Modeled optional metrics as nullable types in normalizeWeatherBundle() and rendered explicit unavailable states in the UI instead of 0 fallbacks.",
+            context: "src/lib/weather/open-meteo.ts",
+          },
+        ],
+      },
+      {
+        id: "nimbus-code",
+        sectionNumber: "05",
+        title: "Schema-Validated Location & Cache Integrity",
         type: "code-example",
-        filename: "src/urls/urls.controller.ts",
+        filename: "src/lib/weather/cache.ts",
         language: "typescript",
-        code: `@Controller()
-export class UrlsController {
-  constructor(private readonly urlsService: UrlsService) {}
-
-  @Post('api/urls')
-  @ApiOperation({ summary: 'Create a shortened URL' })
-  @ApiResponse({ status: 201, description: 'Short URL created successfully' })
-  @ApiResponse({ status: 409, description: 'Short code or alias already in use' })
-  async create(@Body() createUrlDto: CreateUrlDto) {
-    return this.urlsService.create(createUrlDto);
-  }
-
-  @Get(':shortCode')
-  @ApiOperation({ summary: 'Redirect short URL to original destination' })
-  @ApiResponse({ status: 302, description: 'Redirect to original URL' })
-  @ApiResponse({ status: 404, description: 'Short URL not found' })
-  @ApiResponse({ status: 410, description: 'Short URL has expired' })
-  async redirect(@Param('shortCode') shortCode: string, @Res() res: Response) {
-    const originalUrl = await this.urlsService.resolveAndTrack(shortCode);
-    return res.redirect(HttpStatus.FOUND, originalUrl);
-  }
+        code: `export function isValidSavedLocation(loc: unknown): loc is SavedLocation {
+  if (!loc || typeof loc !== "object") return false;
+  const candidate = loc as Partial<SavedLocation>;
+  return (
+    typeof candidate.id === "string" &&
+    candidate.id.length > 0 &&
+    typeof candidate.name === "string" &&
+    candidate.name.length > 0 &&
+    typeof candidate.lat === "number" &&
+    typeof candidate.lon === "number" &&
+    isValidCoordinates(candidate.lat, candidate.lon)
+  );
 }`,
         explanation:
-          "Demonstrates NestJS dependency injection, DTO request validation, OpenAPI metadata decorators, and native HTTP response handling.",
+          "Guards persisted state hydration against malformed JSON or out-of-range coordinates so corrupted storage entries are rejected safely without breaking the app.",
       },
       {
-        id: "shortener-results",
-        sectionNumber: "05",
-        title: "Testing & Code Quality Verification",
+        id: "nimbus-results",
+        sectionNumber: "06",
+        title: "Verification & Honest Limitations",
         type: "results",
         bulletPoints: [
-          "Unit testing with Jest and end-to-end HTTP endpoint testing with Supertest.",
-          "Zero schema discrepancies verified against PostgreSQL using explicit TypeORM migration commands.",
-          "Defensive validation ensuring only valid HTTP/HTTPS targets can be shortened.",
+          "11/11 unit tests passing in tests/weather.test.ts (verifying empty first-visit state, corrupted JSON rejection, cache location validation, coordinate bounds, nullable metric normalization, US/European AQI distinction, reverse-geocode fallbacks, and 12-frame radar normalization).",
+          "Built on Next.js 16.5.0, React 19.3.1, TypeScript, Tailwind CSS v4, @tanstack/react-query 5.108.5, maplibre-gl 6.21.0, and framer-motion 15.0.1.",
+          "Honest limitations: Nominatim public-service rate limits apply; remote or ocean coordinates may not resolve locality names; weather/radar availability depends on Open-Meteo and RainViewer; geolocation requires explicit browser permission; interactive radar requires WebGL support.",
         ],
         takeaways: [
-          "Pairing class-validator with Joi startup checks prevents malformed inputs from ever touching the database layer.",
-          "Decoupling short-code generation from redirection lookup makes caching layers straightforward to introduce in the future.",
+          "Treating missing weather observations as explicit nulls rather than zero fallbacks preserves user trust.",
+          "Versioned storage keys and strict coordinate validation prevent silent cache poisoning across deployments.",
         ],
       },
     ],

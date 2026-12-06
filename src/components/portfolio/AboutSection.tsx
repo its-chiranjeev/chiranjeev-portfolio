@@ -48,9 +48,10 @@ export function AboutSection({
               and automated PDF tax invoices.
             </p>
             <p>
-              Alongside that, I maintain independent, test-covered backends such
-              as an open-source NestJS URL Shortener, with schema migrations,
-              Jest and Supertest suites and OpenAPI documentation.
+              Alongside that, I build independent, engineering-focused web
+              applications such as Nimbus Weather, combining Next.js 16, React
+              Query, MapLibre GL radar rendering, and strict data-integrity
+              guards.
             </p>
           </div>
 

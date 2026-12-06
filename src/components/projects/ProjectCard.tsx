@@ -20,8 +20,8 @@ const PROJECT_ACCENT_GLOW: Record<string, string> = {
     "radial-gradient(600px circle at 20% 0%, rgba(217,119,6,0.12), transparent 60%)",
   hichandra:
     "radial-gradient(600px circle at 20% 0%, rgba(16,185,129,0.12), transparent 60%)",
-  "nestjs-url-shortener":
-    "radial-gradient(600px circle at 20% 0%, rgba(99,102,241,0.14), transparent 60%)",
+  "nimbus-weather":
+    "radial-gradient(600px circle at 20% 0%, rgba(124,58,237,0.16), transparent 60%)",
 };
 
 export function ProjectCard({
