@@ -370,6 +370,41 @@ export function TechLogo({ name, className = "w-5 h-5" }: TechLogoProps) {
     );
   }
 
+  if (key.includes("react query")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" strokeDasharray="3.5 2.5" />
+        <path d="M12 7.5v4.5l3 2" />
+      </svg>
+    );
+  }
+
+  if (key.includes("maplibre") || key.includes("nominatim")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+        <path d="M12 21s6-5.3 6-10.5a6 6 0 1 0-12 0C6 15.7 12 21 12 21Z" />
+        <circle cx="12" cy="10.5" r="2" />
+      </svg>
+    );
+  }
+
+  if (key.includes("open-meteo") || key.includes("rainviewer")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+        <path d="M7.5 16.5h9.2a3.8 3.8 0 0 0 .4-7.58A5 5 0 0 0 7.4 7.7 4 4 0 0 0 7.5 16.5Z" />
+        <path d="M9.5 19.5v1.5M12.5 19.5v1.5M15.5 19.5v1.5" />
+      </svg>
+    );
+  }
+
+  if (key.includes("framer")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+        <path d="M6 4h12v6H12L6 4ZM6 10h6l6 6H6v-6ZM6 16h6v4l-6-4Z" />
+      </svg>
+    );
+  }
+
   // Fallback for CS fundamentals (OOP, DSA, System Design)
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">

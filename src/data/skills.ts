@@ -90,7 +90,7 @@ export const skillsData: SkillCategory[] = [
         name: "Node.js",
         level: "Core",
         evidenceTier: "production",
-        evidenceSummary: "Core server runtime powering Poojawala, HiChandra, and the NestJS URL Shortener.",
+        evidenceSummary: "Core server runtime powering Poojawala and HiChandra production APIs.",
       },
       {
         name: "NestJS",
@@ -281,7 +281,7 @@ export const skillsData: SkillCategory[] = [
         name: "Jest",
         level: "Proficient",
         evidenceTier: "production",
-        evidenceSummary: "Automated unit testing with isolated service mocks and execution assertions in the URL Shortener.",
+        evidenceSummary: "Automated unit testing with isolated service mocks and execution assertions.",
       },
       {
         name: "Supertest",
@@ -299,7 +299,7 @@ export const skillsData: SkillCategory[] = [
         name: "Swagger / OpenAPI",
         level: "Core",
         evidenceTier: "production",
-        evidenceSummary: "Automated interactive contract documentation with request/response schemas in the URL Shortener.",
+        evidenceSummary: "Automated interactive contract documentation with request/response schemas.",
       },
       {
         name: "Postman",
