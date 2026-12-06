@@ -192,9 +192,18 @@ export function WhatIBuildSection() {
                   </span>
                 </div>
 
-                <h3 className="text-[18px] sm:text-[19px] font-bold tracking-[-0.015em] text-[var(--text)] m-0 mb-1.5 leading-snug">
-                  {group.title}
-                </h3>
+                {isActive ? (
+                  <h3 className="text-[18px] sm:text-[19px] font-bold tracking-[-0.015em] text-[var(--text)] m-0 mb-1.5 leading-snug">
+                    {group.title}
+                  </h3>
+                ) : (
+                  <p
+                    aria-hidden="true"
+                    className="text-[18px] sm:text-[19px] font-bold tracking-[-0.015em] text-[var(--text)] m-0 mb-1.5 leading-snug"
+                  >
+                    {group.title}
+                  </p>
+                )}
                 <p className="text-[12.5px] sm:text-[13px] text-[var(--sec)] leading-[1.45] m-0">
                   {group.summary}
                 </p>

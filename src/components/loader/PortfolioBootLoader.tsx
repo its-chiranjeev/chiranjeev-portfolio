@@ -277,7 +277,7 @@ export function PortfolioBootLoader({
             ref={scene1Ref}
             className="absolute inset-0 flex items-center justify-center"
           >
-            <h1
+            <p
               className="font-script text-white text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] font-normal leading-none tracking-wide"
               style={{
                 textShadow:
@@ -285,7 +285,7 @@ export function PortfolioBootLoader({
               }}
             >
               Hello.
-            </h1>
+            </p>
           </div>
 
           {/* Scene 02: नमस्ते। (Devanagari Typography) */}
@@ -293,7 +293,7 @@ export function PortfolioBootLoader({
             ref={scene2Ref}
             className="absolute inset-0 flex items-center justify-center"
           >
-            <h1
+            <p
               className="font-devanagari text-white text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-medium leading-none tracking-normal"
               style={{
                 textShadow:
@@ -301,7 +301,7 @@ export function PortfolioBootLoader({
               }}
             >
               नमस्ते।
-            </h1>
+            </p>
           </div>
 
           {/* Scene 03: I'm Chiranjeev. + SOFTWARE ENGINEER (Editorial Typography) */}
@@ -309,7 +309,7 @@ export function PortfolioBootLoader({
             ref={scene3Ref}
             className="absolute inset-0 flex flex-col items-center justify-center"
           >
-            <h1
+            <p
               className="font-sans text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-tight"
               style={{
                 textShadow:
@@ -317,7 +317,7 @@ export function PortfolioBootLoader({
               }}
             >
               I&apos;m Chiranjeev.
-            </h1>
+            </p>
             <p
               ref={scene3SubRef}
               className="text-[11px] sm:text-xs md:text-sm text-zinc-400 uppercase tracking-[0.3em] sm:tracking-[0.35em] mt-3 sm:mt-4 font-normal"

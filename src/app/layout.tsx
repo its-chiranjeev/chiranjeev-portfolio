@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { IntroController } from "@/components/loader/IntroController";
 import { getSiteConfig } from "@/lib/content";
+import { SITE_URL } from "@/lib/seo";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -30,19 +31,16 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 
 const site = getSiteConfig();
 
-const siteUrl = (
-  process.env.SITE_URL?.trim() ||
-  "https://chiranjeevrastogi.vercel.app"
-).replace(/\/+$/, "");
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — Software Engineer & Full-Stack Developer`,
+    default: `${site.name} — Full-Stack & Backend Engineer`,
     template: `%s | ${site.name}`,
   },
 
   description:
-    "Portfolio of Chiranjeev Rastogi — Software Engineer & Full-Stack Developer specializing in full-stack web applications, scalable backend architectures, and distributed systems with Next.js, Node.js, NestJS, and TypeScript.",
+    "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
 
   applicationName: "Chiranjeev Rastogi Portfolio",
   authors: [{ name: site.name, url: siteUrl }],
@@ -74,9 +72,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: `${site.name} Portfolio`,
-    title: `${site.name} — Software Engineer`,
+    title: `${site.name} — Full-Stack & Backend Engineer`,
     description:
-      "Software Engineer building scalable backend systems, distributed architectures, and modern web applications with Node.js, NestJS, and TypeScript.",
+      "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
     images: [
       {
         url: "/images/og-image-v2.png",
@@ -90,9 +88,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Software Engineer`,
+    title: `${site.name} — Full-Stack & Backend Engineer`,
     description:
-      "Software Engineer building scalable backend systems, distributed architectures, and modern web applications with Node.js, NestJS, and TypeScript.",
+      "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
     images: ["/images/og-image-v2.png"],
   },
 
@@ -141,33 +139,66 @@ const introInitScript = `(function() {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.title,
-  url: siteUrl,
-  image: `${siteUrl}/images/og-image-v2.png`,
-  sameAs: [
-    site.socials.github,
-    site.socials.linkedin,
-    site.socials.x,
-    site.socials.instagram,
-    site.socials.leetcode,
-  ].filter(Boolean),
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Ghaziabad",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "India",
-  },
-  knowsAbout: [
-    "Node.js",
-    "NestJS",
-    "TypeScript",
-    "PostgreSQL",
-    "TypeORM",
-    "REST APIs",
-    "Microservices",
-    "System Architecture",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: site.name,
+      jobTitle: "Full-Stack & Backend Software Engineer",
+      url: siteUrl,
+      image: `${siteUrl}/images/og-image-v2.png`,
+      sameAs: [
+        site.socials.github,
+        site.socials.linkedin,
+        site.socials.x,
+        site.socials.instagram,
+        site.socials.leetcode,
+      ].filter(Boolean),
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Ghaziabad",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "India",
+      },
+      alumniOf: [
+        {
+          "@type": "EducationalOrganization",
+          name: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "Chaudhary Charan Singh University (CCSU)",
+        },
+      ],
+      worksFor: {
+        "@type": "Organization",
+        name: "Digixito Media Pvt. Ltd.",
+      },
+      knowsAbout: [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "Next.js",
+        "React",
+        "PostgreSQL",
+        "Redis",
+        "TypeORM",
+        "REST APIs",
+        "Socket.IO",
+        "Docker",
+        "Microservices",
+        "System Architecture",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: `${site.name} Portfolio`,
+      url: siteUrl,
+      author: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
   ],
 };
 

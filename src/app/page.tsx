@@ -1,41 +1,39 @@
+import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
-const siteUrl = (process.env.SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
-const canonicalUrl = `${siteUrl}/`;
+const canonicalUrl = `${SITE_URL}/`;
 
 export const metadata: Metadata = {
-  title: "Chiranjeev Rastogi | Software Engineer & Full-Stack Developer",
+  title: {
+    absolute: "Chiranjeev Rastogi — Full-Stack & Backend Engineer",
+  },
   description:
-    "Portfolio and engineering showcase of Chiranjeev Rastogi — Software Engineer & Full-Stack Developer specializing in modern Next.js frontends, resilient NestJS backends, PostgreSQL, and distributed systems.",
-  ...(canonicalUrl
-    ? {
-        alternates: {
-          canonical: canonicalUrl,
-        },
-        openGraph: {
-          title: "Chiranjeev Rastogi | Software Engineer & Full-Stack Developer",
-          description:
-            "Portfolio and engineering showcase of Chiranjeev Rastogi — Software Engineer & Full-Stack Developer specializing in modern Next.js frontends, resilient NestJS backends, PostgreSQL, and distributed systems.",
-          url: canonicalUrl,
-          images: [
-            {
-              url: "/images/og-image-v2.png",
-              width: 1200,
-              height: 630,
-              type: "image/png",
-              alt: "Chiranjeev Rastogi — Personal Brand Identity (CR Monogram)",
-            },
-          ],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: "Chiranjeev Rastogi | Software Engineer & Full-Stack Developer",
-          description:
-            "Portfolio and engineering showcase of Chiranjeev Rastogi — Software Engineer & Full-Stack Developer specializing in modern Next.js frontends, resilient NestJS backends, PostgreSQL, and distributed systems.",
-          images: ["/images/og-image-v2.png"],
-        },
-      }
-    : {}),
+    "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
+  alternates: {
+    canonical: canonicalUrl,
+  },
+  openGraph: {
+    title: "Chiranjeev Rastogi — Full-Stack & Backend Engineer",
+    description:
+      "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
+    url: canonicalUrl,
+    images: [
+      {
+        url: "/images/og-image-v2.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Chiranjeev Rastogi — Personal Brand Identity (CR Monogram)",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Chiranjeev Rastogi — Full-Stack & Backend Engineer",
+    description:
+      "Full-stack & backend engineer in Ghaziabad building scalable Node.js, NestJS, TypeScript, Next.js, and PostgreSQL systems and real-time APIs.",
+    images: ["/images/og-image-v2.png"],
+  },
 };
 
 export default function RootPage() {

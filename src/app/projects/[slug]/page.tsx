@@ -7,6 +7,8 @@ import { ProjectSectionRenderer } from "@/components/projects/ProjectSectionRend
 import { Container } from "@/components/ui/Container";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { getAdjacentProjects, getAllProjects, getProjectBySlug, isProjectPublished } from "@/lib/projects";
+import { getPublicImageDimensions } from "@/lib/image-dimensions";
+import { formatMetaDescription, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -27,43 +29,43 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!project || !isProjectPublished(project)) {
     return {
-      title: "Project Not Found | Chiranjeev Rastogi",
+      title: "Project Not Found",
       description: "The requested project case study could not be found.",
     };
   }
 
-  const siteUrl = (process.env.SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
-  const canonicalUrl = `${siteUrl}/projects/${project.slug}`;
+  const canonicalUrl = `${SITE_URL}/projects/${project.slug}`;
+  const ogImageUrl = project.coverImage || project.thumbnail || "/images/og-image-v2.png";
+  const { width, height } = getPublicImageDimensions(ogImageUrl);
+  const pageTitle = `${project.title} — Case Study`;
+  const fullSocialTitle = `${pageTitle} | Chiranjeev Rastogi`;
+  const description = formatMetaDescription(`${project.tagline}. ${project.shortDescription}`);
 
   return {
-    title: `${project.title} — Technical Case Study | Chiranjeev Rastogi`,
-    description: `${project.tagline}. ${project.shortDescription}`,
-    ...(canonicalUrl
-      ? {
-          alternates: {
-            canonical: canonicalUrl,
-          },
-        }
-      : {}),
+    title: pageTitle,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: `${project.title} — Technical Case Study | Chiranjeev Rastogi`,
-      description: project.shortDescription,
+      title: fullSocialTitle,
+      description,
       type: "article",
-      ...(canonicalUrl ? { url: canonicalUrl } : {}),
+      url: canonicalUrl,
       images: [
         {
-          url: project.coverImage || project.thumbnail || "/images/og-image-v2.png",
-          width: 2560,
-          height: 1440,
+          url: ogImageUrl,
+          width,
+          height,
           alt: project.coverImageAlt || `${project.title} Cover`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — Technical Case Study | Chiranjeev Rastogi`,
-      description: project.shortDescription,
-      images: [project.coverImage || project.thumbnail || "/images/og-image-v2.png"],
+      title: fullSocialTitle,
+      description,
+      images: [ogImageUrl],
     },
   };
 }

@@ -17,42 +17,38 @@ import {
   getSiteConfig,
 } from "@/lib/content";
 import { getFeaturedProjects } from "@/lib/projects";
+import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
-const siteUrl = (process.env.SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
-const canonicalUrl = `${siteUrl}/portfolio`;
+const canonicalUrl = `${SITE_URL}/portfolio`;
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Full-Stack & Backend Engineering",
   description:
-    "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
-  ...(canonicalUrl
-    ? {
-      alternates: {
-        canonical: canonicalUrl,
+    "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.",
+  alternates: {
+    canonical: canonicalUrl,
+  },
+  openGraph: {
+    title: "Full-Stack & Backend Engineering | Chiranjeev Rastogi",
+    description:
+      "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.",
+    url: canonicalUrl,
+    images: [
+      {
+        url: "/images/og-image-v2.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Chiranjeev Rastogi — Full-Stack & Backend Engineering Portfolio",
       },
-      openGraph: {
-        title: "Portfolio | Chiranjeev Rastogi",
-        description:
-          "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
-        url: canonicalUrl,
-        images: [
-          {
-            url: "/images/og-image-v2.png",
-            width: 1200,
-            height: 630,
-            type: "image/png",
-            alt: "Chiranjeev Rastogi — Portfolio",
-          },
-        ],
-      },
-    }
-    : {}),
+    ],
+  },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio | Chiranjeev Rastogi",
+    title: "Full-Stack & Backend Engineering | Chiranjeev Rastogi",
     description:
-      "Explore the engineering portfolio of Chiranjeev Rastogi: Full-stack web applications, NestJS and PostgreSQL case studies, technical skills taxonomy, internship experience, and education.",
+      "Explore Chiranjeev Rastogi's engineering portfolio: NestJS & PostgreSQL case studies, Next.js applications, technical skills, and experience.",
     images: ["/images/og-image-v2.png"],
   },
 };
@@ -92,8 +88,23 @@ export default function PortfolioPage() {
     (p) => p.category === "Professional Experience"
   ).length;
 
+  const profilePageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${canonicalUrl}#profilepage`,
+    url: canonicalUrl,
+    name: "Full-Stack & Backend Engineering | Chiranjeev Rastogi",
+    mainEntity: {
+      "@id": `${SITE_URL}/#person`,
+    },
+  };
+
   return (
     <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+      />
       <CursorGlow />
       <PortfolioNavbar />
       <main id="main-content" className="flex-1 relative z-10">
