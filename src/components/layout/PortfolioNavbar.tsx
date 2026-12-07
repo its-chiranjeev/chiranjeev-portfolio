@@ -253,7 +253,7 @@ export function PortfolioNavbar() {
         <CRMonogramSvg size={30} />
       </Link>
 
-      {/* Desktop Centered Floating Glass Pill Navbar (>= 1024px, Reference B Screenshot) */}
+      {/* Desktop Centered Floating Glass Pill Navbar (>= 1024px) */}
       <nav
         aria-label="Primary Navigation"
         className="hidden lg:flex fixed top-[calc(1rem+env(safe-area-inset-top,0px))] sm:top-[calc(1.25rem+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 z-50 items-center gap-2 xl:gap-4 px-3 xl:px-4 py-1.5 rounded-full bg-[var(--surf)]/85 backdrop-blur-md border border-[var(--line)] shadow-[0_8px_28px_rgba(0,0,0,0.16)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] max-w-[calc(100vw-136px)]"

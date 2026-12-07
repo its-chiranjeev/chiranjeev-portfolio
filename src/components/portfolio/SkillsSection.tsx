@@ -101,10 +101,7 @@ export function SkillsSection() {
     >
       <Container size="reference">
         <div data-reveal="" data-reveal-dir="left">
-          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
-            Stack
-          </span>
-          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
+          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-0 mb-[14px] text-[var(--text)]">
             The tools I <em className="not-italic text-gradient-accent">work with.</em>
           </h2>
           <p className="text-[var(--sec)] max-w-[640px] mb-[40px] mt-0 leading-[1.6]">

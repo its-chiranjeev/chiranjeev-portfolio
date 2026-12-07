@@ -89,12 +89,9 @@ export function ContactSection({ site }: ContactSectionProps) {
       className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
-        {/* Eyebrow, Heading & Lead */}
+        {/* Heading & Lead */}
         <div data-reveal="" data-reveal-dir="left" className="mb-8 min-[901px]:mb-10">
-          <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
-            Contact
-          </span>
-          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
+          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-0 mb-[14px] text-[var(--text)]">
             Let&rsquo;s build{" "}
             <em className="not-italic text-gradient-accent">together.</em>
           </h2>

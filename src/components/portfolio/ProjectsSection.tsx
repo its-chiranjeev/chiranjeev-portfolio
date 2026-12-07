@@ -17,21 +17,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       <Container size="reference">
         {/* Centered Header Matching Reference Showcase */}
         <div data-reveal="" data-reveal-dir="left" className="text-center max-w-2xl mx-auto mb-10 min-[901px]:mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <span
-              aria-hidden="true"
-              className="hidden sm:block h-px w-20 bg-gradient-to-r from-transparent to-[var(--line-strong)]"
-            />
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--line)] bg-[var(--surf)] text-xs font-medium text-[var(--text)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--acc)]" aria-hidden="true" />
-              <span>Featured Projects</span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden sm:block h-px w-20 bg-gradient-to-l from-transparent to-[var(--line-strong)]"
-            />
-          </div>
-
           <h2 className="text-[clamp(28px,4.8vw,48px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text)] mb-3">
             Building{" "}
             <em className="not-italic text-gradient-accent">Real-World</em>{" "}
