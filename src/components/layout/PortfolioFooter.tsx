@@ -1,7 +1,7 @@
 "use client";
 
 import { Container } from "@/components/ui/Container";
-import { CRMonogramSvg } from "@/components/brand/CRLogo";
+import { CRFullLogo } from "@/components/brand/CRLogo";
 import { getSiteConfig } from "@/lib/content";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import Link from "next/link";
@@ -48,15 +48,10 @@ export function PortfolioFooter({
     <footer className="border-t border-[var(--line)] bg-[var(--surf)] pt-12 pb-[34px]">
       <Container size="reference">
         {/* Reference 3-Column .ft Grid on desktop, centered + side-by-side nav on mobile/tablet */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-8 lg:gap-[30px] text-center lg:text-left">
-          {/* Column 1: CR Identity & Verified Socials */}
+        <div data-reveal="" className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-8 lg:gap-[30px] text-center lg:text-left">
+          {/* Column 1: Full CR | CHIRANJEEV RASTOGI Brand Lockup & Verified Socials */}
           <div className="flex flex-col items-center lg:items-start">
-            <div className="flex items-center justify-center lg:justify-start gap-3 font-bold text-[18px] text-[var(--text)]">
-              <span className="w-[42px] h-[42px] rounded-[12px] bg-[var(--bg)] border border-[var(--line)] grid place-items-center shrink-0">
-                <CRMonogramSvg size={24} />
-              </span>
-              <span>Chiranjeev Rastogi</span>
-            </div>
+            <CRFullLogo size={30} />
             <p className="text-[var(--sec)] text-[14px] mt-3.5 mb-[18px]">
               Software Engineer &middot; Ghaziabad, Uttar Pradesh, India
             </p>
@@ -203,11 +198,11 @@ export function PortfolioFooter({
                 Projects
               </Link>
               <Link
-                href={`${basePath}#what-i-build`}
-                onClick={(e) => handleNavClick(e, "#what-i-build")}
+                href={`${basePath}#services`}
+                onClick={(e) => handleNavClick(e, "#services")}
                 className="block text-[var(--sec)] hover:text-[var(--text)] py-1 text-[15px] transition-colors"
               >
-                What I Build
+                Services
               </Link>
               <Link
                 href={`${basePath}#contact`}

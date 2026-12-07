@@ -56,7 +56,7 @@ export function ExperienceSection() {
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
-        <div className="mb-8 min-[901px]:mb-10">
+        <div data-reveal="" className="mb-8 min-[901px]:mb-10">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Experience
           </span>
@@ -68,9 +68,11 @@ export function ExperienceSection() {
 
         {/* Reference Vertical Timeline (.tl) */}
         <div className="relative pl-6 sm:pl-[30px] border-l-2 border-[var(--line)] ml-2 sm:ml-[6px]">
-          {REFERENCE_EXPERIENCES.map((exp) => (
+          {REFERENCE_EXPERIENCES.map((exp, idx) => (
             <div
               key={exp.id}
+              data-reveal=""
+              style={{ "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}
               className="relative mb-6 sm:mb-[30px] last:mb-0 before:content-[''] before:absolute before:-left-[32px] sm:before:-left-[39px] before:top-2 before:w-3.5 before:h-3.5 sm:before:w-4 sm:before:h-4 before:rounded-full before:bg-[var(--bg)] before:border-[3px] before:border-[var(--acc)]"
             >
               <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-5 sm:p-7 min-w-0">

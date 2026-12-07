@@ -57,13 +57,14 @@ export function TechMarquee({ technologies }: TechMarqueeProps) {
 
   return (
     <section
+      data-reveal=""
       aria-label="Core Technologies Ticker"
       className="border-b border-[var(--line)] bg-[var(--surf)]/50 overflow-hidden"
     >
       <div
         tabIndex={0}
         role="region"
-        aria-label="Verified technologies marquee. Hover or focus to pause scrolling."
+        aria-label="Continuous verified technologies marquee."
         className="marquee-region py-5 min-[901px]:py-6 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)]"
       >
         <div className="marquee-track flex w-max will-change-transform">

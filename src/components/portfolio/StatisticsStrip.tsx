@@ -26,7 +26,7 @@ export function StatisticsStrip({
       label: "Featured projects",
     },
     {
-      value: String(skillCount),
+      value: `${skillCount}+`,
       label: "Tech stack",
     },
     {

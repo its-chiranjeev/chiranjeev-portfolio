@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import Link from "next/link";
 
 export interface CRLogoProps {
@@ -10,7 +10,7 @@ export interface CRLogoProps {
    * - "loader": Prominent animated version for bootloader screen
    * - "favicon": 1:1 square icon variant
    */
-  variant?: "monogram" | "wordmark" | "navbar" | "loader" | "favicon";
+  variant?: "monogram" | "wordmark" | "navbar" | "loader" | "favicon" | "full";
   /** Width and height of the monogram icon (e.g. 24, 28, 32, 48, 64) */
   size?: number;
   /** Whether to enclose the monogram in an engineered squircle container */
@@ -46,62 +46,95 @@ export function CRMonogramSvg({
   withBadge?: boolean;
   className?: string;
 }) {
+  const gradId = useId();
+  const width = Math.round((size * 56) / 36);
+
   return (
     <svg
-      width={size}
+      width={withBadge ? size : width}
       height={size}
-      viewBox="0 0 48 48"
+      viewBox={withBadge ? "0 0 64 64" : "0 0 56 36"}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`shrink-0 select-none ${className}`}
       aria-hidden="true"
     >
-      {/* Optional Engineered Squircle Badge Background */}
+      {!mono && (
+        <defs>
+          <linearGradient
+            id={gradId}
+            x1={withBadge ? "28" : "24"}
+            y1={withBadge ? "16" : "2"}
+            x2={withBadge ? "54" : "52"}
+            y2={withBadge ? "48" : "34"}
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#9A8CFF" />
+            <stop offset="55%" stopColor="#7B6BFF" />
+            <stop offset="100%" stopColor="#5B46E8" />
+          </linearGradient>
+        </defs>
+      )}
+
       {withBadge && (
         <rect
-          width="48"
-          height="48"
-          rx="11"
+          width="64"
+          height="64"
+          rx="14"
           className="fill-[var(--bg-surface-elevated)] stroke-[var(--border-subtle)] transition-colors group-hover:stroke-[var(--acc)]"
           strokeWidth="1.5"
         />
       )}
 
-      {/* Letter 'C' Spine & Arms */}
-      <path
-        d="M22 14.5H16C13.2386 14.5 11 16.7386 11 19.5V28.5C11 31.2614 13.2386 33.5 16 33.5H22"
-        stroke="currentColor"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
+      <g transform={withBadge ? "translate(4, 14)" : undefined}>
+        {/* Geometric 'C' */}
+        <path
+          d="M25.5 3H14C6.8 3 2 8.2 2 15.5C2 22.8 6.8 28 14 28H23L27.8 22H14.5C10.3 22 7.8 19.4 7.8 15.5C7.8 11.6 10.3 9 14.5 9H20.8L25.5 3Z"
+          fill="currentColor"
+        />
 
-      {/* Letter 'R' Vertical Stem & Upper Loop */}
-      <path
-        d="M26 33.5V14.5H32C34.7614 14.5 37 16.7386 37 19.5C37 22.2614 34.7614 24.5 32 24.5H26"
-        stroke="currentColor"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+        {/* Interlocking 'R' Bowl */}
+        <path
+          d="M27.6 3H39.8C46.2 3 50.6 6.8 50.6 12.2C50.6 17 47.2 20.3 42.3 21.1L36.8 15.4H39.8C42.9 15.4 44.5 14 44.5 12.2C44.5 10.3 42.9 9 39.8 9H22.9L27.6 3Z"
+          fill={mono ? "currentColor" : `url(#${gradId})`}
+        />
 
-      {/* Letter 'R' Dynamic Diagonal Leg (Accent) */}
-      <path
-        d="M31.5 24.5L37.5 33.5"
-        stroke={mono ? "currentColor" : "var(--acc)"}
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        className="transition-colors"
-      />
-
-      {/* Subtle Terminal Accent Dot in 'C' aperture */}
-      <circle
-        cx="21.5"
-        cy="24"
-        r="1.5"
-        fill={mono ? "currentColor" : "var(--acc)"}
-        className="transition-colors"
-      />
+        {/* Interlocking 'R' Diagonal Leg */}
+        <path
+          d="M25.5 18.2H33.8L49.5 33H40.3L25.5 18.2Z"
+          fill={mono ? "currentColor" : `url(#${gradId})`}
+        />
+      </g>
     </svg>
+  );
+}
+
+/**
+ * Full Brand Lockup (CR Monogram | CHIRANJEEV RASTOGI) for Footer use.
+ */
+export function CRFullLogo({
+  size = 32,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <div className={`inline-flex items-center gap-3.5 select-none ${className}`}>
+      <CRMonogramSvg size={size} />
+      <span
+        aria-hidden="true"
+        className="h-8 w-px bg-[var(--line-strong)] shrink-0"
+      />
+      <div className="flex flex-col text-left leading-none">
+        <span className="text-[13px] sm:text-[14px] font-semibold tracking-[0.26em] text-[var(--text)] uppercase">
+          CHIRANJEEV
+        </span>
+        <span className="mt-1.5 text-[11px] sm:text-[12px] font-medium tracking-[0.34em] text-[var(--acc-text)] uppercase">
+          RASTOGI
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -120,6 +153,11 @@ export function CRLogo({
   onClick,
   ariaLabel = "Chiranjeev Rastogi - Home",
 }: CRLogoProps) {
+  // 0. Full Lockup Variant (Footer)
+  if (variant === "full") {
+    return <CRFullLogo size={size ?? 32} className={className} />;
+  }
+
   // 1. Loading Screen Variant
   if (variant === "loader") {
     const loaderSize = size ?? 64;

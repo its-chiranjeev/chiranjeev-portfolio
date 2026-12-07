@@ -16,16 +16,20 @@ const NAV_ITEMS = [
   { id: "stack", label: "Stack", href: "#stack" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "projects", label: "Projects", href: "#projects" },
-  { id: "what-i-build", label: "What I Build", href: "#what-i-build" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "services", label: "Services", href: "#services" },
 ] as const;
 
 type SectionId = (typeof NAV_ITEMS)[number]["id"];
+type ScrollTargetId = SectionId | "contact";
+const OBSERVED_SECTION_IDS: readonly ScrollTargetId[] = [
+  ...NAV_ITEMS.map((item) => item.id),
+  "contact",
+];
 
 const SCROLL_OFFSET = 96;
 
 export function PortfolioNavbar() {
-  const [activeSection, setActiveSection] = useState<SectionId>("hero");
+  const [activeSection, setActiveSection] = useState<ScrollTargetId>("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -65,8 +69,8 @@ export function PortfolioNavbar() {
     if (!isPortfolioPage) return;
 
     const syncFromHash = () => {
-      const hash = window.location.hash.replace("#", "") as SectionId;
-      if (NAV_ITEMS.some((item) => item.id === hash)) {
+      const hash = window.location.hash.replace("#", "") as ScrollTargetId;
+      if (OBSERVED_SECTION_IDS.includes(hash)) {
         setActiveSection(hash);
       } else if (window.scrollY < 120) {
         setActiveSection("hero");
@@ -75,8 +79,8 @@ export function PortfolioNavbar() {
 
     syncFromHash();
 
-    const sectionElements = NAV_ITEMS.map((item) =>
-      document.getElementById(item.id)
+    const sectionElements = OBSERVED_SECTION_IDS.map((id) =>
+      document.getElementById(id)
     ).filter((el): el is HTMLElement => el !== null);
 
     if (sectionElements.length === 0) return;
@@ -97,14 +101,14 @@ export function PortfolioNavbar() {
           return;
         }
 
-        let bestId: SectionId | null = null;
+        let bestId: ScrollTargetId | null = null;
         let bestRatio = 0;
 
-        for (const item of NAV_ITEMS) {
-          const ratio = visibleRatios.get(item.id) ?? 0;
+        for (const id of OBSERVED_SECTION_IDS) {
+          const ratio = visibleRatios.get(id) ?? 0;
           if (ratio > bestRatio) {
             bestRatio = ratio;
-            bestId = item.id;
+            bestId = id;
           }
         }
 
@@ -141,7 +145,7 @@ export function PortfolioNavbar() {
   }, [isPortfolioPage]);
 
   const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, id: SectionId, href: string) => {
+    (e: React.MouseEvent<HTMLAnchorElement>, id: ScrollTargetId, href: string) => {
       if (isPortfolioPage) {
         e.preventDefault();
         setActiveSection(id);
@@ -281,19 +285,19 @@ export function PortfolioNavbar() {
         {/* Vertical Divider */}
         <div className="h-4 w-px bg-[var(--line)] shrink-0" />
 
-        {/* Right Controls: Theme Toggle + Blue Resume Pill */}
+        {/* Right Controls: Theme Toggle + Let's Talk Pill */}
         <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle className="w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--surf-2)]/70 text-[var(--sec)] hover:text-[var(--text)] hover:border-[var(--line-strong)]" />
 
           <a
-            id="rs"
-            href="/resume/Chiranjeev_Rastogi_Resume.pdf"
-            download="Chiranjeev_Rastogi_Resume.pdf"
-            className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+            id="lets-talk"
+            href={isPortfolioPage ? "#contact" : "/portfolio#contact"}
+            onClick={(e) => handleNavClick(e, "contact", "#contact")}
+            className="glow-border-pill group inline-flex items-center gap-1.5 px-4 py-1.5 min-h-[36px] rounded-full bg-[var(--surf-2)] text-[var(--text)] border border-[var(--line)] text-xs font-medium whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            <span>Resume</span>
+            <span>Let&apos;s Talk</span>
             <ArrowUpRight
-              className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="w-3.5 h-3.5 shrink-0 text-[var(--acc)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -406,14 +410,13 @@ export function PortfolioNavbar() {
               </button>
 
               <a
-                href="/resume/Chiranjeev_Rastogi_Resume.pdf"
-                download="Chiranjeev_Rastogi_Resume.pdf"
-                onClick={() => setMobileMenuOpen(false)}
-                className="group flex items-center justify-center gap-2 w-full px-4 py-3 min-h-[48px] rounded-2xl bg-[#3B82F6] hover:bg-[#2563EB] text-white text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                href={isPortfolioPage ? "#contact" : "/portfolio#contact"}
+                onClick={(e) => handleNavClick(e, "contact", "#contact")}
+                className="glow-border-pill group flex items-center justify-center gap-2 w-full px-4 py-3 min-h-[48px] rounded-2xl bg-[var(--surf-2)] text-[var(--text)] border border-[var(--line)] text-base font-medium transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
-                <span>Resume</span>
+                <span>Let&apos;s Talk</span>
                 <ArrowUpRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 shrink-0 text-[var(--acc)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={2}
                   aria-hidden="true"
                 />

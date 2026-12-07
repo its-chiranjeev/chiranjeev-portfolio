@@ -100,7 +100,7 @@ export function SkillsSection() {
       className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
     >
       <Container size="reference">
-        <div>
+        <div data-reveal="">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Stack
           </span>
@@ -114,7 +114,11 @@ export function SkillsSection() {
         </div>
 
         {/* Filter Bar (.fbar) */}
-        <div className="relative flex items-center gap-2 mb-6">
+        <div
+          data-reveal=""
+          style={{ "--reveal-delay": "70ms" } as React.CSSProperties}
+          className="relative flex items-center gap-2 mb-6"
+        >
           {/* Desktop Tabs (>= 1024px) */}
           <div
             className="hidden lg:flex flex-wrap gap-2"
@@ -173,7 +177,11 @@ export function SkillsSection() {
         />
 
         {/* Responsive Grid: 5 columns on mobile/tablet (<1024px), auto-fill on desktop (>=1024px) */}
-        <div className="grid grid-cols-5 lg:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-1.5 sm:gap-2.5 lg:gap-3">
+        <div
+          data-reveal=""
+          style={{ "--reveal-delay": "110ms" } as React.CSSProperties}
+          className="grid grid-cols-5 lg:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-1.5 sm:gap-2.5 lg:gap-3"
+        >
           {visibleItems.map((item, index) => (
             <div
               key={`${activeCategory}-${item.name}`}

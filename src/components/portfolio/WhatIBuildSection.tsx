@@ -142,14 +142,14 @@ export function WhatIBuildSection() {
 
   return (
     <section
-      id="what-i-build"
+      id="services"
       className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
-        <div className="mb-6 min-[901px]:mb-8">
+        <div data-reveal="" className="mb-6 min-[901px]:mb-8">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
-            What I Build
+            Services
           </span>
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-0 text-[var(--text)]">
             Systems built for{" "}
@@ -158,7 +158,7 @@ export function WhatIBuildSection() {
         </div>
       </Container>
 
-      <div className="w-full">
+      <div data-reveal="" style={{ "--reveal-delay": "90ms" } as React.CSSProperties} className="w-full">
         <FanCarousel
           items={CAPABILITY_GROUPS}
           getKey={(item) => item.id}

@@ -16,7 +16,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     >
       <Container size="reference">
         {/* Centered Header Matching Reference Showcase */}
-        <div className="text-center max-w-2xl mx-auto mb-10 min-[901px]:mb-12">
+        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-10 min-[901px]:mb-12">
           <div className="flex items-center justify-center gap-4 mb-4">
             <span
               aria-hidden="true"
@@ -44,7 +44,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
 
         {/* 2-Card Featured Showcase Grid (Poojawala + HiChandra) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div data-reveal="" style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {projects.slice(0, 2).map((project, idx) => (
             <ProjectCard
               key={project.slug}
@@ -57,7 +57,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
 
         {/* Centered Explore More Projects CTA */}
-        <div className="flex justify-center mt-8 sm:mt-10">
+        <div data-reveal="" style={{ "--reveal-delay": "120ms" } as React.CSSProperties} className="flex justify-center mt-8 sm:mt-10">
           <Link
             href="/projects"
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm sm:text-[15px] bg-[var(--surf)] text-[var(--text)] border border-[var(--line-strong)] hover:-translate-y-0.5 hover:border-[var(--acc)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"

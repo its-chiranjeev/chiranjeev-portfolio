@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { HeroShowcase } from "@/components/portfolio/HeroShowcase";
 import { scrollToTarget } from "@/lib/smoothScroll";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 const ROLES = [
   "Full Stack Developer",
@@ -135,11 +135,16 @@ export function PortfolioHero({
               </a>
 
               <a
-                href="#contact"
-                onClick={(e) => handleScroll(e, "#contact")}
-                className="inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--acc)] max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                href="/resume/Chiranjeev_Rastogi_Resume.pdf"
+                download="Chiranjeev_Rastogi_Resume.pdf"
+                className="glow-border-pill group inline-flex items-center justify-center gap-2 px-[22px] py-[12px] rounded-full font-medium text-[15px] whitespace-nowrap bg-[var(--surf)] text-[var(--text)] border border-[var(--line)] transition-all duration-200 hover:-translate-y-0.5 max-[520px]:flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
-                Hire Me
+                <span>Resume</span>
+                <ArrowUpRight
+                  className="w-4 h-4 shrink-0 text-[var(--acc)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { PortfolioNavbar } from "@/components/layout/PortfolioNavbar";
 import { PortfolioFooter } from "@/components/layout/PortfolioFooter";
 import { ProjectsView } from "@/components/projects/ProjectsView";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import { ScrollRevealObserver } from "@/components/ui/ScrollRevealObserver";
 import { getAllProjects } from "@/lib/projects";
 import { buildOpenGraph, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -60,6 +61,7 @@ export default function ProjectsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
       <CursorGlow />
+      <ScrollRevealObserver />
       <PortfolioNavbar />
       <main id="main-content" className="flex-1 relative z-10">
         <ProjectsView projects={projects} />

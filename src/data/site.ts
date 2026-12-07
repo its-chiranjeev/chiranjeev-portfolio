@@ -23,7 +23,6 @@ export const siteConfig: SiteConfig = {
     { label: "Stack", href: "/portfolio#stack" },
     { label: "Experience", href: "/portfolio#experience" },
     { label: "Projects", href: "/portfolio#projects" },
-    { label: "What I Build", href: "/portfolio#what-i-build" },
-    { label: "Contact", href: "/portfolio#contact" },
+    { label: "Services", href: "/portfolio#services" },
   ],
 };

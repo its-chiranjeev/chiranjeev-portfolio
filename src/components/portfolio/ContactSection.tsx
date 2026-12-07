@@ -90,7 +90,7 @@ export function ContactSection({ site }: ContactSectionProps) {
     >
       <Container size="reference">
         {/* Eyebrow, Heading & Lead */}
-        <div className="mb-8 min-[901px]:mb-10">
+        <div data-reveal="" className="mb-8 min-[901px]:mb-10">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Contact
           </span>
@@ -106,7 +106,7 @@ export function ContactSection({ site }: ContactSectionProps) {
         </div>
 
         {/* 2-Column Editorial Split */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-[0.95fr_1.15fr] gap-5 sm:gap-6 items-stretch">
+        <div data-reveal="" style={{ "--reveal-delay": "90ms" } as React.CSSProperties} className="grid grid-cols-1 min-[901px]:grid-cols-[0.95fr_1.15fr] gap-5 sm:gap-6 items-stretch">
           {/* Left Card: Direct Email, Focus Areas & Socials */}
           <div className="relative rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
             {/* Subtle Ambient Glow */}

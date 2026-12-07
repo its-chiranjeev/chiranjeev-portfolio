@@ -21,7 +21,7 @@ export function AboutSection({
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
-        <div className="mb-8 min-[901px]:mb-10">
+        <div data-reveal="" className="mb-8 min-[901px]:mb-10">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             About
           </span>
@@ -34,7 +34,11 @@ export function AboutSection({
         {/* 6-Column Bento Grid */}
         <div className="grid grid-cols-6 gap-4 sm:gap-5">
           {/* Wide Narrative Biography Card */}
-          <div className="col-span-6 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 sm:p-7 text-[var(--sec)] leading-[1.65] space-y-3.5 text-[15px]">
+          <div
+            data-reveal=""
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+            className="col-span-6 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 sm:p-7 text-[var(--sec)] leading-[1.65] space-y-3.5 text-[15px]"
+          >
             <p>
               I&rsquo;m a Software Engineer and Full-Stack Developer based in
               Ghaziabad, India. My work covers complete web applications: React
@@ -56,7 +60,11 @@ export function AboutSection({
           </div>
 
           {/* MCA — Ongoing (RD Engineering College) */}
-          <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
+          <div
+            data-reveal=""
+            style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
+            className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between"
+          >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
@@ -81,7 +89,11 @@ export function AboutSection({
           </div>
 
           {/* BCA — Chaudhary Charan Singh University */}
-          <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
+          <div
+            data-reveal=""
+            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+            className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between"
+          >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
@@ -105,7 +117,11 @@ export function AboutSection({
           </div>
 
           {/* Courses — Core Java & Artificial Intelligence */}
-          <div className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between">
+          <div
+            data-reveal=""
+            style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
+            className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between"
+          >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">

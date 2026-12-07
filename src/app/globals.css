@@ -366,6 +366,91 @@ html.intro-active #main-content-wrapper {
   animation: failOpenSafety 0.5s ease-out 5s forwards;
 }
 
+/* Rotating Linear Glowing Border Pill */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes glow-border-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.glow-border-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--line);
+}
+
+.glow-border-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg 250deg,
+    rgba(139, 124, 255, 0.45) 295deg,
+    #f0f1f7 328deg,
+    var(--acc2) 346deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+  animation: glow-border-spin 4.2s linear infinite;
+}
+
+.glow-border-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    80% 90% at 50% 0%,
+    rgba(139, 124, 255, 0.16),
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 200ms ease;
+}
+
+[data-theme="light"] .glow-border-pill::before,
+.light .glow-border-pill::before {
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg 250deg,
+    rgba(99, 85, 232, 0.4) 295deg,
+    #5b4ce0 328deg,
+    #0d9488 346deg,
+    transparent 360deg
+  );
+}
+
+[data-theme="light"] .glow-border-pill::after,
+.light .glow-border-pill::after {
+  background: radial-gradient(
+    80% 90% at 50% 0%,
+    rgba(99, 85, 232, 0.1),
+    transparent 72%
+  );
+}
+
+.glow-border-pill > * {
+  position: relative;
+  z-index: 2;
+}
+
 /* Infinite Technology Marquee */
 @keyframes marquee-scroll {
   from {
@@ -377,18 +462,42 @@ html.intro-active #main-content-wrapper {
 }
 
 .marquee-track {
-  animation: marquee-scroll 34s linear infinite;
-}
-
-.marquee-region:hover .marquee-track,
-.marquee-region:focus .marquee-track,
-.marquee-region:focus-within .marquee-track {
-  animation-play-state: paused;
+  animation: marquee-scroll 20s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .glow-border-pill::before {
+    animation: none !important;
+  }
+
   .marquee-track {
     animation: none !important;
     transform: none !important;
   }
+
+  [data-reveal] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Progressive Down-to-Up Scroll Reveal */
+[data-reveal] {
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready [data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  will-change: opacity, transform;
+}
+
+html.reveal-ready [data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
