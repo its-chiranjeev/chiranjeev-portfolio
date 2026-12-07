@@ -2,6 +2,7 @@
 @custom-variant dark (&:where([data-theme="dark"], .dark, [data-theme="dark"] *, .dark *));
 
 @layer base {
+
   :root,
   [data-theme="dark"],
   .dark {
@@ -193,6 +194,7 @@
 
 html {
   scroll-padding-top: 96px;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 body {
@@ -206,7 +208,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
 }
 
 /* Reference Blinking Terminal Caret */
@@ -233,10 +235,12 @@ body {
 }
 
 @keyframes chip-bob {
+
   0%,
   100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -251,6 +255,7 @@ body {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0px);
@@ -266,6 +271,7 @@ body {
     opacity: 0;
     transform: translateX(100%);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -326,6 +332,7 @@ body {
 
 /* Accessibility: Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   ::before,
   ::after {
@@ -392,14 +399,12 @@ html.intro-active #main-content-wrapper {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg 250deg,
-    rgba(139, 124, 255, 0.45) 295deg,
-    #f0f1f7 328deg,
-    var(--acc2) 346deg,
-    transparent 360deg
-  );
+  background: conic-gradient(from var(--glow-angle),
+      transparent 0deg 250deg,
+      rgba(139, 124, 255, 0.45) 295deg,
+      #f0f1f7 328deg,
+      var(--acc2) 346deg,
+      transparent 360deg);
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -415,11 +420,9 @@ html.intro-active #main-content-wrapper {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    80% 90% at 50% 0%,
-    rgba(139, 124, 255, 0.16),
-    transparent 72%
-  );
+  background: radial-gradient(80% 90% at 50% 0%,
+      rgba(139, 124, 255, 0.16),
+      transparent 72%);
   pointer-events: none;
   z-index: 0;
   transition: opacity 200ms ease;
@@ -427,26 +430,22 @@ html.intro-active #main-content-wrapper {
 
 [data-theme="light"] .glow-border-pill::before,
 .light .glow-border-pill::before {
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg 250deg,
-    rgba(99, 85, 232, 0.4) 295deg,
-    #5b4ce0 328deg,
-    #0d9488 346deg,
-    transparent 360deg
-  );
+  background: conic-gradient(from var(--glow-angle),
+      transparent 0deg 250deg,
+      rgba(99, 85, 232, 0.4) 295deg,
+      #5b4ce0 328deg,
+      #0d9488 346deg,
+      transparent 360deg);
 }
 
 [data-theme="light"] .glow-border-pill::after,
 .light .glow-border-pill::after {
-  background: radial-gradient(
-    80% 90% at 50% 0%,
-    rgba(99, 85, 232, 0.1),
-    transparent 72%
-  );
+  background: radial-gradient(80% 90% at 50% 0%,
+      rgba(99, 85, 232, 0.1),
+      transparent 72%);
 }
 
-.glow-border-pill > * {
+.glow-border-pill>* {
   position: relative;
   z-index: 2;
 }
@@ -456,6 +455,7 @@ html.intro-active #main-content-wrapper {
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -480,6 +480,12 @@ html.intro-active #main-content-wrapper {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  .fx-glow,
+  .fx-grid,
+  .fx-beam {
+    transition: none !important;
+  }
 }
 
 /* Progressive Down-to-Up Scroll Reveal */
@@ -496,8 +502,57 @@ html.reveal-ready [data-reveal="pending"] {
   will-change: opacity, transform;
 }
 
+html.reveal-ready [data-reveal="pending"][data-reveal-dir="left"] {
+  transform: translate3d(-38px, 0, 0);
+}
+
+html.reveal-ready [data-reveal="pending"][data-reveal-dir="right"] {
+  transform: translate3d(38px, 0, 0);
+}
+
 html.reveal-ready [data-reveal="visible"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   will-change: auto;
+}
+
+/* Clean Studio Ambient Light (Light theme only; Dark theme stays pure solid #090A0F) */
+.ambient-studio-light {
+  display: none;
+}
+
+[data-theme="light"] .ambient-studio-light,
+.light .ambient-studio-light {
+  display: block;
+  position: absolute;
+  inset: -12vh 0 0 0;
+  height: 78vh;
+  background: radial-gradient(
+    ellipse 75% 60% at 50% 0%,
+    rgba(91, 61, 245, 0.055) 0%,
+    rgba(91, 61, 245, 0.015) 45%,
+    transparent 78%
+  );
+  will-change: transform;
+  transition: background 0.45s ease;
+}
+
+/* Smooth Cross-Dissolve View Transition Theme Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+html.theme-vt-active,
+html.theme-vt-active * {
+  transition: none !important;
 }

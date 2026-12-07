@@ -239,9 +239,8 @@ export function PortfolioNavbar() {
       {/* Mobile & Tablet Frosted Header Bar (< 1024px) connecting CR monogram & hamburger */}
       <div
         aria-hidden="true"
-        className={`lg:hidden fixed top-0 inset-x-0 z-40 h-[calc(4rem+env(safe-area-inset-top,0px))] bg-[var(--bg)]/85 backdrop-blur-xl pointer-events-none ${
-          isPortfolioPage ? "border-b border-[var(--line)]/60" : ""
-        }`}
+        className={`lg:hidden fixed top-0 inset-x-0 z-40 h-[calc(4rem+env(safe-area-inset-top,0px))] bg-[var(--bg)]/85 backdrop-blur-xl pointer-events-none ${isPortfolioPage ? "border-b border-[var(--line)]/60" : ""
+          }`}
       />
 
       {/* Standalone Far-Left CR Monogram (Reference B Screenshot) */}
@@ -272,8 +271,8 @@ export function PortfolioNavbar() {
                 onClick={(e) => handleNavClick(e, item.id, item.href)}
                 aria-current={isActive ? "location" : undefined}
                 className={`relative px-2 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
-                    ? "text-[var(--text)] after:absolute after:bottom-0.5 after:inset-x-2 xl:after:inset-x-3 after:h-[2px] after:bg-[#3B82F6] after:rounded-full"
-                    : "text-[var(--sec)] hover:text-[var(--text)]"
+                  ? "text-[var(--text)] after:absolute after:bottom-0.5 after:inset-x-2 xl:after:inset-x-3 after:h-[2px] after:bg-[#3B82F6] after:rounded-full"
+                  : "text-[var(--sec)] hover:text-[var(--text)]"
                   }`}
               >
                 {item.label}
@@ -374,8 +373,8 @@ export function PortfolioNavbar() {
                     onClick={(e) => handleNavClick(e, item.id, item.href)}
                     aria-current={isActive ? "location" : undefined}
                     className={`flex items-center justify-between px-4 py-3 min-h-[48px] rounded-2xl text-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
-                        ? "bg-[var(--soft)] text-[var(--text)] border-l-2 border-[#3B82F6]"
-                        : "text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf)]"
+                      ? "bg-[var(--soft)] text-[var(--text)] border-l-2 border-[#3B82F6]"
+                      : "text-[var(--sec)] hover:text-[var(--text)] hover:bg-[var(--surf)]"
                       }`}
                   >
                     <span>{item.label}</span>
@@ -394,9 +393,13 @@ export function PortfolioNavbar() {
             <div className="pt-4 border-t border-[var(--line)] space-y-3">
               <button
                 type="button"
-                onClick={() => {
-                  setTheme(resolvedTheme === "dark" ? "light" : "dark");
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const hasPointerOrigin = e.clientX !== 0 || e.clientY !== 0;
+                  const x = hasPointerOrigin ? e.clientX : rect.left + rect.width / 2;
+                  const y = hasPointerOrigin ? e.clientY : rect.top + rect.height / 2;
                   setMobileMenuOpen(false);
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark", { x, y });
                 }}
                 aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
                 className="flex items-center justify-between w-full px-4 py-2 min-h-[48px] rounded-2xl bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)] text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"

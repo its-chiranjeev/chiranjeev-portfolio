@@ -6,6 +6,7 @@ import { ProjectNavigation } from "@/components/projects/ProjectNavigation";
 import { ProjectSectionRenderer } from "@/components/projects/ProjectSectionRenderer";
 import { Container } from "@/components/ui/Container";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import { ScrollableBackground } from "@/components/ui/ScrollableBackground";
 import { getAdjacentProjects, getAllProjects, getProjectBySlug, isProjectPublished } from "@/lib/projects";
 import { getPublicImageDimensions } from "@/lib/image-dimensions";
 import {
@@ -89,6 +90,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <CursorGlow />
+      <ScrollableBackground />
       <ProjectDetailNavbar projectTitle={project.title} />
 
       <main id="main-content" className="flex-1 relative z-10">

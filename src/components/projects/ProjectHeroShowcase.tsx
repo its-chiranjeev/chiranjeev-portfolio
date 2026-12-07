@@ -161,11 +161,10 @@ export function ProjectHeroShowcase({
                         aria-selected={isSelected}
                         aria-label={`Show ${slide.label}`}
                         onClick={() => setActiveIndex(idx)}
-                        className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                          isSelected
-                            ? "w-6 bg-[var(--text)]"
-                            : "w-2 bg-[var(--text)]/25 hover:bg-[var(--text)]/50"
-                        }`}
+                        className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isSelected
+                          ? "w-6 bg-[var(--text)]"
+                          : "w-2 bg-[var(--text)]/25 hover:bg-[var(--text)]/50"
+                          }`}
                       />
                     );
                   })}

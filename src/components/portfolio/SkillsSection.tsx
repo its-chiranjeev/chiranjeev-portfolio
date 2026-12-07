@@ -97,10 +97,10 @@ export function SkillsSection() {
   return (
     <section
       id="stack"
-      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
-        <div data-reveal="">
+        <div data-reveal="" data-reveal-dir="left">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Stack
           </span>
@@ -116,6 +116,7 @@ export function SkillsSection() {
         {/* Filter Bar (.fbar) */}
         <div
           data-reveal=""
+          data-reveal-dir="right"
           style={{ "--reveal-delay": "70ms" } as React.CSSProperties}
           className="relative flex items-center gap-2 mb-6"
         >
@@ -179,6 +180,7 @@ export function SkillsSection() {
         {/* Responsive Grid: 5 columns on mobile/tablet (<1024px), auto-fill on desktop (>=1024px) */}
         <div
           data-reveal=""
+          data-reveal-dir="left"
           style={{ "--reveal-delay": "110ms" } as React.CSSProperties}
           className="grid grid-cols-5 lg:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-1.5 sm:gap-2.5 lg:gap-3"
         >

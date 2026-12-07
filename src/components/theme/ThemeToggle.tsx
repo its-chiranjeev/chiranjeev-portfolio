@@ -62,8 +62,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   const isDark = resolvedTheme === "dark";
 
-  const toggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const hasPointerOrigin = e.clientX !== 0 || e.clientY !== 0;
+    const x = hasPointerOrigin ? e.clientX : rect.left + rect.width / 2;
+    const y = hasPointerOrigin ? e.clientY : rect.top + rect.height / 2;
+    setTheme(isDark ? "light" : "dark", { x, y });
   };
 
   return (

@@ -10,6 +10,7 @@ import { StatisticsStrip } from "@/components/portfolio/StatisticsStrip";
 import { TechMarquee } from "@/components/portfolio/TechMarquee";
 import { WhatIBuildSection } from "@/components/portfolio/WhatIBuildSection";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import { ScrollableBackground } from "@/components/ui/ScrollableBackground";
 import { ScrollRevealObserver } from "@/components/ui/ScrollRevealObserver";
 import {
   getAllSkills,
@@ -105,6 +106,7 @@ export default function PortfolioPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
       />
       <CursorGlow />
+      <ScrollableBackground />
       <ScrollRevealObserver />
       <PortfolioNavbar />
       <main id="main-content" className="flex-1 relative z-10">

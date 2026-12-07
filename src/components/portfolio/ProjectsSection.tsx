@@ -12,11 +12,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
         {/* Centered Header Matching Reference Showcase */}
-        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-10 min-[901px]:mb-12">
+        <div data-reveal="" data-reveal-dir="left" className="text-center max-w-2xl mx-auto mb-10 min-[901px]:mb-12">
           <div className="flex items-center justify-center gap-4 mb-4">
             <span
               aria-hidden="true"
@@ -44,15 +44,21 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
 
         {/* 2-Card Featured Showcase Grid (Poojawala + HiChandra) */}
-        <div data-reveal="" style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {projects.slice(0, 2).map((project, idx) => (
-            <ProjectCard
+            <div
               key={project.slug}
-              project={project}
-              index={idx}
-              variant="showcase"
-              priority={idx === 0}
-            />
+              data-reveal=""
+              data-reveal-dir={idx % 2 === 0 ? "left" : "right"}
+              style={{ "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}
+            >
+              <ProjectCard
+                project={project}
+                index={idx}
+                variant="showcase"
+                priority={idx === 0}
+              />
+            </div>
           ))}
         </div>
 

@@ -180,11 +180,10 @@ export function HeroShowcase() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => handleSelectProject(idx)}
-              className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
- isSelected
- ? "bg-[var(--surf)] text-[var(--text)] border-[var(--line-strong)] font-semibold"
- : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
- }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isSelected
+                ? "bg-[var(--surf)] text-[var(--text)] border-[var(--line-strong)] font-semibold"
+                : "bg-transparent text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)]"
+                }`}
             >
               {project.name}
             </button>

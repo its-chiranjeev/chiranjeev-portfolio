@@ -52,11 +52,11 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
-        <div data-reveal="" className="mb-8 min-[901px]:mb-10">
+        <div data-reveal="" data-reveal-dir="left" className="mb-8 min-[901px]:mb-10">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Experience
           </span>
@@ -72,6 +72,7 @@ export function ExperienceSection() {
             <div
               key={exp.id}
               data-reveal=""
+              data-reveal-dir={idx % 2 === 0 ? "left" : "right"}
               style={{ "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}
               className="relative mb-6 sm:mb-[30px] last:mb-0 before:content-[''] before:absolute before:-left-[32px] sm:before:-left-[39px] before:top-2 before:w-3.5 before:h-3.5 sm:before:w-4 sm:before:h-4 before:rounded-full before:bg-[var(--bg)] before:border-[3px] before:border-[var(--acc)]"
             >

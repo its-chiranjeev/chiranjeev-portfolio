@@ -169,11 +169,10 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
-                      isActive
-                        ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] font-semibold"
-                        : "bg-[var(--surf-2)]/65 text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--line-strong)]"
-                    }`}
+                    className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
+                      ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] font-semibold"
+                      : "bg-[var(--surf-2)]/65 text-[var(--sec)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--line-strong)]"
+                      }`}
                   >
                     {cat === "ALL" ? "All Categories" : cat}
                   </button>

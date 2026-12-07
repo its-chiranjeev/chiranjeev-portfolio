@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
-import { HeroShowcase } from "@/components/portfolio/HeroShowcase";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
@@ -25,6 +24,76 @@ export function PortfolioHero({
   children,
 }: PortfolioHeroProps) {
   const [typedText, setTypedText] = useState<string>(ROLES[0]);
+  const headerRef = useRef<HTMLElement>(null);
+  const firstNameRef = useRef<HTMLSpanElement>(null);
+  const lastNameRef = useRef<HTMLSpanElement>(null);
+
+  // Bidirectional scroll-linked split: Chiranjeev -> right, Rastogi. -> left on scroll down,
+  // returning smoothly back into alignment on scroll up.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+
+    let current = 0;
+    let target = 0;
+    let rafId: number | null = null;
+
+    const getTargetProgress = () => {
+      const span = Math.max(
+        380,
+        (headerRef.current?.offsetHeight ?? 560) * 0.92
+      );
+      return Math.min(1, Math.max(0, window.scrollY / span));
+    };
+
+    const applySplit = (progress: number) => {
+      const maxShift = Math.min(280, window.innerWidth * 0.24);
+      const shift = progress * maxShift;
+      const opacity = 1 - progress * 0.6;
+
+      if (firstNameRef.current) {
+        firstNameRef.current.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+        firstNameRef.current.style.opacity = opacity.toFixed(3);
+      }
+      if (lastNameRef.current) {
+        lastNameRef.current.style.transform = `translate3d(${(-shift).toFixed(1)}px, 0, 0)`;
+        lastNameRef.current.style.opacity = opacity.toFixed(3);
+      }
+    };
+
+    const tick = () => {
+      current += (target - current) * 0.14;
+      applySplit(current);
+
+      if (Math.abs(target - current) > 0.001) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        current = target;
+        applySplit(current);
+        rafId = null;
+      }
+    };
+
+    const handleScrollOrResize = () => {
+      target = getTargetProgress();
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    target = getTargetProgress();
+    current = target;
+    applySplit(current);
+
+    window.addEventListener("scroll", handleScrollOrResize, { passive: true });
+    window.addEventListener("resize", handleScrollOrResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScrollOrResize);
+      window.removeEventListener("resize", handleScrollOrResize);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Reference typewriter loop with blinking caret & reduced-motion fallback
   useEffect(() => {
@@ -81,12 +150,13 @@ export function PortfolioHero({
 
   return (
     <header
+      ref={headerRef}
       id="hero"
       aria-label="Introduction"
       className="pt-[88px] pb-[52px] min-[901px]:pt-[112px] min-[901px]:pb-[70px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-10 lg:gap-8 items-center mb-[48px]">
+        <div className="max-w-[1040px] mb-[48px]">
           <div className="min-w-0">
             {/* Availability & Location Pill */}
             <span className="inline-flex items-center gap-2 text-[12px] px-[14px] py-[6px] border border-[var(--line)] rounded-full bg-[var(--surf)] text-[var(--sec)] max-w-full">
@@ -97,11 +167,14 @@ export function PortfolioHero({
               <span className="truncate">Open to work · {location}</span>
             </span>
 
-            {/* Oversized Two-Line Name */}
-            <h1 className="text-[clamp(44px,10vw,108px)] font-bold leading-[0.96] tracking-[-0.05em] my-[22px] text-[var(--text)]">
-              Chiranjeev
-              <br />
-              <em className="not-italic text-gradient-accent">Rastogi.</em>
+            {/* Oversized Two-Line Name with Bidirectional Scroll Split */}
+            <h1 className="text-[clamp(52px,11.5vw,148px)] font-bold leading-[0.92] tracking-[-0.055em] my-[24px] text-[var(--text)]">
+              <span ref={firstNameRef} className="block will-change-transform">
+                Chiranjeev
+              </span>
+              <span ref={lastNameRef} className="block will-change-transform">
+                <em className="not-italic text-gradient-accent">Rastogi.</em>
+              </span>
             </h1>
 
             {/* Terminal Role Line with Blinking Caret */}
@@ -148,9 +221,6 @@ export function PortfolioHero({
               </a>
             </div>
           </div>
-
-          {/* Right / Below-CTA Layered Engineering Showcase */}
-          <HeroShowcase />
         </div>
         {children}
       </Container>

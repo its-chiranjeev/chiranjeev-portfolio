@@ -45,12 +45,12 @@ export function PortfolioFooter({
   };
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--surf)] pt-12 pb-[34px]">
+    <footer className="relative z-10 border-t border-[var(--line)] bg-[var(--surf)] pt-12 pb-[34px] overflow-x-clip">
       <Container size="reference">
         {/* Reference 3-Column .ft Grid on desktop, centered + side-by-side nav on mobile/tablet */}
-        <div data-reveal="" className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-8 lg:gap-[30px] text-center lg:text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-8 lg:gap-[30px] text-center lg:text-left">
           {/* Column 1: Full CR | CHIRANJEEV RASTOGI Brand Lockup & Verified Socials */}
-          <div className="flex flex-col items-center lg:items-start">
+          <div data-reveal="" data-reveal-dir="left" className="flex flex-col items-center lg:items-start">
             <CRFullLogo size={30} />
             <p className="text-[var(--sec)] text-[14px] mt-3.5 mb-[18px]">
               Software Engineer &middot; Ghaziabad, Uttar Pradesh, India
@@ -151,7 +151,7 @@ export function PortfolioFooter({
           {/* Navigation Groups: Side-by-Side 2 Columns centered as a block, left-aligned vertically on Mobile/Tablet */}
           <div className="grid grid-cols-2 gap-8 sm:gap-10 w-fit mx-auto text-left lg:contents">
             {/* Column 2: Navigate */}
-            <div>
+            <div data-reveal="" data-reveal-dir="right">
               <h6 className="m-0 mb-3 font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
                 Navigate
               </h6>
@@ -186,7 +186,7 @@ export function PortfolioFooter({
             </div>
 
             {/* Column 3: More */}
-            <div>
+            <div data-reveal="" data-reveal-dir="right" style={{ "--reveal-delay": "90ms" } as React.CSSProperties}>
               <h6 className="m-0 mb-3 font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--sec)]">
                 More
               </h6>

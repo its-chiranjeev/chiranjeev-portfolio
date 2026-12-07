@@ -147,7 +147,7 @@ export function WhatIBuildSection() {
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
-        <div data-reveal="" className="mb-6 min-[901px]:mb-8">
+        <div data-reveal="" data-reveal-dir="left" className="mb-6 min-[901px]:mb-8">
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             Services
           </span>
@@ -158,7 +158,7 @@ export function WhatIBuildSection() {
         </div>
       </Container>
 
-      <div data-reveal="" style={{ "--reveal-delay": "90ms" } as React.CSSProperties} className="w-full">
+      <div data-reveal="" data-reveal-dir="right" style={{ "--reveal-delay": "90ms" } as React.CSSProperties} className="w-full">
         <FanCarousel
           items={CAPABILITY_GROUPS}
           getKey={(item) => item.id}

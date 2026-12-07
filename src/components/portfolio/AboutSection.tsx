@@ -1,3 +1,4 @@
+import type React from "react";
 import { Container } from "@/components/ui/Container";
 import { CertificationItem, EducationItem } from "@/types/education";
 import { Award, GraduationCap } from "lucide-react";
@@ -17,41 +18,46 @@ export function AboutSection({
   return (
     <section
       id="about"
-      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)]"
+      className="py-[64px] min-[901px]:py-[92px] border-b border-[var(--line)] overflow-x-clip"
     >
       <Container size="reference">
         {/* Reference Eyebrow & Editorial Heading */}
-        <div data-reveal="" className="mb-8 min-[901px]:mb-10">
+        <div
+          data-reveal=""
+          data-reveal-dir="left"
+          className="mb-8 min-[901px]:mb-12"
+        >
           <span className="block font-medium text-[12px] tracking-[0.14em] uppercase text-[var(--acc)]">
             About
           </span>
-          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-[14px] text-[var(--text)]">
+          <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-[10px] mb-0 text-[var(--text)]">
             Clean interfaces on{" "}
             <em className="not-italic text-gradient-accent">reliable</em> systems.
           </h2>
         </div>
 
-        {/* 6-Column Bento Grid */}
-        <div className="grid grid-cols-6 gap-4 sm:gap-5">
-          {/* Wide Narrative Biography Card */}
+        {/* 2-Column Editorial Split: Left Narrative on Canvas, Right Credential Stack */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-start">
+          {/* Left Column: Narrative Biography directly on the canvas */}
           <div
             data-reveal=""
-            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
-            className="col-span-6 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 sm:p-7 text-[var(--sec)] leading-[1.65] space-y-3.5 text-[15px]"
+            data-reveal-dir="left"
+            style={{ "--reveal-delay": "60ms" } as React.CSSProperties}
+            className="text-[var(--sec)] leading-[1.75] space-y-5 text-[15.5px] sm:text-[16px] max-w-[600px]"
           >
-            <p>
+            <p className="m-0">
               I&rsquo;m a Software Engineer and Full-Stack Developer based in
               Ghaziabad, India. My work covers complete web applications: React
               and Next.js interfaces, Node.js server architectures, RESTful APIs
               and transactional database systems.
             </p>
-            <p>
+            <p className="m-0">
               During my internship at Digixito Media Pvt. Ltd., I worked on the
               backend of Poojawala and HiChandra: multi-role authentication
               (RBAC), booking lifecycles, Razorpay payments, RazorpayX payouts
               and automated PDF tax invoices.
             </p>
-            <p>
+            <p className="m-0">
               Alongside that, I build independent, engineering-focused web
               applications such as Nimbus Weather, combining Next.js 16, React
               Query, MapLibre GL radar rendering, and strict data-integrity
@@ -59,85 +65,75 @@ export function AboutSection({
             </p>
           </div>
 
-          {/* MCA — Ongoing (RD Engineering College) */}
-          <div
-            data-reveal=""
-            style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
-            className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
-                  <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
+          {/* Right Column: Stacked Education & Certifications Cards */}
+          <div className="space-y-4">
+            {/* MCA — Pursuing */}
+            <div
+              data-reveal=""
+              data-reveal-dir="right"
+              style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+              className="rounded-[20px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--line-strong)] transition-colors p-5 sm:p-6"
+            >
+              <div className="flex items-center justify-between gap-3 mb-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--acc2)]">
+                  <GraduationCap className="w-3.5 h-3.5" strokeWidth={1.8} />
+                  <span>Pursuing</span>
                 </span>
-                <span className="text-[11px] font-medium text-[var(--acc2)] border border-[var(--acc2)]/50 bg-[var(--acc2)]/10 px-2.5 py-0.5 rounded-full">
-                  Pursuing
+                <span className="text-[12px] text-[var(--sec)] tabular-nums">
+                  {mcaItem?.period
+                    ? `Started ${mcaItem.period.replace(/\s*[—–-].*/, "")}`
+                    : "Started 2026"}
                 </span>
               </div>
-              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-1.5 tracking-[-0.015em]">
+              <h3 className="text-[22px] font-bold text-[var(--text)] m-0 mb-1 tracking-[-0.02em]">
                 MCA
               </h3>
-              <p className="text-[14px] text-[var(--sec)] m-0 leading-[1.55]">
-                {mcaItem?.institution ?? "RD Engineering College"}
+              <p className="text-[14px] text-[var(--sec)] m-0 leading-[1.5]">
+                {mcaItem?.institution ??
+                  "Dr. A.P.J. Abdul Kalam Technical University (AKTU)"}
               </p>
             </div>
-            <span className="block text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
-              {mcaItem?.period
-                ? `Started ${mcaItem.period.replace(/\s*[—–-].*/, "")}`
-                : "Started 2026"}
-            </span>
-          </div>
 
-          {/* BCA — Chaudhary Charan Singh University */}
-          <div
-            data-reveal=""
-            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
-            className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
-                  <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
+            {/* BCA — Completed */}
+            <div
+              data-reveal=""
+              data-reveal-dir="right"
+              style={{ "--reveal-delay": "150ms" } as React.CSSProperties}
+              className="rounded-[20px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--line-strong)] transition-colors p-5 sm:p-6"
+            >
+              <div className="flex items-center justify-between gap-3 mb-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--acc-text)]">
+                  <GraduationCap className="w-3.5 h-3.5" strokeWidth={1.8} />
+                  <span>Completed</span>
                 </span>
-                <span className="text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
-                  Completed
+                <span className="text-[12px] text-[var(--sec)] tabular-nums">
+                  {bcaItem?.period ?? "2023 — 2026"}
                 </span>
               </div>
-              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-1.5 tracking-[-0.015em]">
+              <h3 className="text-[22px] font-bold text-[var(--text)] m-0 mb-1 tracking-[-0.02em]">
                 BCA
               </h3>
-              <p className="text-[14px] text-[var(--sec)] m-0 leading-[1.55]">
+              <p className="text-[14px] text-[var(--sec)] m-0 leading-[1.5]">
                 {bcaItem?.institution ??
                   "Chaudhary Charan Singh University (CCSU)"}
               </p>
             </div>
-            <span className="block text-[11.5px] text-[var(--sec)]/85 mt-4 pt-3 border-t border-[var(--line)]/60">
-              2023 &ndash; 2026
-            </span>
-          </div>
 
-          {/* Courses — Core Java & Artificial Intelligence */}
-          <div
-            data-reveal=""
-            style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
-            className="col-span-6 min-[901px]:col-span-2 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--acc)]/45 transition-colors p-6 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="w-9 h-9 rounded-[11px] bg-[var(--surf-2)] border border-[var(--line)] grid place-items-center text-[var(--text)] shrink-0">
-                  <Award className="w-4 h-4" strokeWidth={1.8} />
-                </span>
-                <span className="text-[11px] font-medium text-[var(--sec)] border border-[var(--line)] bg-[var(--surf-2)] px-2.5 py-0.5 rounded-full">
-                  Certifications
-                </span>
-              </div>
-              <h3 className="text-[19px] font-bold text-[var(--text)] m-0 mb-2 tracking-[-0.015em]">
-                Courses
-              </h3>
-              <ul className="space-y-1.5 m-0 p-0 list-none text-[13.5px] text-[var(--sec)] leading-[1.5]">
+            {/* Certifications */}
+            <div
+              data-reveal=""
+              data-reveal-dir="right"
+              style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
+              className="rounded-[20px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--line-strong)] transition-colors p-5 sm:p-6"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--acc-text)] mb-3">
+                <Award className="w-3.5 h-3.5" strokeWidth={1.8} />
+                <span>Certifications</span>
+              </span>
+              <ul className="space-y-2 m-0 p-0 list-none text-[14px] text-[var(--sec)] leading-[1.5]">
                 {certifications.map((cert) => (
-                  <li key={cert.id} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc)] mt-1.5 shrink-0" />
+                  <li key={cert.id} className="flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--acc)] mt-2 shrink-0" />
                     <span>
                       {cert.title} &mdash; {cert.issuer}
                     </span>

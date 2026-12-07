@@ -138,9 +138,8 @@ export function ProjectCard({
 
     return (
       <article
-        className={`group relative rounded-[24px] bg-[var(--surf)] border border-[var(--line)] overflow-hidden flex flex-col transition-all duration-300 hover:border-[var(--acc)]/60 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_24px_56px_rgba(0,0,0,0.48)] motion-reduce:transform-none ${
- featuredSpan ? "min-[901px]:col-span-2 min-[901px]:flex-row" : ""
- }`}
+        className={`group relative rounded-[24px] bg-[var(--surf)] border border-[var(--line)] overflow-hidden flex flex-col transition-all duration-300 hover:border-[var(--acc)]/60 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_24px_56px_rgba(0,0,0,0.48)] motion-reduce:transform-none ${featuredSpan ? "min-[901px]:col-span-2 min-[901px]:flex-row" : ""
+          }`}
       >
         {/* Subtle per-project ambient glow on hover */}
         <div
@@ -155,11 +154,10 @@ export function ProjectCard({
             href={`/projects/${project.slug}`}
             tabIndex={-1}
             aria-hidden="true"
-            className={`relative block overflow-hidden bg-[var(--bg)] shrink-0 ${
- featuredSpan
- ? "aspect-[16/10] min-[901px]:aspect-auto min-[901px]:w-[52%] min-[901px]:min-h-[340px]"
- : "aspect-[16/10]"
- }`}
+            className={`relative block overflow-hidden bg-[var(--bg)] shrink-0 ${featuredSpan
+              ? "aspect-[16/10] min-[901px]:aspect-auto min-[901px]:w-[52%] min-[901px]:min-h-[340px]"
+              : "aspect-[16/10]"
+              }`}
           >
             <Image
               src={imageSrc}
@@ -201,11 +199,10 @@ export function ProjectCard({
 
         {/* Editorial Content Column */}
         <div
-          className={`relative z-10 flex flex-col flex-1 min-w-0 ${
- featuredSpan
- ? "p-6 sm:p-7 min-[901px]:p-9 justify-between"
- : "p-6 sm:p-7"
- }`}
+          className={`relative z-10 flex flex-col flex-1 min-w-0 ${featuredSpan
+            ? "p-6 sm:p-7 min-[901px]:p-9 justify-between"
+            : "p-6 sm:p-7"
+            }`}
         >
           <div>
             <div className="flex items-center gap-2 text-[11.5px] tracking-wide uppercase text-[var(--acc)]">
@@ -214,11 +211,10 @@ export function ProjectCard({
             </div>
 
             <h3
-              className={`font-bold tracking-[-0.025em] text-[var(--text)] mt-2 mb-1 group-hover:text-[var(--acc)] transition-colors ${
- featuredSpan
- ? "text-[26px] sm:text-[30px] min-[901px]:text-[34px] leading-[1.12]"
- : "text-[24px] sm:text-[26px] leading-[1.16]"
- }`}
+              className={`font-bold tracking-[-0.025em] text-[var(--text)] mt-2 mb-1 group-hover:text-[var(--acc)] transition-colors ${featuredSpan
+                ? "text-[26px] sm:text-[30px] min-[901px]:text-[34px] leading-[1.12]"
+                : "text-[24px] sm:text-[26px] leading-[1.16]"
+                }`}
             >
               <Link href={`/projects/${project.slug}`}>{project.title}</Link>
             </h3>
@@ -318,16 +314,14 @@ export function ProjectCard({
       />
 
       <div
-        className={`relative z-10 flex flex-col ${
-          isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-        } items-stretch`}
+        className={`relative z-10 flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+          } items-stretch`}
       >
         {/* Uncropped 16:9 Media Showcase Pane */}
         {imageSrc && (
           <div
-            className={`w-full lg:w-[48%] xl:w-[46%] shrink-0 flex flex-col justify-center p-3.5 sm:p-5 lg:p-6 bg-[var(--surf-2)]/35 border-b lg:border-b-0 ${
-              isEven ? "lg:border-r" : "lg:border-l"
-            } border-[var(--line)]`}
+            className={`w-full lg:w-[48%] xl:w-[46%] shrink-0 flex flex-col justify-center p-3.5 sm:p-5 lg:p-6 bg-[var(--surf-2)]/35 border-b lg:border-b-0 ${isEven ? "lg:border-r" : "lg:border-l"
+              } border-[var(--line)]`}
           >
             {/* Clean Top Badge Row (never obscures project logo) */}
             <div className="flex items-center justify-between gap-2 mb-3">
@@ -425,9 +419,8 @@ export function ProjectCard({
               href={`/projects/${project.slug}`}
               variant="pill-primary"
               size="sm"
-              className={`justify-center px-3.5 text-[13px] ${
-                !project.githubUrl && !liveUrl ? "col-span-2 sm:w-auto" : ""
-              }`}
+              className={`justify-center px-3.5 text-[13px] ${!project.githubUrl && !liveUrl ? "col-span-2 sm:w-auto" : ""
+                }`}
             >
               <span>View case study</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -474,9 +467,8 @@ export function ProjectCard({
                 rel="noopener noreferrer"
                 variant="pill-secondary"
                 size="sm"
-                className={`justify-center px-3.5 text-[13px] ${
-                  !project.frontendGithubUrl ? "col-span-2 sm:col-span-1" : ""
-                }`}
+                className={`justify-center px-3.5 text-[13px] ${!project.frontendGithubUrl ? "col-span-2 sm:col-span-1" : ""
+                  }`}
                 aria-label={`View live demo of ${project.title}`}
               >
                 <ExternalLink
