@@ -16,17 +16,14 @@ const STACK_DATA: Record<string, StackItem[]> = {
   Languages: [
     { name: "TypeScript", bg: "#3178c6", fg: "#fff" },
     { name: "JavaScript", bg: "#f7df1e", fg: "#000" },
-    { name: "Java", bg: "#e76f00", fg: "#fff" },
     { name: "SQL", bg: "#336791", fg: "#fff" },
-    { name: "C / C++", bg: "#00599c", fg: "#fff" },
+    { name: "Java", bg: "#e76f00", fg: "#fff" },
   ],
   Frontend: [
     { name: "React", bg: "#20232a", fg: "#61dafb" },
     { name: "Next.js", bg: "#000", fg: "#fff" },
     { name: "Tailwind CSS", bg: "#06b6d4", fg: "#fff" },
     { name: "HTML & CSS", bg: "#e34f26", fg: "#fff" },
-    { name: "Redux Toolkit", bg: "#764abc", fg: "#fff" },
-    { name: "GSAP", bg: "#0ae448", fg: "#000" },
   ],
   Backend: [
     { name: "Node.js", bg: "#339933", fg: "#fff" },
@@ -38,27 +35,23 @@ const STACK_DATA: Record<string, StackItem[]> = {
   ],
   Database: [
     { name: "PostgreSQL", bg: "#336791", fg: "#fff" },
+    { name: "TypeORM", bg: "#e83524", fg: "#fff" },
     { name: "MySQL", bg: "#00758f", fg: "#fff" },
     { name: "MongoDB", bg: "#47a248", fg: "#fff" },
-    { name: "TypeORM", bg: "#e83524", fg: "#fff" },
-    { name: "Redis", bg: "#dc382d", fg: "#fff" },
-    { name: "Prisma", bg: "#0c344b", fg: "#fff" },
   ],
-  "Cloud & DevOps": [
+  "Cloud & Tools": [
     { name: "AWS", bg: "#ff9900", fg: "#232f3e" },
     { name: "Docker", bg: "#2496ed", fg: "#fff" },
-    { name: "Nginx", bg: "#009639", fg: "#fff" },
     { name: "Git", bg: "#f05032", fg: "#fff" },
     { name: "GitHub", bg: "#181717", fg: "#fff" },
     { name: "Linux", bg: "#fcc624", fg: "#000" },
     { name: "Vercel", bg: "#000", fg: "#fff" },
   ],
-  "Tools & Testing": [
+  Testing: [
     { name: "Jest", bg: "#c21325", fg: "#fff" },
     { name: "Supertest", bg: "#1f2937", fg: "#fff" },
     { name: "Swagger", bg: "#85ea2d", fg: "#173647" },
     { name: "Postman", bg: "#ff6c37", fg: "#fff" },
-    { name: "VS Code", bg: "#007acc", fg: "#fff" },
   ],
 };
 

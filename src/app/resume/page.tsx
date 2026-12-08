@@ -164,7 +164,7 @@ export default function ResumePage() {
                       interactive MapLibre GL precipitation radar.
                     </li>
                     <li>
-                      Architected hardened NestJS REST services with Jest unit
+                      Built NestJS REST services with Jest unit
                       tests, Supertest HTTP tests, rate limiting, Helmet, and
                       Swagger/OpenAPI documentation.
                     </li>
@@ -192,7 +192,10 @@ export default function ResumePage() {
                       {category.title}
                     </h3>
                     <p className="text-xs text-[var(--sec)] leading-relaxed">
-                      {category.skills.map((s) => s.name).join(" · ")}
+                      {category.skills
+                        .filter((s) => s.level !== "Learning")
+                        .map((s) => s.name)
+                        .join(" · ")}
                     </p>
                   </div>
                 ))}

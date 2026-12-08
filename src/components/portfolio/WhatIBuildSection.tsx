@@ -83,11 +83,11 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: "Database & Cloud Systems",
     summary: "Relational data modeling, caching and cloud storage integration.",
     capabilities: [
-      "PostgreSQL, MySQL, MongoDB, Prisma",
-      "Redis caching and TypeORM",
-      "AWS S3 presigned URLs, Nginx, Linux",
+      "PostgreSQL, MySQL, MongoDB",
+      "TypeORM migrations & query design",
+      "AWS S3 presigned URLs, Node.js proxy",
     ],
-    techs: ["PostgreSQL", "Redis", "AWS", "Nginx"],
+    techs: ["PostgreSQL", "TypeORM", "AWS"],
     icon: "database",
   },
 ];
@@ -149,8 +149,8 @@ export function WhatIBuildSection() {
         {/* Editorial Heading */}
         <div data-reveal="" data-reveal-dir="left" className="mb-6 min-[901px]:mb-8">
           <h2 className="text-[clamp(30px,5vw,50px)] font-bold leading-[1.1] tracking-[-0.03em] mt-0 mb-0 text-[var(--text)]">
-            Systems built for{" "}
-            <em className="not-italic text-gradient-accent">reliability.</em>
+            Backend and full-stack{" "}
+            <em className="not-italic text-gradient-accent">capabilities.</em>
           </h2>
         </div>
       </Container>

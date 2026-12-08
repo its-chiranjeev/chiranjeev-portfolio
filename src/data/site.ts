@@ -2,10 +2,10 @@ import { SiteConfig } from "@/types/site";
 
 export const siteConfig: SiteConfig = {
   name: "Chiranjeev Rastogi",
-  title: "Software Engineer | Full-Stack Developer",
-  tagline: "Engineering full-stack web applications, resilient backend architectures, and high-integrity systems.",
+  title: "Backend-Focused Full-Stack Developer",
+  tagline: "Building NestJS, Node.js, and PostgreSQL backends paired with React and Next.js interfaces.",
   description:
-    "Portfolio of Chiranjeev Rastogi — Software Engineer & Full-Stack Developer specializing in modern React and Next.js, resilient Node.js and NestJS backends, PostgreSQL, and scalable systems.",
+    "Portfolio of Chiranjeev Rastogi — Backend-Focused Full-Stack Developer specializing in Node.js, NestJS, TypeScript, PostgreSQL, and Next.js.",
   location: "Ghaziabad, Uttar Pradesh, India",
   email: "chiranjeevrastogi@gmail.com",
   phone: "+91 8468801711",

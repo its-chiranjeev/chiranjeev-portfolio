@@ -7,9 +7,8 @@ import { ModernChevronDownIcon } from "@/components/ui/icons";
 
 export const PURPOSE_OPTIONS = [
   "Job Opportunity",
-  "Freelance Project",
   "Backend Development",
-  "Technical Consultation",
+  "Full-Stack Project",
   "General Inquiry",
   "Other",
 ] as const;

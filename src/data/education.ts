@@ -2,9 +2,9 @@ import { CertificationItem, EducationItem } from "@/types/education";
 
 export const educationData: EducationItem[] = [
   {
-    id: "mca-aktu",
+    id: "mca-rdec",
     degree: "Master of Computer Applications (MCA)",
-    institution: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
+    institution: "RD Engineering College, Ghaziabad",
     period: "2026 —",
     status: "Pursuing",
     highlights: [

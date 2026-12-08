@@ -118,7 +118,7 @@ export default function PortfolioPage() {
           <StatisticsStrip
             internshipDuration="6 mo"
             featuredProjectCount={projects.length}
-            skillCount={35}
+            skillCount={28}
             platformCount={productionPlatformCount}
           />
         </PortfolioHero>

@@ -64,7 +64,7 @@ export function TechMarquee({ technologies }: TechMarqueeProps) {
       <div
         tabIndex={0}
         role="region"
-        aria-label="Continuous verified technologies marquee."
+        aria-label="Continuous core technologies marquee."
         className="marquee-region py-5 min-[901px]:py-6 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)]"
       >
         <div className="marquee-track flex w-max will-change-transform">

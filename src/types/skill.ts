@@ -3,7 +3,7 @@ import { ProjectCategory } from "./project";
 export type SkillLevel = "Core" | "Proficient" | "Familiar" | "Learning";
 
 export type EvidenceTier =
-  | "production"  // Verified in production client/internship projects
+  | "production"  // Applied in client/internship projects
   | "portfolio"   // Implemented in this personal portfolio web architecture
   | "academic"    // Independent or academic coursework implementation
   | "learning";   // Actively researching / exploring

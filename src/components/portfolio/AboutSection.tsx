@@ -12,7 +12,7 @@ export function AboutSection({
   education,
   certifications,
 }: AboutSectionProps) {
-  const mcaItem = education.find((item) => item.id === "mca-aktu");
+  const mcaItem = education.find((item) => item.id === "mca-rdec");
   const bcaItem = education.find((item) => item.id === "bca-ccsu");
 
   return (
@@ -81,8 +81,7 @@ export function AboutSection({
                 {mcaItem?.degree ?? "Master of Computer Applications (MCA)"}
               </h3>
               <p className="text-[13.5px] text-[var(--sec)] m-0 leading-[1.5]">
-                {mcaItem?.institution ??
-                  "Dr. A.P.J. Abdul Kalam Technical University (AKTU)"}
+                {mcaItem?.institution ?? "RD Engineering College, Ghaziabad"}
               </p>
             </div>
 

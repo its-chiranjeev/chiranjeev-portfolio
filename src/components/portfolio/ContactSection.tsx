@@ -96,9 +96,9 @@ export function ContactSection({ site }: ContactSectionProps) {
             <em className="not-italic text-gradient-accent">together.</em>
           </h2>
           <p className="text-[var(--sec)] max-w-[640px] m-0 leading-[1.6]">
-            Have an engineering role, a technical consultation or a backend
-            collaboration in mind? Reach out directly by email or use the form
-            below. I usually respond within 1–2 business days.
+            Have a software engineering role or a backend/full-stack project in
+            mind? Reach out directly by email or use the form below. I usually
+            respond within 1–2 business days.
           </p>
         </div>
 

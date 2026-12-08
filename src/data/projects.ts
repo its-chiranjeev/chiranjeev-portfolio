@@ -78,7 +78,7 @@ export const projectsData: ProjectCaseStudy[] = [
         title: "System Architecture & Gateway Topology",
         type: "architecture",
         summary:
-          "The backend operates as a modular NestJS monorepo behind a unified Node.js reverse proxy gateway, coordinating dedicated domain microservices with shared database entities and WebSocket channels.",
+          "Team platform architecture at Digixito Media Pvt. Ltd.: a modular NestJS monorepo behind a unified Node.js reverse proxy gateway (port 3000) routing to domain services (ports 8010–8012) over shared PostgreSQL entities and Socket.IO rooms.",
         components: [
           {
             name: "Reverse Proxy Gateway",
@@ -184,20 +184,32 @@ export const projectsData: ProjectCaseStudy[] = [
       {
         id: "poojawala-challenges",
         sectionNumber: "05",
-        title: "Technical Challenges & Engineering Solutions",
+        title: "Engineering Decisions, Challenges & Trade-offs",
         type: "challenges-solutions",
         items: [
           {
-            challenge: "Preventing conflicting schedule overlaps during practitioner booking assignment.",
+            challenge: "Preventing schedule overlaps during practitioner booking assignment.",
             solution:
-              "Formulated composite SQL conditions in TypeORM checking existing active bookings within the requested time window plus required travel buffers.",
-            context: "Scheduling Engine",
+              "Formulated composite SQL conditions in TypeORM QueryBuilder checking existing active bookings within the requested time window plus travel buffers. Trade-off: application-level check-then-insert reduces common overlaps without schema locks, but lacks PostgreSQL EXCLUDE constraints or pessimistic row locks (SELECT ... FOR UPDATE) under simultaneous concurrent bursts.",
+            context: "Scheduling & Concurrency",
           },
           {
-            challenge: "Ensuring idempotency during payment webhook processing under network retry bursts.",
+            challenge: "Ensuring idempotency during Razorpay webhook retries.",
             solution:
-              "Stored incoming Razorpay event IDs and transaction tokens, executing updates inside database transactions to prevent double-crediting.",
+              "Stored incoming Razorpay event IDs and transaction tokens, executing booking status transitions inside database transactions to prevent duplicate state updates.",
             context: "Payment Gateway",
+          },
+          {
+            challenge: "Coupling from shared database entities across NestJS services.",
+            solution:
+              "Auth (8010), Booking (8011), and Payment (8012) shared one PostgreSQL database and TypeORM entity layer. Trade-off: enabled fast relational queries and straightforward transactions during internship delivery, at the cost of tight schema coupling across services.",
+            context: "Data Ownership",
+          },
+          {
+            challenge: "Location-based practitioner filtering without dedicated geospatial extensions.",
+            solution:
+              "Implemented distance filtering via coordinate bounding and Haversine calculations in TypeORM queries rather than PostGIS GIST indexes—adequate for city-level datasets, with PostGIS indexing as the planned scaling path.",
+            context: "Geospatial Queries",
           },
         ],
       },
@@ -362,7 +374,7 @@ export const projectsData: ProjectCaseStudy[] = [
         title: "Architecture & Service Topology",
         type: "architecture",
         summary:
-          "HiChandra employs a dual-microservice monorepo coordinated by an HTTP reverse proxy gateway with shared database entities and real-time Socket.IO communication.",
+          "Team platform architecture at Digixito Media Pvt. Ltd.: a dual-microservice NestJS monorepo behind a Node.js reverse proxy gateway (proxy.js on port 9000) sharing PostgreSQL entities and Socket.IO channels.",
         components: [
           {
             name: "Reverse Proxy (proxy.js)",
@@ -422,20 +434,26 @@ export const projectsData: ProjectCaseStudy[] = [
       {
         id: "hichandra-challenges",
         sectionNumber: "04",
-        title: "Technical Challenges & Solutions",
+        title: "Engineering Decisions, Challenges & Trade-offs",
         type: "challenges-solutions",
         items: [
           {
             challenge: "Calculating dynamic price breakdowns factoring base rates, excess distance, surge windows, and GST.",
             solution:
-              "Created a modular pricing utility that calculates itemized costs deterministically, persisting immutable price snapshots on the booking record at checkout time.",
+              "Created a modular pricing utility that calculates itemized costs deterministically and persists immutable price snapshots on the booking record at checkout so retrospective tariff edits never alter historical bookings.",
             context: "Pricing Engine",
           },
           {
             challenge: "Secure storage and controlled access for technician KYC identity documents.",
             solution:
-              "Utilized AWS S3 object storage with private bucket policies, generating short-lived HMAC presigned URLs exclusively for authorized administrative review.",
+              "Configured AWS S3 object storage with private bucket policies and short-lived presigned URLs for authorized administrative review.",
             context: "Security & Storage",
+          },
+          {
+            challenge: "Shared persistence and distance matching trade-offs across dual services.",
+            solution:
+              "Auth and Booking services shared PostgreSQL entities, and technician matching used Haversine distance queries without PostGIS spatial indexing. Trade-off: kept deployment simple during internship delivery while leaving independent schema isolation and spatial indexing as future upgrades.",
+            context: "Architecture Trade-offs",
           },
         ],
       },
@@ -445,9 +463,9 @@ export const projectsData: ProjectCaseStudy[] = [
         title: "Outcomes & Key Learnings",
         type: "results",
         bulletPoints: [
-          "Delivered resilient, transactional booking lifecycles with verified two-party OTP completion handshakes.",
-          "Established clean separation of concerns between authentication services, domain booking logic, and financial integrations.",
-          "Gained practical production experience in asynchronous webhook verification and automated PDF rendering pipelines.",
+          "Implemented multi-stage transactional booking lifecycles with two-party OTP commencement and completion verification.",
+          "Maintained clean module boundaries across authentication, domain booking logic, and Razorpay/RazorpayX payment pipelines.",
+          "Gained hands-on internship experience with asynchronous webhook verification, S3 presigned URLs, and Puppeteer PDF invoice rendering.",
         ],
         takeaways: [
           "State machines with immutable transition guards prevent invalid intermediate booking states.",

@@ -191,10 +191,10 @@ export const skillsData: SkillCategory[] = [
         evidenceSummary: "Production deployment target hosting this portfolio application with zero-config edge routing.",
       },
       {
-        name: "Nginx / Reverse Proxies",
+        name: "Node.js Reverse Proxy Gateways",
         level: "Proficient",
         evidenceTier: "production",
-        evidenceSummary: "Custom Node.js reverse proxy gateways (ports 3000/9000) routing ingress traffic and WebSocket upgrades.",
+        evidenceSummary: "Custom Node.js HTTP reverse proxy gateways (ports 3000/9000) routing ingress traffic and WebSocket upgrades.",
       },
       {
         name: "AWS EC2",
@@ -217,7 +217,7 @@ export const skillsData: SkillCategory[] = [
       },
       {
         name: "Linux & Shell Scripting",
-        level: "Proficient",
+        level: "Familiar",
         evidenceTier: "academic",
         evidenceSummary: "POSIX terminal operations, environment variable management, and automated script execution.",
       },
@@ -330,7 +330,7 @@ export const skillsData: SkillCategory[] = [
         name: "Object-Oriented Programming (OOP)",
         level: "Core",
         evidenceTier: "production",
-        evidenceSummary: "Encapsulation, inheritance, and dependency injection across NestJS architectures, verified by BCA coursework.",
+        evidenceSummary: "Encapsulation, inheritance, and dependency injection across NestJS modules, supported by BCA coursework.",
       },
       {
         name: "Relational Database Theory (DBMS)",
@@ -340,9 +340,9 @@ export const skillsData: SkillCategory[] = [
       },
       {
         name: "Data Structures & Algorithms (DSA)",
-        level: "Proficient",
+        level: "Familiar",
         evidenceTier: "academic",
-        evidenceSummary: "Array/hash algorithms, LeetCode problem solving, spatial haversine distance matching in HiChandra.",
+        evidenceSummary: "Array/hash algorithms, LeetCode problem solving, and Haversine distance matching in HiChandra.",
       },
       {
         name: "Computer Networks (HTTP/WebSockets)",
@@ -352,15 +352,15 @@ export const skillsData: SkillCategory[] = [
       },
       {
         name: "Operating Systems & Linux",
-        level: "Proficient",
+        level: "Familiar",
         evidenceTier: "academic",
-        evidenceSummary: "Process management, POSIX threading concepts, and system architecture studied in the BCA curriculum.",
+        evidenceSummary: "Process management, POSIX threading concepts, and system architecture studied in BCA coursework.",
       },
       {
         name: "System Design & SOLID Principles",
-        level: "Proficient",
-        evidenceTier: "production",
-        evidenceSummary: "Domain-driven service separation, single responsibility modules, and decoupled provider interfaces.",
+        level: "Familiar",
+        evidenceTier: "portfolio",
+        evidenceSummary: "Modular service separation, single-responsibility controllers/services, and decoupled provider interfaces.",
       },
     ],
   },

@@ -139,7 +139,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: site.name,
-      jobTitle: "Full-Stack & Backend Software Engineer",
+      jobTitle: "Backend-Focused Full-Stack Developer",
       url: siteUrl,
       image: `${siteUrl}/images/og-image-v2.png`,
       sameAs: [
@@ -158,7 +158,7 @@ const jsonLd = {
       alumniOf: [
         {
           "@type": "EducationalOrganization",
-          name: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
+          name: "RD Engineering College, Ghaziabad",
         },
         {
           "@type": "EducationalOrganization",

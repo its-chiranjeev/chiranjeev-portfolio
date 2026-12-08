@@ -39,7 +39,7 @@ const REFERENCE_EXPERIENCES: ExperienceEntryConfig[] = [
     meta: "INDEPENDENT DEVELOPMENT · 2024 – PRESENT · GHAZIABAD",
     role: "Software Engineer, Independent Projects",
     highlights: [
-      "Architected and open-sourced a REST service with NestJS, PostgreSQL, TypeORM and automated migrations.",
+      "Built and maintained a modular REST service with NestJS, PostgreSQL, TypeORM, and automated migrations.",
       "Added Jest unit tests and Supertest HTTP tests.",
       "Applied rate limiting (@nestjs/throttler), Helmet headers, CORS controls and strict DTO validation.",
       "Maintained interactive Swagger/OpenAPI documentation.",

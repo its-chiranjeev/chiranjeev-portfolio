@@ -126,7 +126,7 @@ export function getResolvedTechnologies(
         level,
         prominence,
         evidenceTier: skill.evidenceTier || "academic",
-        evidenceSummary: skill.evidenceSummary || "Verified in engineering implementation.",
+        evidenceSummary: skill.evidenceSummary || "Applied in engineering implementation.",
         linkedProjects,
         relatedTechnologies,
         aliases: explicitAliases,
